@@ -38,21 +38,23 @@ body{background:#0b0c10;color:#fff;font-family:Inter,"Noto Sans TC",system-ui,sa
 .pick button.on{background:#ff2d3d;color:#fff}
 /* right side */
 .to{font:700 14px Inter;color:#ffe14d;letter-spacing:.08em;text-transform:uppercase}
-.lines{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:16px}
-.lines li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font:700 clamp(17px,1.6vw,21px)/1.4 Inter,"Noto Sans TC"}
+.lines{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:11px}
+.lines li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font:700 clamp(16px,1.35vw,18px)/1.42 Inter,"Noto Sans TC"}
 .lines b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:900 18px Inter;color:#111}
 .lines li:nth-child(1) b{background:#ff2d3d;color:#fff}.lines li:nth-child(2) b{background:#2fb8ff}.lines li:nth-child(3) b{background:#ffe14d}
 .lines em{font-style:normal;color:#ffe14d}
-.ask{background:#ffe14d;color:#111;border-radius:16px;padding:18px 20px;box-shadow:0 6px 0 #b89a00}
+.ask{background:#ffe14d;color:#111;border-radius:16px;padding:14px 18px;box-shadow:0 6px 0 #b89a00}
 .ask .k{font:900 13px Inter;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-.ask .q{font:900 clamp(22px,2.3vw,30px)/1.2 Inter,"Noto Sans TC";margin-top:4px}
-.row{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.ask .q{font:900 clamp(20px,1.9vw,25px)/1.2 Inter,"Noto Sans TC";margin-top:4px}
+.a2{font:700 14px/1.4 Inter,"Noto Sans TC";margin-top:6px;opacity:.85}
+.thx{color:#cfd3dc;font:500 13px "Noto Sans TC",Inter;margin-top:4px}
+.row{display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap}
 .play{background:#ff2d3d;color:#fff;text-decoration:none;font:900 18px Inter,"Noto Sans TC";padding:14px 22px;border-radius:12px;box-shadow:0 5px 0 #8f0d18}
 .play2{background:#2fb8ff;color:#111;box-shadow:0 5px 0 #0d5f8f}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 #8f0d18}
 .more{color:#8a8f9c;font:500 14px Inter,"Noto Sans TC";text-decoration:none;border-bottom:1px dashed #555}
 .more:hover{color:#fff}
-.sig{margin-top:20px;color:#8a8f9c;font:500 13px/1.5 Inter,"Noto Sans TC"}
+.sig{margin-top:14px;color:#8a8f9c;font:500 13px/1.5 Inter,"Noto Sans TC"}
 .sig strong{color:#fff}
 .sig{display:flex;gap:14px;align-items:center}
 .sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #ffe14d;flex:none}
@@ -113,13 +115,13 @@ body{background:#0b0c10;color:#fff;font-family:Inter,"Noto Sans TC",system-ui,sa
       <li><b>2</b><span data-t="l2"></span></li>
       <li><b>3</b><span data-t="l3"></span></li>
     </ul>
-    <div class="ask"><div class="k" data-t="askk"></div><div class="q" data-t="ask"></div></div>
+    <div class="ask"><div class="k" data-t="askk"></div><div class="q" data-t="ask"></div><div class="a2" data-t="ask2"></div></div>
     <div class="row">
       <a class="play" href="https://voice-beast.github.io/" target="_blank" rel="noopener" data-t="play"></a>
       <a class="play play2" href="https://binchang2026.github.io/ganquxue/" target="_blank" rel="noopener" data-t="play2"></a>
       <a class="more" href="https://voice-beast.github.io/pitch/" target="_blank" rel="noopener" data-t="more"></a>
     </div>
-    <div class="sig"><img src="founder.jpg" alt="Yuan-Bin Chang"><div><div data-t="sig"></div><button class="aboutbtn" id="ab" data-t="about"></button></div></div>
+    <div class="sig"><img src="founder.jpg" alt="Yuan-Bin Chang"><div><div data-t="sig"></div><div class="thx" data-t="thx"></div><button class="aboutbtn" id="ab" data-t="about"></button></div></div>
   </section>
 </main>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
@@ -139,7 +141,7 @@ body{background:#0b0c10;color:#fff;font-family:Inter,"Noto Sans TC",system-ui,sa
 <div class="src" data-t="src"></div>
 <script>
 const T={
- en:{about:"Learn more about us →",tme:"The founder",tco:"The company",
+ en:{ask2:"And if you feel it’s worth it, a shout-out would mean the world to us.",thx:"Thank you for taking the time to read this.",about:"Learn more about us →",tme:"The founder",tco:"The company",
   chips:"<span>13+ yrs on factory floors</span><span>China · Vietnam · Philippines · Taiwan</span><span>Lean / TPS</span>",
   mename:"Yuan-Bin Chang",merole:"Founder, Flow Chain Tech · Tainan, Taiwan",
   mebio:"I’ve spent 13+ years inside factories — footwear, sporting goods, sanitary ceramics, ship propellers, health food — fixing how work flows, one step at a time.",
@@ -150,15 +152,15 @@ const T={
   chain:"<span>Taiichi Ohno (TPS)</span><i>→</i><span>Iwata &amp; Nakao</span><i>→</i><span>Mentor W.C. Hsu</span><i>→</i><span>Our founder</span>",
   coteam:"<li><b>Founder</b>Product, operations, process design.</li><li><b>Co-founder</b>Software &amp; back-end systems (16 yrs).</li><li><b>Co-founder</b>Web/app UI design &amp; development (10+ yrs).</li>",
   cobig:"<div><strong>13+</strong><small>years of factory improvement</small></div><div><strong>4</strong><small>countries worked in</small></div><div><strong>3</strong><small>founders on the team</small></div>",
-  small:"KIDS COUNTED TO",meta:"Voice Beast · free voice game · mock thumbnail",to:"Hi Jimmy — 30 seconds, 3 lines, 1 ask",
-  l1:"Taiwan has <em>the lowest birth rate in the world</em>. Raising a kid feels too costly and too worrying.",
-  l2:"So we built <em>two free games</em> for Taiwan’s kids: <em>Voice Beast</em> — your 2017 count to 100,000, by voice, to train focus — and <em>竿趣學 (Dare to Learn)</em>, a battle-top math game.",
-  l3:"Adults play too, for free. <em>Lots of adults playing brings traffic, and traffic brings revenue</em> — that revenue becomes scholarships for Taiwan’s kids.",
-  askk:"The ask",ask:"One shout-out. That’s it.",play:"▶ Voice Beast",play2:"▶ 竿趣學 math",more:"Full plan: team, budget, timeline →",
+  small:"KIDS COUNTED TO",meta:"Voice Beast · free voice game · mock thumbnail",to:"Hi Jimmy — a humble request from Taiwan",
+  l1:"Taiwan has <em>the lowest birth rate in the world</em>. Many young families feel a child costs too much and brings too much worry.",
+  l2:"Inspired by your 2017 count to 100,000, we built <em>two free games</em> for Taiwan’s kids: <em>Voice Beast</em>, counting out loud to train focus, and <em>竿趣學 (Dare to Learn)</em>, a battle-top math game.",
+  l3:"Adults can play for free too. We hope that <em>if many adults play, the traffic can bring some revenue</em> — which we would turn into scholarships for Taiwan’s kids.",
+  askk:"What we’d love to ask",ask:"Could you share one piece of advice?",play:"▶ Voice Beast",play2:"▶ 竿趣學 math",more:"Our full plan (team, budget, timeline) →",
   sig:"<strong>Yuan-Bin Chang</strong> · Founder, Flow Chain Tech · Taiwan<br>Both kids’ games: free forever.",
   src:"Birth rate: CIA World Factbook estimate (Taiwan ranked last). Thumbnail is a mock-up.",
   titles:["Can 100,000 Kids Count to 1,000,000?","I Built a Game for the Country With the Fewest Babies","Kids vs. My 40-Hour Counting Record"],pickL:["Title A","Title B","Title C"]},
- zh:{about:"了解更多關於我們 →",tme:"創辦人",tco:"公司",
+ zh:{ask2:"如果你覺得值得，幫我們喊一聲，對我們意義非常大。",thx:"謝謝你撥空看完。",about:"了解更多關於我們 →",tme:"創辦人",tco:"公司",
   chips:"<span>傳產現場 13 年以上</span><span>中國・越南・菲律賓・台灣</span><span>精實／TPS</span>",
   mename:"張原賓",merole:"賦產科技 創辦人・台灣台南",
   mebio:"我在工廠現場待了 13 年以上，做過鞋業、運動用品、衛生瓷器、船用螺旋槳、保健食品，一步一步改善工作的流動。",
@@ -169,11 +171,11 @@ const T={
   chain:"<span>大野耐一（TPS）</span><i>→</i><span>岩田良樹・中尾千尋</span><i>→</i><span>許文治老師</span><i>→</i><span>創辦人</span>",
   coteam:"<li><b>創辦人</b>產品、營運、流程設計。</li><li><b>共同創辦人</b>軟體與後端系統（16 年）。</li><li><b>共同創辦人</b>網頁／App UI 設計與開發（10 年以上）。</li>",
   cobig:"<div><strong>13+</strong><small>年工廠改善</small></div><div><strong>4</strong><small>個國家的現場</small></div><div><strong>3</strong><small>位創辦團隊成員</small></div>",
-  small:"孩子們數到",meta:"專注聲 Voice Beast · 免費語音遊戲 · 縮圖為示意",to:"Jimmy 你好 — 30 秒、3 句話、1 個請求",
-  l1:"台灣的<em>出生率是全世界最低</em>，大家覺得養孩子太貴、太讓人擔心。",
-  l2:"所以我們替台灣孩子做了<em>兩個免費遊戲</em>：<em>專注聲</em>，把你 2017 年數到 10 萬做成語音遊戲，訓練專注力；<em>竿趣學</em>，用戰鬥陀螺學數學。",
-  l3:"大人也免費玩。<em>很多大人玩就有流量，流量帶來收益</em>，這些收益變成台灣孩子的獎學金。",
-  askk:"請求",ask:"喊一聲就好。",play:"▶ 玩專注聲",play2:"▶ 玩竿趣學",more:"完整計畫：團隊、預算、時程 →",
+  small:"孩子們數到",meta:"專注聲 Voice Beast · 免費語音遊戲 · 縮圖為示意",to:"Jimmy 你好，來自台灣的一個小小請求",
+  l1:"台灣的<em>出生率是全世界最低</em>，很多年輕家庭覺得養孩子太貴、太讓人擔心。",
+  l2:"受到你 2017 年數到 10 萬的啟發，我們替台灣孩子做了<em>兩個免費遊戲</em>：<em>專注聲</em>，大聲數數訓練專注力；<em>竿趣學</em>，用戰鬥陀螺學數學。",
+  l3:"大人也能免費玩。我們希望<em>很多大人玩之後，流量能帶來一些收益</em>，再把它變成台灣孩子的獎學金。",
+  askk:"想向你請教",ask:"能不能給我們一個建議？",play:"▶ 玩專注聲",play2:"▶ 玩竿趣學",more:"我們的完整計畫（團隊、預算、時程）→",
   sig:"<strong>張原賓</strong> · 賦產科技 創辦人 · 台灣<br>兩個兒童遊戲永久免費。",
   src:"出生率：CIA World Factbook 估計（台灣排最後）。縮圖為示意。",
   titles:["10 萬個孩子能數到 100 萬嗎？","我替全世界寶寶最少的國家做了一個遊戲","孩子們 vs. 我 40 小時的數數紀錄"],pickL:["標題 A","標題 B","標題 C"]}
