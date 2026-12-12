@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <button class="mode" data-m="2"><span class="ic">⚡</span><span><b data-t="m2">擊碎</b><small data-t="m2s">數字亂跳，越來越快</small></span><em id="m2info"></em></button>
     <button class="mode" data-m="3"><span class="ic num">🌍</span><span><b data-t="m3">全世界一起數</b><small data-t="m3s">每個人數對的數字都加進世界計數器</small></span><em data-t="m3soon">即將開放</em></button>
   </div>
-  <div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span></div>
+  <div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v3・2026-12-13</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -191,10 +191,13 @@ function enForms(n){const out=new Set();for(const and of[false,true]){let s='';c
  if(n>=1000&&n<10000&&n%100&&Math.floor(n/100)%10){out.add(en99(Math.floor(n/100))+en99(n%100))}
  return[...out]}
 const formsCache=new Map();
-function forms(n){const k=lang+n;if(formsCache.has(k))return formsCache.get(k);const f=[String(n)].concat(lang==='zh'?zhForms(n):enForms(n));formsCache.set(k,f);if(formsCache.size>400)formsCache.delete(formsCache.keys().next().value);return f}
+function forms(n){const k=lang+n;if(formsCache.has(k))return formsCache.get(k);let z=lang==='zh'?zhForms(n):enForms(n);
+ // 單獨念「十」常被聽成同音字（是、時、石、實），九也常變「久、酒」
+ if(lang==='zh'){const more=[];for(const x of z){for(const h of['是','時','石','實','拾'])if(x.includes('十'))more.push(x.split('十').join(h));for(const h of['久','酒'])if(x.includes('九'))more.push(x.split('九').join(h))}z=z.concat(more)}
+ const f=[String(n)].concat(z);formsCache.set(k,f);if(formsCache.size>400)formsCache.delete(formsCache.keys().next().value);return f}
 function norm(s){return s.toLowerCase().replace(/[\s,，.。、!！?？\-–—'"“”:;：；()（）]/g,'')}
 const NUMCH=/[0-9零一二兩三四五六七八九十百千萬么]|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fifteen|twenty|thirty|forty|fifty|hundred|thousand|million/;
-function canStart(c){return /[0-9零一二兩三四五六七八九十么a-z]/.test(c)}
+function canStart(c){return /[0-9零一二兩三四五六七八九十么是時石實拾久酒a-z]/.test(c)}
 /* ---------- 遊戲狀態 ---------- */
 let G=null,rec=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const KIDCAP=15*60*1000;
