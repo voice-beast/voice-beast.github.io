@@ -3,215 +3,270 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Voice Beast × MrBeast — The World Counts to 1,000,000</title>
+<title>Voice Beast — Every Child Counts | Pitch for MrBeast</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a confident fan with a ready-made idea, short sentences, no hype numbers
-   IDEA: the brick wall of numbers again — each slide is a brick the viewer smashes to move on
-   PICTURE: top rail of 6 numbered bricks; the current one glows yellow and cracks; a sound wave travels along the rail
-   COLOUR and TYPE: deep teal wall, warning yellow #ffd60a, brick red; Inter 900 for everything, Noto Sans TC for the Chinese name
-   LAYOUT: one screen per slide, no scrolling; left big claim, right one interactive picture */
-:root{--wall:#0b2f34;--hit:#ffd60a;--red:#7d3a2c;--ink:#f4f1e8;--dim:#a9c2bf;--ok:#2ee66b}
+/* VOICE: a small Taiwan team, honest numbers, one clear ask
+   IDEA: "Every child counts" — a wall of number bricks; Taiwan's missing babies are the bricks that go dark
+   PICTURE: full syllabus on top (6 stations, sub-pages listed), the current one is a cracked glowing brick with a sound wave travelling to it
+   COLOUR and TYPE: deep teal wall, warning yellow #ffd60a, brick red, green for money in; Inter 900 + Noto Sans TC
+   LAYOUT: one screen per page, left = claim, right = one interactive picture; EN/中文 toggle top-right */
+:root{--wall:#0b2f34;--hit:#ffd60a;--red:#7d3a2c;--ink:#f4f1e8;--dim:#a9c2bf;--ok:#2ee66b;--line:rgba(255,255,255,.14)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:Inter,"Noto Sans TC",sans-serif;color:var(--ink);background:var(--wall);overflow:hidden;
  background-image:repeating-linear-gradient(0deg,transparent 0 58px,rgba(0,0,0,.25) 58px 62px),repeating-linear-gradient(90deg,transparent 0 126px,rgba(0,0,0,.18) 126px 130px),radial-gradient(ellipse at 50% 40%,#11434a,#072226 78%)}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:var(--hit)}
 .app{height:100vh;display:grid;grid-template-rows:auto 1fr auto}
-/* rail */
-.rail{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 16px 10px;background:rgba(0,0,0,.25)}
-.rail::before{content:"";position:absolute;left:16px;right:16px;top:34px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 10px,transparent 10px 16px)}
-.st{position:relative;display:flex;align-items:center;gap:8px;height:46px;padding:0 12px;border-radius:8px;background:var(--red);box-shadow:inset 0 -5px 0 rgba(0,0,0,.3);font-weight:900;font-size:14px;text-align:left;line-height:1.15;overflow:hidden}
-.st b{font-size:22px;color:#ffd9cf}
+/* syllabus */
+.top{position:relative;display:grid;grid-template-columns:repeat(6,1fr) auto;gap:8px;padding:10px 14px 8px;background:rgba(0,0,0,.28)}
+.top .rail{position:absolute;left:14px;right:110px;top:30px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 10px,transparent 10px 16px)}
+.col{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0}
+.st{position:relative;display:flex;align-items:center;gap:7px;height:42px;padding:0 10px;border-radius:7px;background:var(--red);box-shadow:inset 0 -5px 0 rgba(0,0,0,.3);font-weight:900;font-size:13px;line-height:1.1;text-align:left;overflow:hidden}
+.st b{font-size:21px;color:#ffd9cf}
 .st.done{background:#3b2a24;color:var(--dim)}
-.st.on{background:var(--hit);color:#1b1a12;box-shadow:0 0 24px rgba(255,214,10,.55),inset 0 -5px 0 rgba(0,0,0,.2);transform:translateY(-2px)}
+.st.on{background:var(--hit);color:#1b1a12;box-shadow:0 0 22px rgba(255,214,10,.55),inset 0 -5px 0 rgba(0,0,0,.2);transform:translateY(-2px)}
 .st.on b{color:#1b1a12}
-.st.on::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 60%,rgba(0,0,0,.5) 61% 62%,transparent 63%),linear-gradient(60deg,transparent 72%,rgba(0,0,0,.4) 73% 74%,transparent 75%)}
-.wave{position:absolute;top:18px;width:40px;height:34px;margin-left:-20px;transition:left .6s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.st.on::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 62%,rgba(0,0,0,.5) 63% 64%,transparent 65%),linear-gradient(60deg,transparent 74%,rgba(0,0,0,.4) 75% 76%,transparent 77%)}
+.subs{display:flex;flex-wrap:wrap;gap:4px}
+.sub{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.25);white-space:nowrap}
+.sub.on{background:var(--hit);color:#1b1a12;border-color:var(--hit)}
+.wave{position:absolute;top:15px;width:38px;height:32px;margin-left:-19px;transition:left .6s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
 .wave i{position:absolute;inset:0;border:3px solid var(--hit);border-radius:50%;opacity:0;animation:ping 1.6s infinite}
 .wave i:nth-child(2){animation-delay:.55s}
 @keyframes ping{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.3);opacity:0}}
-/* slide */
-.slide{display:none;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:24px 4vw;min-height:0}
-.slide.on{display:grid;animation:in .45s ease}
-@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.eye{font-size:13px;font-weight:900;letter-spacing:.22em;color:var(--hit);text-transform:uppercase}
-h1{font-weight:900;font-size:clamp(30px,4.3vw,62px);line-height:1.04;margin:8px 0 14px}
+.lang{align-self:start;display:flex;gap:4px;background:rgba(0,0,0,.35);padding:4px;border-radius:99px}
+.lang button{padding:6px 12px;border-radius:99px;font-weight:900;font-size:12px;color:var(--dim)}
+.lang button.on{background:var(--ink);color:#0b2f34}
+/* page */
+main{min-height:0;position:relative}
+.pg{display:none;position:absolute;inset:0;grid-template-columns:1fr 1.05fr;gap:26px;align-items:center;padding:18px 3.5vw}
+.pg.on{display:grid;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.eye{font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--hit);text-transform:uppercase}
+h1{font-weight:900;font-size:clamp(28px,3.8vw,54px);line-height:1.06;margin:8px 0 12px}
 h1 em{font-style:normal;color:var(--hit)}
-.lead{font-size:clamp(16px,1.5vw,21px);line-height:1.5;color:#dfe9e7;max-width:620px}
+.lead{font-size:clamp(15px,1.35vw,19px);line-height:1.55;color:#dfe9e7}
 .lead b{color:var(--ink)}
-ul.pts{list-style:none;display:grid;gap:10px;margin-top:16px}
-ul.pts li{position:relative;padding-left:22px;font-size:clamp(15px,1.3vw,18px);line-height:1.45}
-ul.pts li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;border-radius:2px;background:var(--hit)}
-.panel{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px;backdrop-filter:blur(6px)}
-/* demo brick */
-.brick{border-radius:18px;background:var(--hit);color:#1b1a12;text-align:center;padding:26px 10px;box-shadow:inset 0 -12px 0 rgba(0,0,0,.2),0 0 60px rgba(255,214,10,.35);cursor:pointer;user-select:none;transition:transform .1s}
-.brick:active{transform:scale(.96)}
-.brick .n{font-weight:900;font-size:clamp(64px,9vw,120px);line-height:1;font-variant-numeric:tabular-nums}
-.brick .s{font-weight:900;font-size:14px;opacity:.65;margin-top:4px}
-.brick.bad{background:#ff5a47}
-.row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-.btn{padding:10px 18px;border-radius:99px;font-weight:900;font-size:15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
-.btn.y{background:var(--hit);color:#1b1a12;border:0}
-.small{font-size:13px;color:var(--dim);margin-top:10px;line-height:1.5}
-/* world counter */
-.big{font-weight:900;font-size:clamp(44px,6vw,86px);color:var(--hit);font-variant-numeric:tabular-nums;line-height:1}
-.bar{height:16px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 6px}
-.bar i{display:block;height:100%;background:var(--hit);width:0;transition:width .3s}
-.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:14px}
-.dots span{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.1)}
-.dots span.on{background:var(--hit)}
-/* options */
-.opts{display:grid;gap:10px}
-.opt{text-align:left;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.12)}
-.opt b{display:block;font-size:18px;font-weight:900}
-.opt span{display:block;font-size:14px;color:var(--dim);margin-top:4px;line-height:1.45}
-.opt.on{border-color:var(--hit);background:rgba(255,214,10,.1)}
-.opt.on span{color:#e9ecd8}
-table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}
-td:first-child{font-weight:900;color:var(--hit);white-space:nowrap;padding-right:14px}
-.ok{color:var(--ok);font-weight:900}
-.foot{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:12px;color:var(--dim);background:rgba(0,0,0,.25);gap:10px}
+.pts{list-style:none;display:grid;gap:8px;margin-top:12px}
+.pts li{position:relative;padding-left:20px;font-size:clamp(14px,1.2vw,17px);line-height:1.45}
+.pts li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:2px;background:var(--hit)}
+.src{font-size:11.5px;color:var(--dim);margin-top:10px;line-height:1.5}
+.panel{background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:18px;padding:18px 20px;backdrop-filter:blur(6px);max-height:100%;overflow:auto}
+.tag{display:inline-block;font-size:10.5px;font-weight:900;background:var(--ink);color:#1b1a12;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+/* p1 births */
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 54px;gap:10px;align-items:center;font-weight:700;font-size:14px}
+.bar .tr{height:22px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar .tr i{display:block;height:100%;width:0;border-radius:6px;background:#5b7c7a;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar.tw .tr i{background:var(--hit)}
+.bar .v{font-family:Inter;font-weight:900;text-align:right}
+.babies{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin-top:16px}
+.babies span{aspect-ratio:1;border-radius:2px;background:var(--hit);transition:background .4s}
+.babies span.off{background:rgba(255,255,255,.1)}
+.big{font-family:Inter;font-weight:900;font-size:clamp(30px,3.4vw,48px);color:var(--hit);line-height:1}
+/* p2 flow */
+.flow{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr;align-items:center;gap:6px}
+.node{border-radius:14px;padding:12px;text-align:center;font-weight:900;font-size:14px;line-height:1.3;cursor:pointer;border:2px solid transparent}
+.node small{display:block;font-weight:600;font-size:11.5px;margin-top:4px;opacity:.85}
+.node.a{background:#1d5c3a}.node.b{background:#3b2a24}.node.c{background:var(--hit);color:#1b1a12}
+.node.on{border-color:var(--ink);box-shadow:0 0 18px rgba(255,255,255,.25)}
+.arr{text-align:center;font-weight:900;font-size:22px;color:var(--ok)}
+.kids{margin-top:12px;border:2px dashed var(--hit);border-radius:14px;padding:10px 12px;font-weight:700;font-size:14px;text-align:center}
+.detail{margin-top:12px;min-height:96px;background:rgba(0,0,0,.25);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.55}
+.detail b{color:var(--hit)}
+/* p3 team */
+.founder{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;margin-bottom:12px}
+.av{width:64px;height:64px;border-radius:14px;background:var(--hit);color:#1b1a12;display:grid;place-items:center;font-weight:900;font-size:26px}
+.founder b{font-size:18px}
+.founder p{font-size:13px;line-height:1.5;color:#dfe9e7;margin-top:4px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.role{background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;border-left:4px solid var(--red)}
+.role.p1{border-left-color:var(--hit)}
+.role b{display:block;font-size:13.5px}
+.role span{color:var(--dim)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+/* p4 budget */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11.5px;color:var(--hit);font-weight:900;letter-spacing:.05em}
+td.r,th.r{text-align:right;font-family:Inter;font-weight:700}
+tr.tot td{font-weight:900;color:var(--hit);border-bottom:0;font-size:15px}
+.slider{margin-top:14px}
+.slider input{width:100%}
+.slider .read{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;font-weight:700}
+/* p5 timeline */
+.tl{position:relative;display:grid;gap:10px;padding-left:22px}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:rgba(255,255,255,.2)}
+.ms{position:relative;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;cursor:pointer;border:2px solid transparent}
+.ms::before{content:"";position:absolute;left:-21px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--red);border:2px solid var(--wall)}
+.ms.on{border-color:var(--hit)}.ms.on::before{background:var(--hit)}
+.ms b{font-family:Inter;font-weight:900;color:var(--hit);margin-right:8px}
+.ms p{font-size:13px;color:#dfe9e7;margin-top:4px;line-height:1.45;display:none}
+.ms.on p{display:block}
+/* p6 games */
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{border-radius:16px;padding:16px;background:rgba(0,0,0,.3);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.game .ic{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:22px;color:#1b1a12;box-shadow:inset 0 -5px 0 rgba(0,0,0,.2)}
+.game b{font-size:18px}
+.game p{font-size:13px;line-height:1.5;color:#dfe9e7}
+.go{margin-top:auto;display:inline-block;padding:8px 14px;border-radius:99px;background:var(--hit);color:#1b1a12;font-weight:900;font-size:13px;text-decoration:none;text-align:center}
+/* p7 ask */
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.3);border:2px solid var(--line)}
+.opt b{display:block;font-size:17px;font-weight:900}
+.opt span{display:block;font-size:13px;color:var(--dim);margin-top:4px;line-height:1.45}
+.opt.on{border-color:var(--hit);background:rgba(255,214,10,.1)}.opt.on span{color:#e9ecd8}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:11.5px;color:var(--dim);background:rgba(0,0,0,.28);gap:10px}
 .foot .nav{display:flex;gap:8px}
-.foot .nav button{padding:6px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:13px;color:var(--ink)}
-.cta{font-weight:900;font-size:clamp(22px,2.4vw,32px);line-height:1.25}
-.cta a{color:var(--hit)}
-@media (max-width:820px){body{overflow:auto}.app{height:auto;min-height:100vh}.rail{grid-template-columns:repeat(3,1fr)}.rail::before,.wave{display:none}.slide{grid-template-columns:1fr;padding:18px}}
-@media (prefers-reduced-motion:reduce){.wave i,.slide.on{animation:none}}
+.foot .nav button{padding:5px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:12.5px;color:var(--ink)}
+@media (max-width:900px){body{overflow:auto}.app{height:auto;min-height:100vh}.top{grid-template-columns:repeat(3,1fr)}.top .rail,.wave{display:none}.lang{grid-column:1/-1;justify-self:end}main{min-height:80vh}.pg{position:static;grid-template-columns:1fr;padding:16px}.games,.roles{grid-template-columns:1fr}.flow{grid-template-columns:1fr;}.arr{transform:rotate(90deg)}}
+@media (prefers-reduced-motion:reduce){.wave i,.pg.on{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
-<nav class="rail" id="rail"><div class="wave" id="wave"><i></i><i></i></div></nav>
-
-<main>
-<section class="slide" data-n="Hello">
-  <div>
-    <div class="eye">A fan pitch for the MrBeast team</div>
-    <h1>You counted to <em>100,000</em>.<br>Let's get the <em>whole world</em> to 1,000,000.</h1>
-    <p class="lead">In 2017 you spent about <b>40 hours</b> counting to 100,000. We built a free browser game where anyone can try it with their <b>voice</b> — and every correct number adds to one shared world counter.</p>
-    <div class="row"><a class="btn y" href="https://voice-beast.github.io/" target="_blank" rel="noopener">Play it now →</a><button class="btn" onclick="go(1)">See how it works</button></div>
-  </div>
-  <div class="panel">
-    <div class="brick" id="b0"><div class="n" id="b0n">1</div><div class="s">TAP TO "SAY" THE NEXT NUMBER</div></div>
-    <p class="small">This is a tap demo. In the real game you say the number out loud and the browser recognises it.</p>
-  </div>
-</section>
-
-<section class="slide" data-n="The game">
-  <div>
-    <div class="eye">Voice Beast · 專注聲</div>
-    <h1>Say every number.<br><em>One mistake</em> and it's over.</h1>
-    <ul class="pts">
-      <li><b>Count to a million</b> — resume where you stopped, as many days as it takes.</li>
-      <li><b>Smash</b> — random numbers, faster and faster.</li>
-      <li><b>Kids version</b> trains focus: they can repeat unclear words, and get a shuffled keypad as a rescue.</li>
-      <li>English and Chinese. Works in Chrome, Edge and Safari. <b>No login, no recordings stored.</b></li>
-    </ul>
-  </div>
-  <div class="panel">
-    <div class="brick" id="b1"><div class="n" id="b1n">57</div><div class="s" id="b1s">WHAT HAPPENS IF YOU SAY 75?</div></div>
-    <div class="row"><button class="btn y" id="say57">Say "57"</button><button class="btn" id="say75">Say "75"</button></div>
-  </div>
-</section>
-
-<section class="slide" data-n="The idea">
-  <div>
-    <div class="eye">The idea</div>
-    <h1><em>The World Count</em>:<br>one counter, everyone, until 1,000,000.</h1>
-    <p class="lead">Your original video was one man against a number. This is <b>the whole internet against the same number</b>. Every viewer who counts correctly pushes the world counter forward — live, on screen.</p>
-    <ul class="pts"><li>A live lobby shows how many people are counting right now, session by session.</li><li>A survival curve shows how many people got each number right.</li><li>It is the 2017 video, scaled to your audience today.</li></ul>
-  </div>
-  <div class="panel">
-    <div class="eye">World counter · simulation</div>
-    <div class="big" id="wc">0</div>
-    <div class="bar"><i id="wcb"></i></div>
-    <div class="small" id="wct">Press play to simulate viewers joining.</div>
-    <div class="dots" id="dots"></div>
-    <div class="row"><button class="btn y" id="sim">▶ Simulate a stream</button><button class="btn" id="simr">Reset</button></div>
-    <p class="small">Simulation only — not real data.</p>
-  </div>
-</section>
-
-<section class="slide" data-n="Ways to join">
-  <div>
-    <div class="eye">How you could join · pick any</div>
-    <h1>Small ask first.<br><em>Big video</em> if you like it.</h1>
-    <p class="lead">We are not asking for money. Pick whatever is easiest for your team — or tell us what would make this worth your time.</p>
-  </div>
-  <div class="panel opts" id="opts">
-    <button class="opt on"><b>A · A shout-out</b><span>One line in a Short or community post: "Can you beat me? Count to 1,000,000." We send you the numbers it brought in.</span></button>
-    <button class="opt"><b>B · A World Count stream</b><span>You go live, your viewers count with you, and the world counter is your on-screen scoreboard. We build any custom screen you need.</span></button>
-    <button class="opt"><b>C · A cause you choose</b><span>Tie the counter to a cause you pick (for example Beast Philanthropy). Sponsors or your team decide the pledge — we provide the counter and a public live total.</span></button>
-    <button class="opt"><b>D · Your own idea</b><span>Twist it any way you want. We can change the game in days.</span></button>
-  </div>
-</section>
-
-<section class="slide" data-n="What's ready">
-  <div>
-    <div class="eye">Honest status</div>
-    <h1>Live today.<br><em>Real numbers</em> every week.</h1>
-    <p class="lead">We launched on <b>13 Dec 2026</b>. We will not invent traction — we will send you real numbers as they grow.</p>
-  </div>
-  <div class="panel">
-    <table>
-      <tr><td>Game</td><td><span class="ok">Live</span> · voice-beast.github.io · count to a million, Smash, kids version</td></tr>
-      <tr><td>Languages</td><td><span class="ok">Live</span> · English, Chinese</td></tr>
-      <tr><td>Privacy</td><td><span class="ok">Live</span> · no accounts for kids, no audio stored</td></tr>
-      <tr><td>YouTube</td><td><span class="ok">Live</span> · @VoiceBeastCount, daily Shorts</td></tr>
-      <tr><td>World lobby</td><td>In progress · live sessions, survival curve</td></tr>
-      <tr><td>Scale</td><td>Built on Cloudflare; our engineering team takes over when traffic grows</td></tr>
-    </table>
-  </div>
-</section>
-
-<section class="slide" data-n="Contact">
-  <div>
-    <div class="eye">One reply is enough</div>
-    <h1>Can we have <em>10 minutes</em><br>of your team's time?</h1>
-    <p class="lead">Reply to our email, or leave a comment on our channel. We will prepare whatever you need for option A, B, C or D.</p>
-    <p class="small" style="margin-top:20px">Voice Beast 專注聲 is a fan-made tribute to MrBeast's counting challenge and is not affiliated with MrBeast. Made by Flow Chain Tech (賦產科技), Taiwan.</p>
-  </div>
-  <div class="panel">
-    <p class="cta">Play: <a href="https://voice-beast.github.io/" target="_blank" rel="noopener">voice-beast.github.io</a></p>
-    <p class="cta" style="margin-top:14px">Watch: <a href="https://www.youtube.com/@VoiceBeastCount" target="_blank" rel="noopener">@VoiceBeastCount</a></p>
-    <div class="brick" id="b5" style="margin-top:22px"><div class="n">1,000,000</div><div class="s">LET'S COUNT TOGETHER</div></div>
-  </div>
-</section>
-</main>
-
-<footer class="foot"><span>Pitch V1 · 13 Dec 2026 · ← → keys to move</span><span class="nav"><button id="prev">← Back</button><button id="next">Next →</button></span></footer>
+<nav class="top" id="top"><div class="rail"></div><div class="wave" id="wave"><i></i><i></i></div></nav>
+<main id="main"></main>
+<footer class="foot"><span id="ver"></span><span class="nav"><button id="prev"></button><button id="next"></button></span></footer>
 </div>
 <script>
 'use strict';
-const $=s=>document.querySelector(s);
-const S=[...document.querySelectorAll('.slide')];let cur=0;
-const rail=$('#rail');
-S.forEach((s,i)=>{const b=document.createElement('button');b.className='st';b.innerHTML='<b>'+(i+1)+'</b>'+s.dataset.n;b.onclick=()=>go(i);rail.appendChild(b)});
-function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,j)=>s.classList.toggle('on',j===cur));
- [...rail.querySelectorAll('.st')].forEach((b,j)=>{b.classList.toggle('on',j===cur);b.classList.toggle('done',j<cur)});
- const t=rail.querySelectorAll('.st')[cur],r=rail.getBoundingClientRect(),a=t.getBoundingClientRect();$('#wave').style.left=(a.right-r.left-18)+'px';
- history.replaceState(null,'','#'+(cur+1))}
-window.go=go;
-$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-addEventListener('resize',()=>go(cur));
-// slide 1 demo
-let n0=1;$('#b0').onclick=()=>{n0++;$('#b0n').textContent=n0.toLocaleString('en-US')};
-// slide 2 demo
-$('#say57').onclick=()=>{$('#b1').classList.remove('bad');$('#b1n').textContent='58';$('#b1s').textContent='CORRECT — NEXT BRICK'};
-$('#say75').onclick=()=>{$('#b1').classList.add('bad');$('#b1s').textContent='YOU SAID 75 — RUN OVER'};
-// slide 3 sim
-const dots=$('#dots');for(let i=0;i<100;i++)dots.appendChild(document.createElement('span'));
-let wc=0,timer=null;function drawWC(){$('#wc').textContent=Math.floor(wc).toLocaleString('en-US');$('#wcb').style.width=(wc/1e6*100)+'%';
- const lit=Math.floor(wc/1e4);[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<lit))}
-$('#sim').onclick=()=>{if(timer)return;let v=1,tick=0;timer=setInterval(()=>{tick++;v=Math.min(v*1.18+3,40000);wc=Math.min(1e6,wc+v*12);$('#wct').textContent=Math.round(v).toLocaleString('en-US')+' simulated viewers counting';drawWC();if(wc>=1e6){clearInterval(timer);timer=null;$('#wct').textContent='1,000,000 reached (simulation)'}},120)};
-$('#simr').onclick=()=>{clearInterval(timer);timer=null;wc=0;$('#wct').textContent='Press play to simulate viewers joining.';drawWC()};
-// slide 4 options
-$('#opts').addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o))});
-const h=parseInt(location.hash.slice(1));go(h>0?h-1:0);
+let L='en';
+try{L=localStorage.getItem('vbp_lang')||((navigator.language||'').startsWith('zh')?'zh':'en')}catch(e){}
+const t=o=>typeof o==='string'?o:(o[L]||o.en);
+const ROLES=[
+ [1,{en:'UI/UX & front-end',zh:'UI/UX 與前端'},{en:'Game screens and interface',zh:'遊戲畫面與介面'},{en:'Existing team',zh:'現有成員'}],
+ [1,{en:'Back-end architect',zh:'後端架構'},{en:'Live lobby, data, scaling',zh:'即時大廳、資料、擴充'},{en:'Existing team',zh:'現有成員'}],
+ [1,{en:'Operations analyst',zh:'營運分析'},{en:'Metrics, reports, impact data',zh:'數據、報表、成效'},{en:'Existing team',zh:'現有成員'}],
+ [1,{en:'Learning designer',zh:'教育內容設計'},{en:'Focus and math levels for kids',zh:'專注力與數學關卡'},{en:'New hire',zh:'新招募'}],
+ [2,{en:'Game front-end engineer',zh:'遊戲前端工程師'},{en:'New modes, mobile',zh:'新玩法、手機版'},{en:'New hire',zh:'新招募'}],
+ [2,{en:'Voice / AI engineer',zh:'語音／AI 工程師'},{en:'Better recognition for kids\' voices',zh:'提高小孩聲音辨識率'},{en:'New hire',zh:'新招募'}],
+ [2,{en:'Video & social',zh:'影片與社群'},{en:'Daily Shorts, community',zh:'每日短片、社群'},{en:'New hire',zh:'新招募'}],
+ [2,{en:'Schools & parents outreach',zh:'學校與家長推廣'},{en:'Classrooms, competitions',zh:'進班級、辦比賽'},{en:'New hire',zh:'新招募'}],
+ [2,{en:'Admin & scholarships',zh:'行政與獎學金'},{en:'Accounts, scholarship payouts',zh:'帳務、獎學金發放'},{en:'New hire',zh:'新招募'}]];
+// monthly cost per person incl. labour & health insurance, NT$ (cap 70,000)
+const COST=[['founder',70000,1],['ui',70000,1],['be',70000,1],['ops',55000,1],['learn',55000,1],['gfe',65000,2],['ai',70000,2],['video',50000,2],['school',50000,2],['admin',45000,2]];
+const P1=COST.filter(c=>c[2]===1).reduce((a,c)=>a+c[1],0), P2=COST.reduce((a,c)=>a+c[1],0);
+const SYS=30000, ACT1=30000, ACT2=50000, SEED=1000000, FX=31;
+const M1=P1+SYS+ACT1, M2=P2+SYS+ACT2, TOTAL=M1*6+M2*12+SEED;
+const nt=n=>'NT$'+Math.round(n).toLocaleString('en-US'), usd=n=>'US$'+Math.round(n/FX/1000).toLocaleString('en-US')+'k';
+const S=[
+ {n:{en:'Why',zh:'為什麼'},subs:[{n:{en:'Every child counts',zh:'每個孩子都算數'},id:'why'}]},
+ {n:{en:'Model',zh:'模式'},subs:[{n:{en:'Adults pay, kids learn free',zh:'大人付費，小孩免費'},id:'model'}]},
+ {n:{en:'Team & money',zh:'團隊與錢'},subs:[{n:{en:'Team',zh:'團隊'},id:'team'},{n:{en:'Budget',zh:'預算'},id:'budget'},{n:{en:'Milestones',zh:'時程'},id:'time'}]},
+ {n:{en:'The games',zh:'兩個遊戲'},subs:[{n:{en:'Play now',zh:'直接玩'},id:'games'}]},
+ {n:{en:'The ask',zh:'請求'},subs:[{n:{en:'How you can help',zh:'怎麼幫'},id:'ask'}]},
+ {n:{en:'Status',zh:'現況'},subs:[{n:{en:'Honest status & contact',zh:'現況與聯絡'},id:'status'}]}];
+const P={
+why:()=>`<div><div class="eye">${t({en:'1 · Why we are doing this',zh:'1 · 為什麼做'})}</div>
+ <h1>${t({en:'Taiwan now has the <em>world\'s lowest</em> birth rate.',zh:'台灣的出生率，已經是<em>全世界最低</em>。'})}</h1>
+ <p class="lead">${t({en:'Only <b>107,812 babies</b> were born in Taiwan in 2025 — a record low. When every child is this rare, <b>every child counts</b>. We are building two free games that help Taiwan\'s kids grow: <b>Voice Beast</b> for focus, and <b>Battle-Top Math</b> for maths.',zh:'2025 年全台只出生 <b>107,812 個寶寶</b>，創歷史新低。孩子這麼少，<b>每一個孩子都很重要</b>。我們做兩個免費遊戲幫助台灣的孩子：<b>專注聲</b>練專注力，<b>竿趣學</b>練數學。'})}</p>
+ <p class="src">${t({en:'Sources: Taiwan Ministry of the Interior (2025 births, crude birth rate 4.62‰); National Development Council estimate of total fertility rate, Aug 2026.',zh:'資料來源：內政部（2025 年出生數、粗出生率 4.62‰）；國家發展委員會 2026 年 8 月總生育率估計。'})}</p></div>
+ <div class="panel"><div class="eye">${t({en:'Total fertility rate, 2025 (NDC estimate)',zh:'2025 總生育率（國發會估計）'})}</div>
+ <div class="bars" id="bars">${[['Taiwan','台灣',.78,1],['South Korea','南韓',.8],['Singapore','新加坡',.87],['Japan','日本',1.14],['Replacement','人口替代水準',2.1]].map(r=>`<div class="bar ${r[3]?'tw':''}"><span>${L==='zh'?r[1]:r[0]}</span><div class="tr"><i data-w="${r[2]/2.1*100}"></i></div><span class="v">${r[2]}</span></div>`).join('')}</div>
+ <div class="babies" id="babies">${'<span></span>'.repeat(100)}</div>
+ <p class="src" id="bcap">${t({en:'Each square = 1% of the births needed to keep the population stable. Tap to see how many are missing.',zh:'每格代表維持人口所需出生數的 1%。點一下看少了多少。'})}</p></div>`,
+model:()=>`<div><div class="eye">${t({en:'2 · How it pays for itself',zh:'2 · 怎麼活下去'})}</div>
+ <h1>${t({en:'<em>Adults pay.</em> Kids learn free.<br>Profits become scholarships.',zh:'<em>大人付費</em>，小孩免費，<br>獲利變成獎助學金。'})}</h1>
+ <p class="lead">${t({en:'A kids-only game cannot pay its own way. So we run a <b>dual model</b>: an adult version that earns money, and a kids\' version that stays free forever — no ads, no accounts, no personal data. After costs, <b>the profit funds scholarships for kids</b>.',zh:'只做小孩版很難獲利，所以我們採<b>雙重性質</b>：大人版負責賺錢，小孩版永遠免費，不放廣告、不用帳號、不收個資。扣掉營運成本後，<b>獲利拿去補助孩子的獎學金</b>。'})}</p></div>
+ <div class="panel"><div class="flow" id="flow">
+  <div class="node a on" data-k="in">${t({en:'Adult version',zh:'大人版'})}<small>${t({en:'earns revenue',zh:'帶來收入'})}</small></div><div class="arr">→</div>
+  <div class="node b" data-k="cost">${t({en:'Running costs',zh:'營運成本'})}<small>${t({en:'team, servers',zh:'團隊、主機'})}</small></div><div class="arr">→</div>
+  <div class="node c" data-k="sch">${t({en:'Scholarships',zh:'獎助學金'})}<small>${t({en:'public ledger',zh:'帳目公開'})}</small></div></div>
+  <div class="kids">${t({en:'Kids\' version: free forever · no ads · no accounts · no recordings',zh:'小孩版：永遠免費．不放廣告．不用帳號．不錄音'})}</div>
+  <div class="detail" id="fd"></div></div>`,
+team:()=>`<div><div class="eye">${t({en:'3-1 · Who we are',zh:'3-1 · 我們是誰'})}</div>
+ <h1>${t({en:'A small Taiwan team.<br><em>Ten people, max.</em>',zh:'台灣小團隊，<br><em>最多 10 個人</em>。'})}</h1>
+ <p class="lead">${t({en:'Flow Chain Tech (賦產科技) helps factories improve with lean management plus digital systems. We use the same discipline here: small team, measure everything, improve 1% a day.',zh:'賦產科技原本協助工廠用「精實管理＋數位系統」做改善。我們用同樣的紀律做這件事：小團隊、每件事都量化、每天進步 1%。'})}</p></div>
+ <div class="panel"><div class="founder"><div class="av">B</div><div><b>${t({en:'Bin Chang (張原賓) · Founder',zh:'張原賓・創辦人'})}</b>
+ <p>${t({en:'13+ years in manufacturing improvement — shoes, sporting goods, sanitary ceramics, marine propellers, health supplements. Trained in Toyota Production System practice; ran improvement and ERP projects in China, Vietnam and the Philippines (2011–2019); worked with a supplier to ZF headquarters (2020–2022); production manager at a listed health-supplement company (2022–2023); founded Flow Chain Tech in 2025.',zh:'13 年以上製造業改善經驗：鞋業、運動用品、衛浴陶瓷、船舶推進、保健食品。承襲豐田生產方式（TPS）現場改善；2011–2019 在中國、越南、菲律賓做改善與 ERP 專案；2020–2022 與 ZF 總部供應商合作；2022–2023 任上市保健食品廠生產主管；2025 年創立賦產科技。'})}</p></div></div>
+ <div class="roles">${ROLES.map(r=>`<div class="role ${r[0]===1?'p1':''}"><b>${t(r[1])}</b><span>${t(r[2])} · ${t(r[3])}</span></div>`).join('')}</div>
+ <div class="legend"><span><i style="background:var(--hit)"></i>${t({en:'Phase 1 (months 1–6)',zh:'第一階段（第 1–6 月）'})}</span><span><i style="background:var(--red)"></i>${t({en:'Phase 2 (months 7–18)',zh:'第二階段（第 7–18 月）'})}</span></div></div>`,
+budget:()=>`<div><div class="eye">${t({en:'3-2 · What it costs',zh:'3-2 · 要花多少'})}</div>
+ <h1>${t({en:'18 months, <em>'+usd(TOTAL)+'</em>.',zh:'18 個月，<em>'+nt(TOTAL)+'</em>。'})}</h1>
+ <p class="lead">${t({en:'Every salary is capped at <b>NT$70,000 a month</b> including labour and health insurance. Phase 1 runs with 5 people; Phase 2 grows to 10.',zh:'每人每月薪資<b>含勞健保不超過 7 萬元</b>。第一階段 5 人，第二階段增加到 10 人。'})}</p>
+ <p class="src">${t({en:'Exchange rate assumed at NT$31 = US$1. All figures are plans, not actuals.',zh:'匯率假設 1 美元 = 31 台幣。所有數字都是規劃，不是實際支出。'})}</p></div>
+ <div class="panel"><table>
+ <tr><th>${t({en:'Item',zh:'項目'})}</th><th class="r">${t({en:'Per month',zh:'每月'})}</th><th class="r">${t({en:'Months',zh:'月數'})}</th><th class="r">${t({en:'Subtotal',zh:'小計'})}</th></tr>
+ <tr><td>${t({en:'Phase 1 team (5)',zh:'第一階段團隊（5 人）'})}</td><td class="r">${nt(P1)}</td><td class="r">6</td><td class="r">${nt(P1*6)}</td></tr>
+ <tr><td>${t({en:'Phase 2 team (10)',zh:'第二階段團隊（10 人）'})}</td><td class="r">${nt(P2)}</td><td class="r">12</td><td class="r">${nt(P2*12)}</td></tr>
+ <tr><td>${t({en:'Servers & tools',zh:'主機與工具'})}</td><td class="r">${nt(SYS)}</td><td class="r">18</td><td class="r">${nt(SYS*18)}</td></tr>
+ <tr><td>${t({en:'School events & prizes',zh:'校園活動與獎品'})}</td><td class="r">${nt(ACT1)}–${nt(ACT2).replace('NT$','')}</td><td class="r">18</td><td class="r">${nt(ACT1*6+ACT2*12)}</td></tr>
+ <tr><td>${t({en:'First scholarship fund',zh:'第一屆獎學金'})}</td><td class="r">—</td><td class="r">—</td><td class="r">${nt(SEED)}</td></tr>
+ <tr class="tot"><td>${t({en:'Total',zh:'合計'})}</td><td></td><td></td><td class="r">${nt(TOTAL)}<br>≈ ${usd(TOTAL)}</td></tr></table>
+ <div class="slider"><input type="range" min="1" max="18" value="18" id="mo" aria-label="month"><div class="read"><span id="moL"></span><span class="big" id="moV"></span></div></div></div>`,
+time:()=>`<div><div class="eye">${t({en:'3-3 · When you will see results',zh:'3-3 · 多久看到成績'})}</div>
+ <h1>${t({en:'Break-even in <em>18 months</em>.<br>Then profit funds kids.',zh:'<em>18 個月</em>損益兩平，<br>之後獲利全給孩子。'})}</h1>
+ <p class="lead">${t({en:'These are targets we will report against every month, publicly.',zh:'這些是目標，我們每個月公開回報進度。'})}</p></div>
+ <div class="panel"><div class="tl" id="tl">${[
+  ['M3',{en:'10,000 kids have played',zh:'1 萬名孩子玩過'},{en:'Both games stable; 10 classrooms using them every week.',zh:'兩款遊戲穩定；10 個班級每週使用。'}],
+  ['M6',{en:'First adult revenue',zh:'大人版第一筆收入'},{en:'First paid company event or brand sponsor of a counter milestone.',zh:'第一場付費企業活動，或第一個認領計數器里程碑的品牌。'}],
+  ['M12',{en:'100,000 plays · first scholarships',zh:'累計 10 萬人次・頒第一屆獎學金'},{en:'Scholarships for kids who improve their focus or maths, with priority for low-income families. Rules drafted with a Taiwan education partner.',zh:'頒給專注力或數學有進步的孩子，經濟弱勢優先；規則與台灣教育夥伴一起訂。'}],
+  ['M18',{en:'Break-even',zh:'損益兩平'},{en:'Adult revenue covers running costs. From here, every extra dollar goes to scholarships.',zh:'大人版收入可以支付營運成本，之後多出的每一塊錢都進獎學金。'}]
+ ].map((m,i)=>`<div class="ms ${i===0?'on':''}"><b>${m[0]}</b>${t(m[1])}<p>${t(m[2])}</p></div>`).join('')}</div></div>`,
+games:()=>`<div><div class="eye">${t({en:'4 · The games',zh:'4 · 兩個遊戲'})}</div>
+ <h1>${t({en:'Both are <em>live</em>.<br>Tap and play.',zh:'兩個都<em>已上線</em>，<br>點了就能玩。'})}</h1>
+ <p class="lead">${t({en:'Voice Beast is our tribute to your 2017 counting video: say every number out loud, one mistake and it\'s over.',zh:'專注聲致敬你 2017 年的數數影片：每個數字都要念出來，念錯就結束。'})}</p></div>
+ <div class="panel games">
+  <div class="game"><div class="ic" style="background:var(--hit)">VB</div><b>${t({en:'Voice Beast · Focus',zh:'專注聲・專注力'})}</b><p>${t({en:'Count to a million with your voice. Kids\' version trains focus with a shuffled-keypad rescue. English and Chinese.',zh:'用聲音數到 100 萬。小孩版用打亂的鍵盤救援練專注。中英文。'})}</p><a class="go" href="https://voice-beast.github.io/" target="_blank" rel="noopener">${t({en:'Play Voice Beast →',zh:'玩專注聲 →'})}</a></div>
+  <div class="game"><div class="ic" style="background:#ff8a5b">∑</div><b>${t({en:'Battle-Top Math · 竿趣學',zh:'竿趣學・數學'})}</b><p>${t({en:'Kids answer multiplication and subtraction to power up spinning tops and battle friends. Built for Taiwan primary schools (Chinese).',zh:'答對乘法、減法讓戰鬥陀螺變強，和同學對戰。為台灣國小設計（中文）。'})}</p><a class="go" href="https://binchang2026.github.io/ganquxue/" target="_blank" rel="noopener">${t({en:'Play Battle-Top Math →',zh:'玩竿趣學 →'})}</a></div></div>`,
+ask:()=>`<div><div class="eye">${t({en:'5 · The ask',zh:'5 · 請求'})}</div>
+ <h1>${t({en:'Jimmy, can you <em>help us count</em>?',zh:'Jimmy，可以<em>幫我們一起數</em>嗎？'})}</h1>
+ <p class="lead">${t({en:'Any one of these changes everything for Taiwan\'s kids. Pick the one that fits you.',zh:'下面任何一個，都能改變台灣孩子的機會。選你方便的那一個。'})}</p></div>
+ <div class="panel opts" id="opts">
+  <button class="opt on"><b>${t({en:'A · One shout-out',zh:'A · 喊一聲'})}</b><span>${t({en:'"Can you beat my count?" in one Short or post. Traffic to the adult version is what funds the kids.',zh:'在一支短片或一則貼文說「你能數贏我嗎？」。大人版的流量，就是孩子獎學金的來源。'})}</span></button>
+  <button class="opt"><b>${t({en:'B · Count with us',zh:'B · 一起數'})}</b><span>${t({en:'A live "World Count": your viewers push one shared counter to 1,000,000, and every milestone unlocks a scholarship.',zh:'一場「全世界一起數」：觀眾一起把計數器推到 100 萬，每到一個里程碑就解鎖一筆獎學金。'})}</span></button>
+  <button class="opt"><b>${t({en:'C · Back the 18 months',zh:'C · 支持這 18 個月'})}</b><span>${t({en:'Invest or sponsor the '+usd(TOTAL)+' plan, in full or in part. We report every dollar publicly, every month.',zh:'投資或贊助這份 '+nt(TOTAL)+' 的計畫，全部或部分都可以。每一塊錢的去向，每月公開。'})}</span></button>
+  <button class="opt"><b>${t({en:'D · Your own idea',zh:'D · 你的點子'})}</b><span>${t({en:'Tell us what would make this worth your time. We can change the games within days.',zh:'告訴我們怎樣才值得你花時間，我們幾天內就能改遊戲。'})}</span></button></div>`,
+status:()=>`<div><div class="eye">${t({en:'6 · Honest status',zh:'6 · 誠實現況'})}</div>
+ <h1>${t({en:'We just started.<br><em>Real numbers</em> only.',zh:'我們剛開始，<br>只放<em>真實數字</em>。'})}</h1>
+ <p class="lead">${t({en:'Voice Beast launched on <b>13 Dec 2026</b>. We will not invent traction; we will send real numbers as they grow.',zh:'專注聲在 <b>2026 年 12 月 13 日</b>上線。我們不編造成績，有真實數字就更新給你。'})}</p>
+ <p class="src">${t({en:'Voice Beast is a fan-made tribute to MrBeast\'s counting challenge and is not affiliated with MrBeast. Made by Flow Chain Tech (賦產科技), Taiwan.',zh:'專注聲是致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。賦產科技（台灣）製作。'})}</p></div>
+ <div class="panel"><table>
+  <tr><td>${t({en:'Voice Beast',zh:'專注聲'})}</td><td><span style="color:var(--ok);font-weight:900">${t({en:'Live',zh:'上線'})}</span> · voice-beast.github.io</td></tr>
+  <tr><td>${t({en:'Battle-Top Math',zh:'竿趣學'})}</td><td><span style="color:var(--ok);font-weight:900">${t({en:'Live',zh:'上線'})}</span> · ${t({en:'classroom codes, 2-device battles',zh:'班級代碼、雙裝置對戰'})}</td></tr>
+  <tr><td>YouTube</td><td><a href="https://www.youtube.com/@VoiceBeastCount" target="_blank" rel="noopener">@VoiceBeastCount</a> · ${t({en:'daily Shorts',zh:'每日短片'})}</td></tr>
+  <tr><td>${t({en:'Players so far',zh:'目前玩家'})}</td><td>${t({en:'Day 1 — numbers coming',zh:'第 1 天，數字累積中'})}</td></tr>
+  <tr><td>${t({en:'Contact',zh:'聯絡'})}</td><td>${t({en:'Reply to our email, or comment on our channel',zh:'回覆我們的信，或在頻道留言'})}</td></tr></table></div>`
+};
+const flat=[];S.forEach((s,i)=>s.subs.forEach((u,j)=>flat.push([i,j,u.id])));
+let cur=0;
+function buildTop(){const top=document.getElementById('top');top.querySelectorAll('.col,.lang').forEach(e=>e.remove());
+ S.forEach((s,i)=>{const c=document.createElement('div');c.className='col';
+  c.innerHTML=`<button class="st" data-i="${i}"><b>${i+1}</b>${t(s.n)}</button><div class="subs">${s.subs.map((u,j)=>`<button class="sub" data-f="${flat.findIndex(f=>f[0]===i&&f[1]===j)}">${s.subs.length>1?(i+1)+'-'+(j+1)+' ':''}${t(u.n)}</button>`).join('')}</div>`;top.appendChild(c)});
+ const lg=document.createElement('div');lg.className='lang';lg.innerHTML=`<button data-l="en" class="${L==='en'?'on':''}">EN</button><button data-l="zh" class="${L==='zh'?'on':''}">中文</button>`;top.appendChild(lg)}
+function render(){const [i,j,id]=flat[cur];const m=document.getElementById('main');m.innerHTML=`<section class="pg on">${P[id]()}</section>`;
+ document.querySelectorAll('.st').forEach(b=>{const k=+b.dataset.i;b.classList.toggle('on',k===i);b.classList.toggle('done',k<i)});
+ document.querySelectorAll('.sub').forEach(b=>b.classList.toggle('on',+b.dataset.f===cur));
+ const st=document.querySelector('.st.on'),top=document.getElementById('top');if(st){const a=st.getBoundingClientRect(),r=top.getBoundingClientRect();document.getElementById('wave').style.left=(a.right-r.left-18)+'px'}
+ document.getElementById('prev').textContent=t({en:'← Back',zh:'← 上一頁'});document.getElementById('next').textContent=t({en:'Next →',zh:'下一頁 →'});
+ document.getElementById('ver').textContent=t({en:'Pitch V2 · 13 Dec 2026 · ← → keys',zh:'提案 V2・2026/12/13・可用 ← → 鍵'});
+ history.replaceState(null,'','#'+id);wire(id)}
+function wire(id){
+ if(id==='why'){setTimeout(()=>document.querySelectorAll('#bars i').forEach(e=>e.style.width=e.dataset.w+'%'),60);
+  const bb=document.getElementById('babies');bb.onclick=()=>{const sp=bb.querySelectorAll('span');const keep=Math.round(.78/2.1*100);sp.forEach((s,k)=>setTimeout(()=>s.classList.toggle('off',k>=keep),k*12));
+   document.getElementById('bcap').textContent=t({en:'Taiwan has only about '+keep+'% of the births it needs. The dark squares are the children who are missing.',zh:'台灣只有維持人口所需出生數的約 '+keep+'%，暗掉的格子就是少掉的孩子。'})}}
+ if(id==='model'){const D={in:{en:'<b>Where adult revenue comes from:</b> company events (year-end parties and team building), brands that sponsor counter milestones ("every 100,000 numbers, Brand X funds a scholarship"), custom challenge rooms for creators, and ads on the adult version only.',zh:'<b>大人版收入來源：</b>企業包場（尾牙、團建）、品牌認領計數器里程碑（「每到 10 萬，○○ 捐一筆獎學金」）、創作者客製挑戰房、只放在大人版的廣告。'},
+  cost:{en:'<b>Running costs:</b> a team of up to 10 (each capped at NT$70,000 a month incl. insurance), servers and tools, school events. See page 3-2.',zh:'<b>營運成本：</b>最多 10 人的團隊（每人每月含勞健保不超過 7 萬）、主機與工具、校園活動。見 3-2 頁。'},
+  sch:{en:'<b>Scholarships:</b> everything left after costs goes to a scholarship fund with a public monthly ledger. Kids who improve their focus or maths, with priority for low-income families.',zh:'<b>獎助學金：</b>扣掉成本後全部進獎學金基金，帳目每月公開。發給專注力或數學有進步的孩子，經濟弱勢優先。'}};
+  const fd=document.getElementById('fd');const show=k=>{fd.innerHTML=t(D[k]);document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.k===k))};show('in');
+  document.getElementById('flow').onclick=e=>{const n=e.target.closest('.node');if(n)show(n.dataset.k)}}
+ if(id==='budget'){const mo=document.getElementById('mo');const up=()=>{const m=+mo.value;const spent=m<=6?M1*m:M1*6+M2*(m-6);const v=spent+(m===18?SEED:0);
+  document.getElementById('moL').textContent=t({en:'Cumulative by month '+m+(m===18?' (incl. scholarship fund)':''),zh:'到第 '+m+' 個月累計'+(m===18?'（含獎學金）':'')});document.getElementById('moV').textContent=L==='zh'?nt(v):usd(v)};mo.oninput=up;up()}
+ if(id==='time'){document.getElementById('tl').onclick=e=>{const m=e.target.closest('.ms');if(!m)return;document.querySelectorAll('.ms').forEach(x=>x.classList.toggle('on',x===m))}}
+ if(id==='ask'){document.getElementById('opts').onclick=e=>{const o=e.target.closest('.opt');if(o)document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o))}}}
+function go(k){cur=Math.max(0,Math.min(flat.length-1,k));render()}
+document.getElementById('top').addEventListener('click',e=>{const s=e.target.closest('.st'),u=e.target.closest('.sub'),l=e.target.closest('.lang button');
+ if(l){L=l.dataset.l;try{localStorage.setItem('vbp_lang',L)}catch(_){}document.documentElement.lang=L==='zh'?'zh-Hant':'en';buildTop();render();return}
+ if(u)go(+u.dataset.f);else if(s)go(flat.findIndex(f=>f[0]===+s.dataset.i))});
+document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('resize',render);
+const h=location.hash.slice(1);buildTop();document.documentElement.lang=L==='zh'?'zh-Hant':'en';go(Math.max(0,flat.findIndex(f=>f[2]===h)));
 </script>
 </body>
 </html>
