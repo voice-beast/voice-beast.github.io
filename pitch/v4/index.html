@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Voice Beast · A pitch for MrBeast</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Noto+Sans+TC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: short, loud, honest. IDEA: the pitch IS a thumbnail. PICTURE: counter smashing toward 1,000,000.
+   COLOUR and TYPE: black stage, thumbnail yellow #ffe14d, red #ff2d3d, sky #2fb8ff; Inter 900 + Noto Sans TC 900.
+   LAYOUT: one screen — thumbnail left, 3 lines + 1 ask right, one small link for the full plan. */
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#0b0c10;color:#fff;font-family:Inter,"Noto Sans TC",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:min(1180px,100%);display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}
+.lang{position:fixed;top:14px;right:16px;display:flex;gap:6px}
+.lang button{background:#1c1e26;color:#aab;border:0;border-radius:99px;padding:6px 12px;font:700 13px Inter;cursor:pointer}
+.lang button.on{background:#ffe14d;color:#111}
+/* thumbnail */
+.thumb{container-type:inline-size;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 70% 40%,#2fb8ff 0,#1460d8 45%,#0a2a7a 100%);box-shadow:0 20px 60px rgba(47,184,255,.25)}
+.burst{position:absolute;inset:-40%;background:repeating-conic-gradient(rgba(255,255,255,.09) 0 8deg,transparent 8deg 16deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.big{position:absolute;left:5%;top:16%;font:900 11cqw/1 Inter;color:#ffe14d;letter-spacing:-.15cqw;-webkit-text-stroke:.5cqw #111;paint-order:stroke fill;text-shadow:0 1cqw 0 #111}
+.big small{display:block;font-size:.32em;color:#fff;letter-spacing:0;margin-bottom:6px}
+.mic{position:absolute;right:5%;bottom:9%;width:22%}
+.cracks span{position:absolute;font:900 3.8cqw Inter;color:#fff;background:#111;padding:.5cqw 1.5cqw;border-radius:8px;animation:pop 1.6s ease-out infinite;opacity:0}
+.cracks span:nth-child(1){left:8%;bottom:14%;animation-delay:.1s}
+.cracks span:nth-child(2){left:26%;bottom:26%;animation-delay:.5s}
+.cracks span:nth-child(3){left:44%;bottom:12%;animation-delay:.9s}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:scale(1.15)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-14px)}}
+.arrow{position:absolute;right:25%;top:54%;width:11%;transform:rotate(25deg);filter:drop-shadow(0 4px 0 #111)}
+.dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.85);font:700 13px Inter;padding:2px 6px;border-radius:4px}
+.vtitle{margin-top:14px;font:900 clamp(18px,1.9vw,24px)/1.25 Inter,"Noto Sans TC";min-height:2.5em}
+.vmeta{color:#8a8f9c;font:500 14px Inter,"Noto Sans TC";margin-top:4px}
+.pick{display:flex;gap:6px;margin-top:10px}
+.pick button{background:#1c1e26;color:#cfd3dc;border:0;border-radius:8px;padding:5px 10px;font:700 12px Inter,"Noto Sans TC";cursor:pointer}
+.pick button.on{background:#ff2d3d;color:#fff}
+/* right side */
+.to{font:700 14px Inter;color:#ffe14d;letter-spacing:.08em;text-transform:uppercase}
+.lines{list-style:none;padding:0;margin:18px 0 26px;display:grid;gap:16px}
+.lines li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font:700 clamp(17px,1.6vw,21px)/1.4 Inter,"Noto Sans TC"}
+.lines b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:900 18px Inter;color:#111}
+.lines li:nth-child(1) b{background:#ff2d3d;color:#fff}.lines li:nth-child(2) b{background:#2fb8ff}.lines li:nth-child(3) b{background:#ffe14d}
+.lines em{font-style:normal;color:#ffe14d}
+.ask{background:#ffe14d;color:#111;border-radius:16px;padding:18px 20px;box-shadow:0 6px 0 #b89a00}
+.ask .k{font:900 13px Inter;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.ask .q{font:900 clamp(22px,2.3vw,30px)/1.2 Inter,"Noto Sans TC";margin-top:4px}
+.row{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.play{background:#ff2d3d;color:#fff;text-decoration:none;font:900 18px Inter,"Noto Sans TC";padding:14px 22px;border-radius:12px;box-shadow:0 5px 0 #8f0d18}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 #8f0d18}
+.more{color:#8a8f9c;font:500 14px Inter,"Noto Sans TC";text-decoration:none;border-bottom:1px dashed #555}
+.more:hover{color:#fff}
+.sig{margin-top:20px;color:#8a8f9c;font:500 13px/1.5 Inter,"Noto Sans TC"}
+.sig strong{color:#fff}
+.sig{display:flex;gap:14px;align-items:center}
+.sig img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #ffe14d;flex:none}
+.aboutbtn{display:inline-block;margin-top:6px;background:none;border:1px solid #ffe14d;color:#ffe14d;border-radius:99px;padding:4px 12px;font:700 13px Inter,"Noto Sans TC";cursor:pointer}
+.aboutbtn:hover{background:#ffe14d;color:#111}
+.ov{position:fixed;inset:0;background:rgba(5,6,10,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+.ov.on{display:flex}
+.panel{width:min(980px,100%);max-height:92vh;overflow:auto;background:#14161d;border:1px solid #2a2d38;border-radius:20px;padding:24px 26px;position:relative}
+.x{position:absolute;top:12px;right:14px;background:#1f222c;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font:700 18px Inter;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{background:#1f222c;color:#cfd3dc;border:0;border-radius:99px;padding:8px 16px;font:900 14px Inter,"Noto Sans TC";cursor:pointer}
+.tabs button.on{background:#ffe14d;color:#111}
+.pg{display:none}.pg.on{display:grid;grid-template-columns:220px 1fr;gap:26px}
+.pg h3{font:900 26px/1.2 Inter,"Noto Sans TC"}.pg .role{color:#ffe14d;font:700 14px Inter,"Noto Sans TC";margin:4px 0 14px}
+.pg p{color:#cfd3dc;font:500 15px/1.6 Inter,"Noto Sans TC"}
+.side img{width:100%;border-radius:16px;border:3px solid #ffe14d}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips span{background:#1f222c;border-radius:8px;padding:4px 9px;font:700 12px Inter,"Noto Sans TC";color:#cfd3dc}
+.tl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.tl li{display:grid;grid-template-columns:92px 1fr;gap:12px;font:500 14px/1.5 Inter,"Noto Sans TC";color:#e6e8ee}
+.tl li b{color:#2fb8ff;font:900 13px Inter}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;font:700 13px Inter,"Noto Sans TC"}
+.chain span{background:#1f222c;border-radius:8px;padding:6px 10px}.chain span:last-child{background:#ff2d3d}
+.chain i{color:#ffe14d;font-style:normal}
+.big3{display:grid;gap:10px}.big3 div{background:#1f222c;border-radius:14px;padding:14px}
+.big3 strong{display:block;font:900 30px Inter;color:#ffe14d}.big3 small{color:#aab0bd;font:500 13px Inter,"Noto Sans TC"}
+.lnk{display:inline-block;margin-top:16px;color:#2fb8ff;font:700 14px Inter}
+@media (max-width:820px){.pg.on{grid-template-columns:1fr}.side img{width:120px}.big3{grid-template-columns:repeat(3,1fr)}.big3 strong{font-size:22px}}
+.src{position:fixed;left:16px;bottom:10px;color:#5d6270;font:500 11px Inter,"Noto Sans TC"}
+@media (max-width:820px){html,body{height:auto}body{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:52px 16px 40px}.wrap{grid-template-columns:1fr;gap:22px}.src{position:static;margin-top:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.cracks span{opacity:1}}
+</style>
+</head>
+<body>
+<div class="lang"><button data-l="en" class="on">EN</button><button data-l="zh">中文</button></div>
+<main class="wrap">
+  <section>
+    <div class="thumb" aria-label="Mock video thumbnail">
+      <div class="burst"></div>
+      <div class="big"><small data-t="small"></small><span id="n">0</span></div>
+      <div class="cracks"><span>98</span><span>99</span><span>100!</span></div>
+      <svg class="arrow" viewBox="0 0 100 60"><path d="M0 22h62V4l38 26-38 26V38H0z" fill="#ff2d3d" stroke="#111" stroke-width="4"/></svg>
+      <svg class="mic" viewBox="0 0 120 160" aria-hidden="true">
+        <rect x="30" y="6" width="60" height="92" rx="30" fill="#ffe14d" stroke="#111" stroke-width="6"/>
+        <path d="M44 30h32M44 48h32M44 66h32" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <path d="M14 70c0 30 20 48 46 48s46-18 46-48" fill="none" stroke="#111" stroke-width="7"/>
+        <path d="M60 118v26M34 150h52" stroke="#111" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <div class="dur">40:00:00</div>
+    </div>
+    <div class="vtitle" id="vt"></div>
+    <div class="vmeta" data-t="meta"></div>
+    <div class="pick" id="pick"></div>
+  </section>
+  <section>
+    <div class="to" data-t="to"></div>
+    <ul class="lines">
+      <li><b>1</b><span data-t="l1"></span></li>
+      <li><b>2</b><span data-t="l2"></span></li>
+      <li><b>3</b><span data-t="l3"></span></li>
+    </ul>
+    <div class="ask"><div class="k" data-t="askk"></div><div class="q" data-t="ask"></div></div>
+    <div class="row">
+      <a class="play" href="https://voice-beast.github.io/" target="_blank" rel="noopener" data-t="play"></a>
+      <a class="more" href="https://voice-beast.github.io/pitch/" target="_blank" rel="noopener" data-t="more"></a>
+    </div>
+    <div class="sig"><img src="founder.jpg" alt="Yuan-Bin Chang"><div><div data-t="sig"></div><button class="aboutbtn" id="ab" data-t="about"></button></div></div>
+  </section>
+</main>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel">
+<button class="x" id="x" aria-label="Close">×</button>
+<div class="tabs"><button data-p="me" class="on" data-t="tme"></button><button data-p="co" data-t="tco"></button></div>
+<section class="pg on" id="pg-me">
+ <div class="side"><img src="founder.jpg" alt=""><div class="chips" data-t="chips"></div></div>
+ <div><h3 data-t="mename"></h3><div class="role" data-t="merole"></div><p data-t="mebio"></p>
+ <ul class="tl" data-t="metl"></ul><p style="margin-top:14px" data-t="mewhy"></p></div>
+</section>
+<section class="pg" id="pg-co">
+ <div class="big3" data-t="cobig"></div>
+ <div><h3 data-t="coname"></h3><div class="role" data-t="corole"></div><p data-t="cobio"></p>
+ <div class="chain" data-t="chain"></div><ul class="tl" data-t="coteam"></ul>
+ <a class="lnk" href="https://flowchaintech.com/about" target="_blank" rel="noopener">flowchaintech.com →</a></div>
+</section></div></div>
+<div class="src" data-t="src"></div>
+<script>
+const T={
+ en:{about:"Learn more about us →",tme:"The founder",tco:"The company",
+  chips:"<span>13+ yrs on factory floors</span><span>China · Vietnam · Philippines · Taiwan</span><span>Lean / TPS</span>",
+  mename:"Yuan-Bin Chang",merole:"Founder, Flow Chain Tech · Tainan, Taiwan",
+  mebio:"I’ve spent 13+ years inside factories — footwear, sporting goods, sanitary ceramics, ship propellers, health food — fixing how work flows, one step at a time.",
+  metl:"<li><b>2011–2019</b>Whole-factory improvement and ERP rollouts in China, Vietnam and the Philippines — proving the methods can be copied across countries.</li><li><b>2020–2022</b>Kaohsiung drive-system plant, working with ZF headquarters.</li><li><b>2022–2023</b>Production manager at a listed health-food company in Tainan, with a digital system rollout.</li><li><b>2025–now</b>Founded Flow Chain Tech.</li>",
+  mewhy:"Why Voice Beast: my whole career is “build a method once, then copy it everywhere.” This game tests the same idea — one small team plus an AI crew running it every day.",
+  coname:"Flow Chain Tech (賦產科技)",corole:"Founded 2025 · Tainan, Taiwan",
+  cobio:"We help small and mid-sized manufacturers improve: on-site process diagnosis, production scheduling, digital production tools, and training in-house improvement staff. Our belief: improvement isn’t a one-off project, it’s a skill that keeps running.",
+  chain:"<span>Taiichi Ohno (TPS)</span><i>→</i><span>Iwata &amp; Nakao</span><i>→</i><span>Mentor W.C. Hsu</span><i>→</i><span>Our founder</span>",
+  coteam:"<li><b>Founder</b>Product, operations, process design.</li><li><b>Co-founder</b>Software &amp; back-end systems (16 yrs).</li><li><b>Co-founder</b>Web/app UI design &amp; development (10+ yrs).</li>",
+  cobig:"<div><strong>13+</strong><small>years of factory improvement</small></div><div><strong>4</strong><small>countries worked in</small></div><div><strong>3</strong><small>founders on the team</small></div>",
+  small:"KIDS COUNTED TO",meta:"Voice Beast · free voice game · mock thumbnail",to:"Hi Jimmy — 30 seconds, 3 lines, 1 ask",
+  l1:"Taiwan has <em>the lowest birth rate in the world</em>. Raising a kid feels too costly and too worrying.",
+  l2:"So we turned your 2017 count to 100,000 into a <em>free voice game</em>: kids count out loud, one mistake and it’s over. It trains focus.",
+  l3:"Adults pay to play their version. <em>The profit becomes scholarships</em> for Taiwan’s kids.",
+  askk:"The ask",ask:"One shout-out. That’s it.",play:"▶ Play it in 30 seconds",more:"Full plan: team, budget, timeline →",
+  sig:"<strong>Yuan-Bin Chang</strong> · Founder, Flow Chain Tech · Taiwan<br>Kids’ version: free forever. No ads, no accounts, no recordings.",
+  src:"Birth rate: CIA World Factbook estimate (Taiwan ranked last). Thumbnail is a mock-up.",
+  titles:["Can 100,000 Kids Count to 1,000,000?","I Built a Game for the Country With the Fewest Babies","Kids vs. My 40-Hour Counting Record"],pickL:["Title A","Title B","Title C"]},
+ zh:{about:"了解更多關於我們 →",tme:"創辦人",tco:"公司",
+  chips:"<span>傳產現場 13 年以上</span><span>中國・越南・菲律賓・台灣</span><span>精實／TPS</span>",
+  mename:"張原賓",merole:"賦產科技 創辦人・台灣台南",
+  mebio:"我在工廠現場待了 13 年以上，做過鞋業、運動用品、衛生瓷器、船用螺旋槳、保健食品，一步一步改善工作的流動。",
+  metl:"<li><b>2011–2019</b>在中國、越南、菲律賓參與全廠改善與 ERP 上線，驗證方法能跨國複製。</li><li><b>2020–2022</b>高雄傳動工廠，對口 ZF 總部。</li><li><b>2022–2023</b>台南上櫃保健食品公司生產經理，結合數位系統導入。</li><li><b>2025 至今</b>創立賦產科技。</li>",
+  mewhy:"為什麼做專注聲：我的工作一直是「方法做一次，到處都能複製」。這個遊戲測試的是同一件事：小團隊加上 AI 團隊，每天自己營運。",
+  coname:"賦產科技 Flow Chain Tech",corole:"2025 年成立・台灣台南",
+  cobio:"我們協助中小型製造業做改善：現場流程診斷、生產排程優化、生產溝通數位工具、培訓內部改善人員。我們相信：改善不只是一次專案，而是持續運轉的能力。",
+  chain:"<span>大野耐一（TPS）</span><i>→</i><span>岩田良樹・中尾千尋</span><i>→</i><span>許文治老師</span><i>→</i><span>創辦人</span>",
+  coteam:"<li><b>創辦人</b>產品、營運、流程設計。</li><li><b>共同創辦人</b>軟體與後端系統（16 年）。</li><li><b>共同創辦人</b>網頁／App UI 設計與開發（10 年以上）。</li>",
+  cobig:"<div><strong>13+</strong><small>年工廠改善</small></div><div><strong>4</strong><small>個國家的現場</small></div><div><strong>3</strong><small>位創辦團隊成員</small></div>",
+  small:"孩子們數到",meta:"專注聲 Voice Beast · 免費語音遊戲 · 縮圖為示意",to:"Jimmy 你好 — 30 秒、3 句話、1 個請求",
+  l1:"台灣的<em>出生率是全世界最低</em>，大家覺得養孩子太貴、太讓人擔心。",
+  l2:"所以我們把你 2017 年數到 10 萬，做成<em>免費的語音遊戲</em>：孩子大聲數數，念錯一次就結束，訓練專注力。",
+  l3:"大人版付費玩，<em>賺到的錢變成</em>台灣孩子的<em>獎學金</em>。",
+  askk:"請求",ask:"喊一聲就好。",play:"▶ 30 秒玩玩看",more:"完整計畫：團隊、預算、時程 →",
+  sig:"<strong>張原賓</strong> · 賦產科技 創辦人 · 台灣<br>兒童版永久免費：沒有廣告、不用帳號、不錄音。",
+  src:"出生率：CIA World Factbook 估計（台灣排最後）。縮圖為示意。",
+  titles:["10 萬個孩子能數到 100 萬嗎？","我替全世界寶寶最少的國家做了一個遊戲","孩子們 vs. 我 40 小時的數數紀錄"],pickL:["標題 A","標題 B","標題 C"]}
+};
+let L='en',ti=0;
+try{L=localStorage.getItem('vb_pitch_l')||'en';ti=+(localStorage.getItem('vb_pitch_t')||0)}catch(e){}
+function render(){
+  const d=T[L];document.documentElement.lang=L==='zh'?'zh-Hant':'en';
+  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=d[e.dataset.t]);
+  document.getElementById('vt').textContent=d.titles[ti];
+  const p=document.getElementById('pick');p.innerHTML='';
+  d.pickL.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;if(i===ti)b.className='on';b.onclick=()=>{ti=i;try{localStorage.setItem('vb_pitch_t',i)}catch(e){}render()};p.appendChild(b)});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('vb_pitch_l',L)}catch(e){}render()});
+render();
+const ov=document.getElementById('ov'),ab=document.getElementById('ab');
+function op(){ov.classList.add('on');document.getElementById('x').focus()}
+function cl(){ov.classList.remove('on');ab.focus()}
+ab.onclick=op;document.getElementById('x').onclick=cl;
+ov.onclick=e=>{if(e.target===ov)cl()};addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pg').forEach(g=>g.classList.toggle('on',g.id==='pg-'+b.dataset.p))});
+if(location.hash==='#about')op();
+// counter climbs toward 1,000,000 then holds
+const n=document.getElementById('n');let v=0;const t0=performance.now();
+(function tick(t){const k=Math.min(1,(t-t0)/3500);v=Math.floor(1000000*(1-Math.pow(1-k,3)));n.textContent=v.toLocaleString('en-US');if(k<1)requestAnimationFrame(tick)})(t0);
+</script>
+</body>
+</html>
