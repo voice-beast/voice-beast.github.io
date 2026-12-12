@@ -237,12 +237,16 @@ function feed(text,isFinal,alts){G.text=text;let progressed=false,skipped=0;
  for(let guard=0;guard<200;guard++){let rest=G.text.slice(G.pos);
   while(rest&&!canStart(rest[0])){G.pos++;skipped++;rest=rest.slice(1)}
   if(!rest){if(isFinal&&!progressed&&skipped)unclear();break}
-  const f=forms(G.exp);const hit=f.filter(x=>rest.startsWith(x)).sort((a,b)=>b.length-a.length)[0];
+  const f=forms(G.exp);let hit=f.filter(x=>rest.startsWith(x)).sort((a,b)=>b.length-a.length)[0];
+  // 擊碎：只要這段話裡有念到目標數字就算，前面的雜音或上一題殘留不管
+  if(!hit&&mode===2){let bi=-1,bl=0;for(const x of f){const i=rest.indexOf(x);if(i>=0&&(bi<0||i<bi)){bi=i;bl=x.length}}if(bi>=0){G.pos+=bi;rest=rest.slice(bi);hit=rest.slice(0,bl)}}
   if(hit&&!(mode===1&&f.some(x=>x.length>hit.length&&x.startsWith(hit)&&!isFinal&&x.startsWith(rest)))){G.pos+=hit.length;progressed=true;good();if(!G.running)return;continue}
   if(f.some(x=>x.startsWith(rest)))break;
   if(!isFinal)break;
   // 最後結果還是對不上：看候選
   if(alts&&alts.some(a=>{const r2=a.slice(Math.max(0,a.length-rest.length-4));return f.some(x=>r2.includes(x))})){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}
+  // 辨識引擎常把連著念的數字併在一起（例如「九、十」變成 90），只剩目標數字的尾巴或包含目標時，算念對
+  {const d=rest.replace(/[^0-9]/g,''),e=String(G.exp);if(d&&(e.endsWith(d)||d.includes(e))){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}}
   if(NUMCH.test(rest)){wrong(rest);return}
   G.pos=G.text.length;if(!progressed)unclear();break}
 }
