@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <button class="mode" data-m="2"><span class="ic">⚡</span><span><b data-t="m2">擊碎</b><small data-t="m2s">數字亂跳，越來越快</small></span><em id="m2info"></em></button>
     <button class="mode" data-m="3"><span class="ic num">🌍</span><span><b data-t="m3">全世界一起數</b><small data-t="m3s">每個人數對的數字都加進世界計數器</small></span><em data-t="m3soon">即將開放</em></button>
   </div>
-  <div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v3・2026-12-13</span></div>
+  <div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v4・2026-12-13</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -202,7 +202,7 @@ function canStart(c){return /[0-9零一二兩三四五六七八九十么是時�
 let G=null,rec=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const KIDCAP=15*60*1000;
 function newGame(){const isK=who==='kid';
- G={start:mode===1?(isK?1:S.get('resume_adult',1)):0,exp:0,count:0,t0:0,running:false,unclear:0,padErr:0,padOn:false,typed:'',text:'',pos:0,finalLen:0,deadline:0,lim:4000,over:false,useKb:!SR};
+ G={consumed:'',start:mode===1?(isK?1:S.get('resume_adult',1)):0,exp:0,count:0,t0:0,running:false,unclear:0,padErr:0,padOn:false,typed:'',text:'',pos:0,finalLen:0,deadline:0,lim:4000,over:false,useKb:!SR};
  G.exp=mode===1?G.start:rnd();
  $('#sBest').textContent=S.get('best_'+who+'_'+mode,0);$('#sCount').textContent=0;$('#sTime').textContent='0:00';
  $('#tbar').hidden=mode!==2;$('#pad').classList.remove('on');$('#startBtn').hidden=false;$('#hint').className='hint';
@@ -236,7 +236,11 @@ function onResult(ev){if(!G||!G.running||G.padOn)return;
  $('#heard').textContent='🎙 '+full.slice(-40);
  feed(norm(full),allFinal,alts.map(norm))}
 /* 核心比對：文字流裡依序吃掉「目前要念的數字」 */
-function feed(text,isFinal,alts){G.text=text;let progressed=false,skipped=0;
+function feed(text,isFinal,alts){
+ // iPhone 的辨識常在停頓後重新開始一段（文字變短、從頭來），這時要對齊，不然會卡住沒反應
+ const prev=G.consumed||'';if(prev&&!text.startsWith(prev)){let k=0;while(k<prev.length&&k<text.length&&prev[k]===text[k])k++;G.pos=k>=prev.length*0.6?k:0}
+ if(G.pos>text.length)G.pos=0;
+ G.text=text;let progressed=false,skipped=0;
  for(let guard=0;guard<200;guard++){let rest=G.text.slice(G.pos);
   while(rest&&!canStart(rest[0])){G.pos++;skipped++;rest=rest.slice(1)}
   if(!rest){if(isFinal&&!progressed&&skipped)unclear();break}
@@ -250,10 +254,11 @@ function feed(text,isFinal,alts){G.text=text;let progressed=false,skipped=0;
   if(alts&&alts.some(a=>{const r2=a.slice(Math.max(0,a.length-rest.length-4));return f.some(x=>r2.includes(x))})){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}
   // 辨識引擎常把連著念的數字併在一起（例如「九、十」變成 90），只剩目標數字的尾巴或包含目標時，算念對
   {const d=rest.replace(/[^0-9]/g,''),e=String(G.exp);if(d&&(e.endsWith(d)||d.includes(e))){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}}
+  {const tail=G.text.slice(-14),dt=tail.replace(/[^0-9]/g,'');if(f.some(x=>tail.endsWith(x))||(dt&&dt.endsWith(String(G.exp)))){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}}
   if(NUMCH.test(rest)){wrong(rest);return}
   G.pos=G.text.length;if(!progressed)unclear();break}
 }
-function good(){G.count++;G.unclear=0;burst();
+function good(){G.consumed=G.text.slice(0,G.pos);G.count++;G.unclear=0;burst();
  if(mode===1){G.exp++;}else{G.exp=rnd();if(G.count%10===0)G.lim=Math.max(1500,G.lim-300);G.deadline=Date.now()+G.lim}
  $('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';paint();
  if(mode===1&&G.exp>1000000){finish('done')}}
