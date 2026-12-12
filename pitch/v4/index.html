@@ -48,6 +48,7 @@ body{background:#0b0c10;color:#fff;font-family:Inter,"Noto Sans TC",system-ui,sa
 .ask .q{font:900 clamp(22px,2.3vw,30px)/1.2 Inter,"Noto Sans TC";margin-top:4px}
 .row{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
 .play{background:#ff2d3d;color:#fff;text-decoration:none;font:900 18px Inter,"Noto Sans TC";padding:14px 22px;border-radius:12px;box-shadow:0 5px 0 #8f0d18}
+.play2{background:#2fb8ff;color:#111;box-shadow:0 5px 0 #0d5f8f}
 .play:active{transform:translateY(3px);box-shadow:0 2px 0 #8f0d18}
 .more{color:#8a8f9c;font:500 14px Inter,"Noto Sans TC";text-decoration:none;border-bottom:1px dashed #555}
 .more:hover{color:#fff}
@@ -115,6 +116,7 @@ body{background:#0b0c10;color:#fff;font-family:Inter,"Noto Sans TC",system-ui,sa
     <div class="ask"><div class="k" data-t="askk"></div><div class="q" data-t="ask"></div></div>
     <div class="row">
       <a class="play" href="https://voice-beast.github.io/" target="_blank" rel="noopener" data-t="play"></a>
+      <a class="play play2" href="https://binchang2026.github.io/ganquxue/" target="_blank" rel="noopener" data-t="play2"></a>
       <a class="more" href="https://voice-beast.github.io/pitch/" target="_blank" rel="noopener" data-t="more"></a>
     </div>
     <div class="sig"><img src="founder.jpg" alt="Yuan-Bin Chang"><div><div data-t="sig"></div><button class="aboutbtn" id="ab" data-t="about"></button></div></div>
@@ -150,10 +152,10 @@ const T={
   cobig:"<div><strong>13+</strong><small>years of factory improvement</small></div><div><strong>4</strong><small>countries worked in</small></div><div><strong>3</strong><small>founders on the team</small></div>",
   small:"KIDS COUNTED TO",meta:"Voice Beast · free voice game · mock thumbnail",to:"Hi Jimmy — 30 seconds, 3 lines, 1 ask",
   l1:"Taiwan has <em>the lowest birth rate in the world</em>. Raising a kid feels too costly and too worrying.",
-  l2:"So we turned your 2017 count to 100,000 into a <em>free voice game</em>: kids count out loud, one mistake and it’s over. It trains focus.",
+  l2:"So we built <em>two free games</em> for Taiwan’s kids: <em>Voice Beast</em> — your 2017 count to 100,000, by voice, to train focus — and <em>竿趣學 (Dare to Learn)</em>, a battle-top math game.",
   l3:"Adults play too, for free. <em>Lots of adults playing brings traffic, and traffic brings revenue</em> — that revenue becomes scholarships for Taiwan’s kids.",
-  askk:"The ask",ask:"One shout-out. That’s it.",play:"▶ Play it in 30 seconds",more:"Full plan: team, budget, timeline →",
-  sig:"<strong>Yuan-Bin Chang</strong> · Founder, Flow Chain Tech · Taiwan<br>Kids’ version: free forever. No ads, no accounts, no recordings.",
+  askk:"The ask",ask:"One shout-out. That’s it.",play:"▶ Voice Beast",play2:"▶ 竿趣學 math",more:"Full plan: team, budget, timeline →",
+  sig:"<strong>Yuan-Bin Chang</strong> · Founder, Flow Chain Tech · Taiwan<br>Both kids’ games: free forever.",
   src:"Birth rate: CIA World Factbook estimate (Taiwan ranked last). Thumbnail is a mock-up.",
   titles:["Can 100,000 Kids Count to 1,000,000?","I Built a Game for the Country With the Fewest Babies","Kids vs. My 40-Hour Counting Record"],pickL:["Title A","Title B","Title C"]},
  zh:{about:"了解更多關於我們 →",tme:"創辦人",tco:"公司",
@@ -169,10 +171,10 @@ const T={
   cobig:"<div><strong>13+</strong><small>年工廠改善</small></div><div><strong>4</strong><small>個國家的現場</small></div><div><strong>3</strong><small>位創辦團隊成員</small></div>",
   small:"孩子們數到",meta:"專注聲 Voice Beast · 免費語音遊戲 · 縮圖為示意",to:"Jimmy 你好 — 30 秒、3 句話、1 個請求",
   l1:"台灣的<em>出生率是全世界最低</em>，大家覺得養孩子太貴、太讓人擔心。",
-  l2:"所以我們把你 2017 年數到 10 萬，做成<em>免費的語音遊戲</em>：孩子大聲數數，念錯一次就結束，訓練專注力。",
+  l2:"所以我們替台灣孩子做了<em>兩個免費遊戲</em>：<em>專注聲</em>，把你 2017 年數到 10 萬做成語音遊戲，訓練專注力；<em>竿趣學</em>，用戰鬥陀螺學數學。",
   l3:"大人也免費玩。<em>很多大人玩就有流量，流量帶來收益</em>，這些收益變成台灣孩子的獎學金。",
-  askk:"請求",ask:"喊一聲就好。",play:"▶ 30 秒玩玩看",more:"完整計畫：團隊、預算、時程 →",
-  sig:"<strong>張原賓</strong> · 賦產科技 創辦人 · 台灣<br>兒童版永久免費：沒有廣告、不用帳號、不錄音。",
+  askk:"請求",ask:"喊一聲就好。",play:"▶ 玩專注聲",play2:"▶ 玩竿趣學",more:"完整計畫：團隊、預算、時程 →",
+  sig:"<strong>張原賓</strong> · 賦產科技 創辦人 · 台灣<br>兩個兒童遊戲永久免費。",
   src:"出生率：CIA World Factbook 估計（台灣排最後）。縮圖為示意。",
   titles:["10 萬個孩子能數到 100 萬嗎？","我替全世界寶寶最少的國家做了一個遊戲","孩子們 vs. 我 40 小時的數數紀錄"],pickL:["標題 A","標題 B","標題 C"]}
 };
