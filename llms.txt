@@ -1,0 +1,8 @@
+# Voice Beast 專注聲
+
+> A free browser game: count to 1,000,000 with your voice. Say every number out loud; one mistake and it stops. Kids' version trains focus (speech retry plus a shuffled-keypad rescue); adults' version resumes toward one million. Chinese (Taiwan) and English. A fan-made tribute to MrBeast's counting challenge, not affiliated with MrBeast.
+
+- [Play](https://voice-beast.github.io/): modes — count to a million, Smash (random numbers, faster and faster), the world counts together (coming soon)
+- [Privacy](https://voice-beast.github.io/privacy.html): no audio is recorded or stored; recognition is done by the browser
+- YouTube: https://www.youtube.com/@VoiceBeastCount
+- Made by Flow Chain Tech 賦產科技 (Taiwan)
