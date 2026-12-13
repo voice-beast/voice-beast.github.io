@@ -7,7 +7,7 @@
 <link rel="icon" href="icon.png">
 <meta property="og:title" content="Voice Beast 專注聲｜用聲音數到 100 萬">
 <meta property="og:image" content="https://voice-beast.github.io/og.png">
-<meta name="description" content="免費瀏覽器遊戲：用聲音一個數字一個數字數下去，念錯就停。小朋友每天練習，大人挑戰數到 100 萬。非官方粉絲作品，與 MrBeast 無關。Free voice counting game: count to 1,000,000 out loud.">
+<meta name="description" content="免費語音數數遊戲，訓練孩子專注力：數到 100 萬、擊碎、全世界一起數。來自出生率全球最低的台灣。Free voice counting game that trains kids' focus — count to 1,000,000, Smash, and 100 live rooms. Not affiliated with MrBeast.">
 <link rel="canonical" href="https://voice-beast.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://voice-beast.github.io/">
@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Voice Beast","alternateName":"專注聲","url":"https://voice-beast.github.io/","applicationCategory":"GameApplication","operatingSystem":"Web browser with microphone (Chrome, Edge, Safari)","inLanguage":["zh-TW","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser game: say every number out loud, one mistake and the run stops. Kids practise daily; adults try to reach 1,000,000. Fan-made tribute, not affiliated with MrBeast.","publisher":{"@id":"https://flowchaintech.com/#org"}},
+{"@type":"WebApplication","name":"Voice Beast","alternateName":"專注聲","url":"https://voice-beast.github.io/","applicationCategory":"GameApplication","operatingSystem":"Web browser with microphone (Chrome, Edge, Safari)","inLanguage":["zh-TW","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser game that trains kids' focus: say every number out loud. Count to 1,000,000 (no fail), Smash, and 100 live rooms where the world counts together. Made in Taiwan, which has the world's lowest birth rate. Fan-made tribute, not affiliated with MrBeast.","publisher":{"@id":"https://flowchaintech.com/#org"}},
 {"@type":"Organization","@id":"https://flowchaintech.com/#org","name":"Flow Chain Tech 賦產科技","url":"https://flowchaintech.com/","sameAs":["https://www.youtube.com/@VoiceBeastCount"]},
 {"@type":"WebSite","name":"Voice Beast 專注聲","url":"https://voice-beast.github.io/","inLanguage":["zh-TW","en"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -131,6 +131,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .m1res .rank{margin-top:8px;text-align:center;font-weight:800;color:#ffd60a}
 .board .seg{margin:8px auto}.blist{width:100%;max-width:460px;margin:8px 0;padding-left:28px;text-align:left;line-height:1.9;font-size:15px}
 .blist li.me{color:#ffd60a;font-weight:800}.bme{font-weight:800;color:#ffd60a;min-height:22px}
+.lobby{max-width:640px}.rgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;width:100%;margin:10px 0}
+.rgrid button{aspect-ratio:1;border-radius:9px;background:rgba(0,0,0,.28);color:inherit;border:1px solid #2c5a60;font:700 12px Inter,sans-serif;padding:2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.rgrid button.live{background:#ffd60a;color:#1b1a12;border-color:#ffd60a}.rgrid button small{font-size:9px;opacity:.75}
+.rbh{margin:6px 0 0;font-size:15px}.roombar{width:100%;max-width:560px;font-size:13px;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 10px;line-height:1.5}
+.roombar b{color:#ffd60a}.roombar .rlog{opacity:.8;font-size:12px}
 </style>
 </head>
 <body>
@@ -149,20 +154,22 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div class="acct" id="acct"></div>
   <div class="modes">
     <button class="mode" data-m="1"><span class="ic">1M</span><span><b data-t="m1">數到 100 萬</b><small data-t="m1s">不會失敗，按停止結束，比最遠和最快</small></span><em id="m1info"></em></button>
-    <button class="mode" data-m="2"><span class="ic">⚡</span><span><b data-t="m2">擊碎</b><small data-t="m2s">數字亂跳，越來越快</small></span><em id="m2info"></em></button>
-    <button class="mode" data-m="3"><span class="ic num">🌍</span><span><b data-t="m3">全世界一起數</b><small data-t="m3s">每個人數對的數字都加進世界計數器</small></span><em data-t="m3soon">即將開放</em></button>
+    <button class="mode" data-m="2"><span class="ic">⚡</span><span><b data-t="m2">擊碎</b><small data-t="m2s">念對加時間，念錯不會輸，比誰撐最久</small></span><em id="m2info"></em></button>
+    <button class="mode" data-m="3"><span class="ic num">🌍</span><span><b data-t="m3">全世界一起數</b><small data-t="m3s">選一間房，大家一起念同一個數字</small></span><em id="m3info"></em></button>
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <details class="faq"><summary>關於這個遊戲 · About</summary>
  <dl>
- <dt>這是什麼？ What is Voice Beast?</dt><dd>免費的瀏覽器遊戲：用聲音一個數字一個數字數下去，念錯就停。小朋友每天練習，大人挑戰數到 1,000,000。非官方粉絲作品，致敬 MrBeast 2017 年數到 10 萬，與 MrBeast 無關。<br>A free browser game: say every number out loud; one mistake stops the run. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.</dd>
+ <dt>這是什麼？ What is Voice Beast?</dt><dd>免費的瀏覽器遊戲，訓練孩子專注力：用聲音一個數字一個數字數下去，數字全世界通用。三種玩法：數到 100 萬（不會失敗）、擊碎（時間條用完才結束）、全世界一起數（100 間即時房間）。來自出生率全世界最低的台灣。非官方粉絲作品，致敬 MrBeast 2017 年數到 10 萬，與 MrBeast 無關。<br>A free browser game that trains kids' focus: say every number out loud — numbers are universal. Three modes: count to a million (no fail), Smash (play until the time bar runs out) and the world counts together (100 live rooms). Made in Taiwan, which has the world's lowest birth rate. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.</dd>
+<dt>多人房間怎麼玩？ How do the rooms work?</dt><dd>選 1–100 號房，大家一起念同一個數字，房裡一半的人念到就往下一個。房間排行看「人數×分鐘」。小朋友只顯示「小朋友 #編號」。<br>Pick room 1–100. Everyone says the same number; it moves on when half the people online have said it. Rooms rank by people × minutes. Kids show only as "Kid #number".</dd>
+<dt>念「二二」算對嗎？ Does "二二" count for 22?</dt><dd>算。中文逐位念法和常見同音字都接受。<br>Yes. Chinese digit-by-digit readings and common homophones count.</dd>
  <dt>需要什麼？ What do I need?</dt><dd>Chrome、Edge 或 Safari 和麥克風。不用下載、不用帳號、免費。<br>Chrome, Edge or Safari with a microphone. No download, no account, free.</dd>
  <dt>會錄音嗎？ Do you record my voice?</dt><dd>不會。辨識由瀏覽器內建的語音服務處理，我們只收到辨識出的文字，不存錄音。只有你按「回報問題」時才會送出最近辨識的文字。<br>No. Your browser's speech service recognises the numbers; we never store audio. Recognised text is sent only if you press "Report a problem".</dd>
  <dt>「數到 100 萬」怎麼比？ How does "Count to a million" work?</dt><dd>從 1 開始一直數，不會失敗，自己按「停止」才結束。遊戲記下每個數字的時間，比兩件事：數得最遠、到 100／1,000 最快。每人保留最好 5 局和最差 5 局。小孩不用登入，和同一台裝置的家人比；大人用 Google 登入，上全世界排行榜（只顯示暱稱）。<br>Start at 1 and keep going — there is no fail; the run ends when you press Stop. Every number is timed, and boards rank the farthest count and the fastest time to 100 and 1,000. Your best 5 and worst 5 runs are kept. Kids play without an account on a family board on this device; adults sign in with Google for the world board (nickname only).</dd>
  <dt>小孩版和大人版差在哪？ Kids vs adults?</dt><dd>小孩版連續 3 次聽不清會跳出打亂位置的鍵盤幫忙。在「擊碎」模式，小孩打錯 2 次、大人同一個數字連錯 2 次就結束。<br>Kids get a shuffled keypad after 3 unclear tries. In Smash mode, kids end after 2 keypad mistakes and adults after 2 misses on the same number.</dd>
  <dt>數到一百萬要多久？ How long to count to 1,000,000?</dt><dd>就算一秒念一個，1,000,000 秒也大約是 11.6 天不停；大數字念得更久，所以要分很多天慢慢累積。<br>Even at one number per second, 1,000,000 seconds is about 11.6 days nonstop — and big numbers take longer to say, so it is a many-day challenge.</dd>
  </dl></details>
-<div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<a href="llms.txt">llms.txt</a>・<button class="fblink fbopen" data-t="fbBtn">回報問題／給意見</button>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v6・2026-12-13</span></div>
+<div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<a href="updates.html" data-t="updL">回報處理進度</a>・<a href="llms.txt">llms.txt</a>・<button class="fblink fbopen" data-t="fbBtn">回報問題／給意見</button>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v7・2026-12-13</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -175,6 +182,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="queue" id="queue"></div>
     <div class="brick" id="brick"><div class="n" id="bn">1</div><div class="say" id="bsay"></div><div class="timebar" id="tbar" hidden><i id="tfill"></i></div></div>
   </div>
+  <div class="roombar" id="roombar" hidden></div>
   <div class="heard" id="heard"></div>
   <div class="hint" id="hint"></div>
   <div class="pad" id="pad"></div>
@@ -200,6 +208,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <div class="fbm" id="fbm" role="dialog" aria-modal="true"><div class="fbbox">
  <h3 data-t="fbTitle">告訴我們哪裡不好玩</h3>
  <p class="fbnote" data-t="fbNote">只會送出辨識到的文字和你寫的話，不含任何錄音。</p>
+ <p class="fbnote"><a href="updates.html" target="_blank" data-t="updL2">看每則回報的處理進度 →</a></p>
  <textarea id="fbMsg" rows="4" maxlength="800" data-tp="fbPh"></textarea>
  <div class="fbrow"><button class="big" id="fbSend" data-t="fbSend">送出</button><button class="ghost" id="fbClose" data-t="fbClose">關閉</button></div>
  <div class="fbst" id="fbSt"></div></div></div>
@@ -207,17 +216,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <div class="result board">
     <h2 data-t="boardT">排行榜</h2>
     <div class="seg" id="bScope"><button data-s="fam" class="on" data-t="bFam">家庭</button><button data-s="world" data-t="bWorld">全世界</button></div>
-    <div class="seg" id="bKind"><button data-k="reach" class="on" data-t="bReach">數最遠</button><button data-k="t100" data-t="b100">到 100 最快</button><button data-k="t1000" data-t="b1000">到 1,000 最快</button></div>
+    <div class="seg" id="bKind"><button data-k="reach" class="on" data-t="bReach">數最遠</button><button data-k="t100" data-t="b100">到 100 最快</button><button data-k="t1000" data-t="b1000">到 1,000 最快</button><button data-k="smash" data-t="bSmash">擊碎撐最久</button></div>
     <ol class="blist" id="bList"></ol>
     <div class="bme" id="bMe"></div>
     <button class="ghost" id="home4" data-t="home">回首頁</button>
   </div>
 </section>
 <section class="screen" id="soon">
-  <div class="result">
+  <div class="result lobby">
     <h2 data-t="m3">全世界一起數</h2>
-    <div class="score num" id="worldN">0</div>
-    <p class="soon" data-t="soonP">即時大廳正在接上：之後可以看到現在全世界有幾個人在數、每一場數到哪、每個數字有幾個人數對。現在你在模式 1、2 數對的數字，會先記在這台裝置，上線後一起加進世界計數器。</p>
+    <p class="soon" data-t="lobbyP">選一間房間，跟房裡的人一起念同一個數字。房間裡一半的人念到，就往下一個。不會失敗，想停就停。</p>
+    <div class="rgrid" id="rgrid"></div>
+    <h3 class="rbh" data-t="roomBoard">房間排行榜（人數×分鐘）</h3>
+    <ol class="blist" id="rboard"></ol>
     <button class="ghost" id="home3" data-t="home">回首頁</button>
   </div>
 </section>
@@ -225,10 +236,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <script>
 'use strict';
 /* ---------- 文字 ---------- */
-const T={zh:{tag:'專注聲・用聲音數到 100 萬',sub:'一個數字一個數字念出來，越數越專注。',kid:'小孩練專注',kidS:'聽不清可以重說，最後還有鍵盤救援',adult:'大人挑戰',adultS:'Google 登入，上全世界排行榜',m1:'數到 100 萬',m1s:'不會失敗，按停止結束，比最遠和最快',m2:'擊碎',m2s:'數字亂跳，越來越快',m3:'全世界一起數',m3s:'每個人數對的數字都加進世界計數器',m3soon:'即將開放',priv:'需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。',fan:'致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。',privL:'隱私說明',sCount:'這局',sTime:'時間',sBest:'最佳',tap:'點一下，開始念',eTotal:'累計',again:'再來一局',home:'回首頁',soonP:'即時大廳正在接上：之後可以看到現在全世界有幾個人在數、每一場數到哪、每個數字有幾個人數對。現在你在模式 1、2 數對的數字，會先記在這台裝置，上線後一起加進世界計數器。',
- say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'這一局已經練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會越來越專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身',stop:'■ 停止',boardBtn:'🏆 排行榜',boardT:'排行榜',bFam:'家庭',bWorld:'全世界',bReach:'數最遠',b100:'到 100 最快',b1000:'到 1,000 最快',who1:'誰在玩：',addP:'＋ 新增',addPh:'名字',ok:'好',gIn:'用 Google 登入，上全世界排行榜',gOut:'登出',nick:'暱稱',saveNick:'存',signedAs:'已登入',worldNeed:'大人用 Google 登入後，才會出現在全世界排行榜。',famEmpty:'這台裝置還沒有紀錄，先玩一局吧！',worldEmpty:'還沒有人上榜，你可以當第一個！',loading:'讀取中…',offline:'排行榜暫時連不上，紀錄已先存在這台裝置。',m1best:'最好 5 局',m1worst:'最差 5 局',m1t100:'到 100',m1t1000:'到 1,000',m1reach:'數到',rankW:'全世界第 {n} 名',rankF:'家庭第 {n} 名',sec:'{n} 秒',capHint:'已經練了 15 分鐘，可以休息一下喔！要停就按「停止」。',padErr1:'打錯了，再找一次',endStop:'這局數到',missH:'聽成「{h}」，再說一次',fbBtn:'回報問題／給意見',fbTitle:'告訴我們哪裡不好玩',fbNote:'只會送出辨識到的文字和你寫的話，不含任何錄音。',fbPh:'例如：我念 10 它說我錯、會卡住、太難…',fbSend:'送出',fbClose:'關閉',fbThanks:'收到了，謝謝你！我們每天都會照回報修改。',fbFail:'沒送出去，請稍後再試。',heardEnd:'最後聽到：{h}'},
- en:{tag:'Count to 1,000,000 with your voice',sub:'Say every number out loud. Stay focused, go farther.',kid:'Kids: focus',kidS:'Say it again if unclear; keyboard rescue at the end',adult:'Adults: challenge',adultS:'Sign in with Google for the world board',m1:'Count to a million',m1s:'No fail. Press Stop when done. Farthest & fastest boards',m2:'Smash',m2s:'Random numbers, faster and faster',m3:'The world counts together',m3s:'Every correct number joins the world counter',m3soon:'Coming soon',priv:'Needs a microphone. Your voice is only used to recognise numbers by your browser\'s speech service. We store no recordings.',fan:'A fan-made tribute to MrBeast\'s counting challenge. Not affiliated with MrBeast.',privL:'Privacy',sCount:'This run',sTime:'Time',sBest:'Best',tap:'Tap to start talking',eTotal:'Total',again:'Play again',home:'Home',soonP:'The live lobby is being connected: soon you will see how many people are counting right now, how far each session got, and how many people got each number right. Numbers you count in modes 1 and 2 are kept on this device and will join the world counter at launch.',
- say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes in this run. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10',stop:'■ Stop',boardBtn:'🏆 Leaderboard',boardT:'Leaderboard',bFam:'Family',bWorld:'World',bReach:'Farthest',b100:'Fastest to 100',b1000:'Fastest to 1,000',who1:'Who is playing: ',addP:'+ Add',addPh:'Name',ok:'OK',gIn:'Sign in with Google for the world board',gOut:'Sign out',nick:'Nickname',saveNick:'Save',signedAs:'Signed in',worldNeed:'Adults appear on the world board after signing in with Google.',famEmpty:'No runs on this device yet — play one!',worldEmpty:'Nobody on the board yet. Be the first!',loading:'Loading…',offline:'Leaderboard is unreachable right now; your run is saved on this device.',m1best:'Best 5',m1worst:'Worst 5',m1t100:'To 100',m1t1000:'To 1,000',m1reach:'Reached',rankW:'World rank #{n}',rankF:'Family rank #{n}',sec:'{n}s',capHint:'15 minutes of practice — maybe take a break! Press Stop whenever you like.',padErr1:'Not that one — try again',endStop:'You counted to',missH:'Heard “{h}” — say it again',fbBtn:'Report a problem / feedback',fbTitle:'Tell us what felt wrong',fbNote:'We only send the recognised text and what you write. No recordings, ever.',fbPh:'e.g. I said 10 and it said I was wrong, it froze, too hard…',fbSend:'Send',fbClose:'Close',fbThanks:'Got it — thank you! We fix things from reports every day.',fbFail:'Could not send. Please try again later.',heardEnd:'Last heard: {h}'}};
+const T={zh:{tag:'專注聲・用聲音數到 100 萬',sub:'一個數字一個數字念出來，越數越專注。',kid:'小孩練專注',kidS:'聽不清可以重說，最後還有鍵盤救援',adult:'大人挑戰',adultS:'Google 登入，上全世界排行榜',m1:'數到 100 萬',m1s:'不會失敗，按停止結束，比最遠和最快',m2:'擊碎',m2s:'念對加時間，念錯不會輸，比誰撐最久',m3:'全世界一起數',m3s:'選一間房，大家一起念同一個數字',m3soon:'即將開放',priv:'需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。',fan:'致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。',privL:'隱私說明',sCount:'這局',sTime:'時間',sBest:'最佳',tap:'點一下，開始念',eTotal:'累計',again:'再來一局',home:'回首頁',soonP:'即時大廳正在接上：之後可以看到現在全世界有幾個人在數、每一場數到哪、每個數字有幾個人數對。現在你在模式 1、2 數對的數字，會先記在這台裝置，上線後一起加進世界計數器。',
+ say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'這一局已經練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會越來越專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身',stop:'■ 停止',boardBtn:'🏆 排行榜',boardT:'排行榜',bFam:'家庭',bWorld:'全世界',bReach:'數最遠',b100:'到 100 最快',b1000:'到 1,000 最快',who1:'誰在玩：',addP:'＋ 新增',addPh:'名字',ok:'好',gIn:'用 Google 登入，上全世界排行榜',gOut:'登出',nick:'暱稱',saveNick:'存',signedAs:'已登入',worldNeed:'大人用 Google 登入後，才會出現在全世界排行榜。',famEmpty:'這台裝置還沒有紀錄，先玩一局吧！',worldEmpty:'還沒有人上榜，你可以當第一個！',loading:'讀取中…',offline:'排行榜暫時連不上，紀錄已先存在這台裝置。',m1best:'最好 5 局',m1worst:'最差 5 局',m1t100:'到 100',m1t1000:'到 1,000',m1reach:'數到',rankW:'全世界第 {n} 名',rankF:'家庭第 {n} 名',sec:'{n} 秒',capHint:'已經練了 15 分鐘，可以休息一下喔！要停就按「停止」。',padErr1:'打錯了，再找一次',updL:'回報處理進度',needMic:'這個玩法要用麥克風念，鍵盤不能玩。請用 Chrome、Edge 或 Safari 並允許麥克風，或按 ✕ 回去玩「數到 100 萬」。',updL2:'看每則回報的處理進度 →',lobbyP:'選一間房間，跟房裡的人一起念同一個數字。房間裡一半的人念到，就往下一個。不會失敗，想停就停。',roomBoard:'房間排行榜（人數×分鐘）',roomNo:'房間 {r}',roomLine:'房間 {r}・在線 {on} 人・這個數字已經 {c}/{need} 人念了',roomLog:'{n}：{tm} 念完，{c} 人',pm:'{n} 人分鐘',kidAnon:'小朋友',guest:'訪客',endRoom:'這次一起念了',roomOff:'多人房間暫時連不上。',snapEnd:'時間到的時候：題目「{item}」，聽到「{h}」，第 {lv} 級',secBig:'{n} 秒',endSmash:'這局撐了',bSmash:'擊碎撐最久',smashItems:'念對 {n} 個',endStop:'這局數到',missH:'聽成「{h}」，再說一次',fbBtn:'回報問題／給意見',fbTitle:'告訴我們哪裡不好玩',fbNote:'只會送出辨識到的文字和你寫的話，不含任何錄音。',fbPh:'例如：我念 10 它說我錯、會卡住、太難…',fbSend:'送出',fbClose:'關閉',fbThanks:'收到了，謝謝你！我們每天都會照回報修改。',fbFail:'沒送出去，請稍後再試。',heardEnd:'最後聽到：{h}'},
+ en:{tag:'Count to 1,000,000 with your voice',sub:'Say every number out loud. Stay focused, go farther.',kid:'Kids: focus',kidS:'Say it again if unclear; keyboard rescue at the end',adult:'Adults: challenge',adultS:'Sign in with Google for the world board',m1:'Count to a million',m1s:'No fail. Press Stop when done. Farthest & fastest boards',m2:'Smash',m2s:'Say what you see. Mistakes don’t lose — only time does',m3:'The world counts together',m3s:'Pick a room and say each number together',m3soon:'Coming soon',priv:'Needs a microphone. Your voice is only used to recognise numbers by your browser\'s speech service. We store no recordings.',fan:'A fan-made tribute to MrBeast\'s counting challenge. Not affiliated with MrBeast.',privL:'Privacy',sCount:'This run',sTime:'Time',sBest:'Best',tap:'Tap to start talking',eTotal:'Total',again:'Play again',home:'Home',soonP:'The live lobby is being connected: soon you will see how many people are counting right now, how far each session got, and how many people got each number right. Numbers you count in modes 1 and 2 are kept on this device and will join the world counter at launch.',
+ say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes in this run. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10',stop:'■ Stop',boardBtn:'🏆 Leaderboard',boardT:'Leaderboard',bFam:'Family',bWorld:'World',bReach:'Farthest',b100:'Fastest to 100',b1000:'Fastest to 1,000',who1:'Who is playing: ',addP:'+ Add',addPh:'Name',ok:'OK',gIn:'Sign in with Google for the world board',gOut:'Sign out',nick:'Nickname',saveNick:'Save',signedAs:'Signed in',worldNeed:'Adults appear on the world board after signing in with Google.',famEmpty:'No runs on this device yet — play one!',worldEmpty:'Nobody on the board yet. Be the first!',loading:'Loading…',offline:'Leaderboard is unreachable right now; your run is saved on this device.',m1best:'Best 5',m1worst:'Worst 5',m1t100:'To 100',m1t1000:'To 1,000',m1reach:'Reached',rankW:'World rank #{n}',rankF:'Family rank #{n}',sec:'{n}s',capHint:'15 minutes of practice — maybe take a break! Press Stop whenever you like.',padErr1:'Not that one — try again',updL:'Fix log',needMic:'This mode needs your voice — no keypad here. Use Chrome, Edge or Safari and allow the microphone, or tap ✕ to play Count to a million.',updL2:'See the status of every report →',lobbyP:'Pick a room and say the same number together. When half the room has said it, the room moves on. No fail — stop any time.',roomBoard:'Room leaderboard (people × minutes)',roomNo:'Room {r}',roomLine:'Room {r} · {on} online · {c}/{need} have said this number',roomLog:'{n}: done at {tm} by {c}',pm:'{n} people-minutes',kidAnon:'Kid',guest:'Guest',endRoom:'You said together',roomOff:'Rooms are unreachable right now.',snapEnd:'When time ran out: target "{item}", heard "{h}", level {lv}',secBig:'{n}s',endSmash:'You lasted',bSmash:'Smash: longest',smashItems:'{n} correct',endStop:'You counted to',missH:'Heard “{h}” — say it again',fbBtn:'Report a problem / feedback',fbTitle:'Tell us what felt wrong',fbNote:'We only send the recognised text and what you write. No recordings, ever.',fbPh:'e.g. I said 10 and it said I was wrong, it froze, too hard…',fbSend:'Send',fbClose:'Close',fbThanks:'Got it — thank you! We fix things from reports every day.',fbFail:'Could not send. Please try again later.',heardEnd:'Last heard: {h}'}};
 let lang='zh',who='kid',mode=1;
 const $=s=>document.querySelector(s);
 const t=(k,v)=>{let s=(T[lang][k]||k);if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
@@ -240,7 +251,7 @@ function addDaily(n){const d=S.get('daily',{});d[today()]=(d[today()]||0)+n;S.se
 function yesterdayCount(){const d=S.get('daily',{});const y=new Date(Date.now()-864e5).toISOString().slice(0,10);return d[y]||0}
 function refreshHome(){const r=S.get('resume_adult',1),bk=S.get('best_'+who+'_1',0),b2=S.get('best_'+who+'_2',0);
  $('#m1info').textContent=window.VB?VB.homeInfo():'';if(window.VB)VB.renderAcct();
- $('#m2info').textContent=b2?t('best',{n:b2}):'';}
+ $('#m2info').textContent=window.VB?VB.homeInfo2():'';}
 /* ---------- 數字的念法 ---------- */
 const ZD='零一二三四五六七八九';
 function cart(parts){let out=[''];for(const p of parts){const n=[];for(const a of out)for(const b of p)n.push(a+b);out=n}return out}
@@ -265,42 +276,55 @@ function enForms(n){const out=new Set();for(const and of[false,true]){let s='';c
  for(const x of[...out])if(/^one(hundred|thousand|million)/.test(x))out.add('a'+x.slice(3));
  return[...out]}
 const formsCache=new Map();
-function forms(n){const k=lang+n;if(formsCache.has(k))return formsCache.get(k);let z=lang==='zh'?zhForms(n):enForms(n);
+function forms(n){if(typeof n==='string')return itemForms(n);return numForms(n)}
+function numForms(n){const k=lang+n;if(formsCache.has(k))return formsCache.get(k);let z=lang==='zh'?zhForms(n):enForms(n);
+ // 逐位念法：22 念成「二二」、105 念成「一零五」也算對
+ if(lang==='zh'&&n>=10)z=z.concat([String(n).split('').map(d=>ZD[+d]).join('')]);
  // 單獨念「十」常被聽成同音字（是、時、石、實），九也常變「久、酒」
  if(lang==='zh'){const more=[];for(const x of z){for(const h of['是','時','石','實','拾'])if(x.includes('十'))more.push(x.split('十').join(h));for(const h of['久','酒'])if(x.includes('九'))more.push(x.split('九').join(h))}z=z.concat(more)}
  const f=[String(n)].concat(z);formsCache.set(k,f);if(formsCache.size>400)formsCache.delete(formsCache.keys().next().value);return f}
 function norm(s){return s.toLowerCase().replace(/[\s,，.。、!！?？\-–—'"“”:;：；()（）]/g,'')}
 const NUMCH=/[0-9零一二兩三四五六七八九十百千萬么]|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fifteen|twenty|thirty|forty|fifty|hundred|thousand|million/;
-function canStart(c){return /[0-9零一二兩三四五六七八九十么是時石實拾久酒a-z]/.test(c)}
+function canStart(c){return /[0-9零一二兩三四五六七八九十么是時石實拾久酒a-z上下左右東南西北尚賞夏嚇佐做又有友冬咚男難希吸溪被杯背東]/.test(c)}
+/* 擊碎題目：0–9＋上下左右＋東南西北（不容易聽錯） */
+const ITEMS=['0','1','2','3','4','5','6','7','8','9','up','down','left','right','north','south','east','west'];
+const ILAB={zh:{up:'上 ↑',down:'下 ↓',left:'左 ←',right:'右 →',north:'北 N',south:'南 S',east:'東 E',west:'西 W'},en:{up:'UP ↑',down:'DOWN ↓',left:'LEFT ←',right:'RIGHT →',north:'NORTH',south:'SOUTH',east:'EAST',west:'WEST'}};
+const IZH={up:['上','尚','賞'],down:['下','夏','嚇'],left:['左','佐','做'],right:['右','又','有','友'],north:['北','被','杯','背'],south:['南','男','難'],east:['東','冬','咚'],west:['西','希','吸','溪']};
+const IEN={up:['up'],down:['down'],left:['left'],right:['right','write','rite'],north:['north'],south:['south'],east:['east','yeast'],west:['west']};
+function itemForms(it){if(/^\d$/.test(it))return numForms(+it);return lang==='zh'?IZH[it].concat(IEN[it]):IEN[it]}
+function label(it){return /^\d$/.test(it)?it:ILAB[lang][it]}
 /* ---------- 遊戲狀態 ---------- */
 let G=null,rec=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const KIDCAP=15*60*1000;
 function newGame(){const isK=who==='kid';
- G={ts:[],capShown:false,consumed:'',start:mode===1?1:0,exp:0,count:0,t0:0,running:false,unclear:0,padErr:0,padOn:false,typed:'',text:'',pos:0,finalLen:0,deadline:0,lim:4000,over:false,useKb:!SR,miss:0,log:[],last:''};
- G.exp=mode===1?G.start:rnd();
+ G={ts:[],capShown:false,consumed:'',start:mode===1?1:0,exp:0,count:0,t0:0,running:false,unclear:0,padErr:0,padOn:false,typed:'',text:'',pos:0,finalLen:0,deadline:0,lim:4000,snap:null,over:false,useKb:!SR,miss:0,log:[],last:''};
+ G.exp=mode===1?G.start:mode===3?(window.VB?VB.roomN():1):rnd();$('#roombar').hidden=mode!==3;
  $('#sBest').textContent=S.get('best_'+who+'_'+mode,0);$('#sCount').textContent=0;$('#sTime').textContent='0:00';
  $('#tbar').hidden=mode!==2;$('#pad').classList.remove('on');$('#startBtn').hidden=false;$('#hint').className='hint';
  $('#hint').textContent=G.useKb?t('noSR'):(mode===1&&G.start===1?t('warm'):'');$('#heard').textContent='';
  show('game');paint()}
-function rnd(){const lv=Math.floor(G.count/10);const max=who==='kid'?Math.min(10+lv*10,100):Math.min(100*Math.pow(3,lv),999999);let n;do{n=1+Math.floor(Math.random()*max)}while(G&&n===G.exp);return n}
-function paint(){$('#bn').textContent=G.exp.toLocaleString('en-US');$('#bsay').textContent=G.running?t('say'):'';
- const q=$('#queue');q.innerHTML='';if(mode===1)for(let i=1;i<=3;i++){const s=document.createElement('span');s.textContent=(G.exp+i).toLocaleString('en-US');q.appendChild(s)}}
+function rnd(){let n;do{n=ITEMS[Math.floor(Math.random()*ITEMS.length)]}while(G&&n===G.exp);return n}
+/* 擊碎計時：總時間條 6 秒起、最多 8 秒；念對加時間，每過 10 秒加得越少（2.5 秒起，每級少 0.3，最少 0.5） */
+const S_START=6000,S_MAX=8000;function bonus(){const lv=Math.floor((Date.now()-G.t0)/10000);return Math.max(500,2500-300*lv)}
+function paint(){$('#bn').textContent=typeof G.exp==='string'?label(G.exp):G.exp.toLocaleString('en-US');$('#bsay').textContent=G.running?t('say'):'';
+ const q=$('#queue');q.innerHTML='';if(mode!==2)for(let i=1;i<=3;i++){const s=document.createElement('span');s.textContent=(G.exp+i).toLocaleString('en-US');q.appendChild(s)}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
-function begin(){if(G.running)return;G.running=true;G.t0=Date.now();$('#startBtn').hidden=true;$('#stopBtn').hidden=mode!==1;
- if(mode===2)G.deadline=Date.now()+G.lim;
- if(G.useKb){openPad(false)}else startRec();paint();tick()}
+function begin(){if(G.running)return;G.running=true;G.t0=Date.now();$('#startBtn').hidden=true;$('#stopBtn').hidden=mode===2;
+ if(mode===2)G.deadline=Date.now()+S_START;
+ if(G.useKb){noVoice();if(mode!==1)return}else startRec();paint();tick()}
 function tick(){if(!G||!G.running)return;const el=Date.now()-G.t0;$('#sTime').textContent=fmt(el);
  if(who==='kid'&&el>KIDCAP){if(mode===1){if(!G.capShown){G.capShown=true;$('#hint').className='hint';$('#hint').textContent=t('capHint')}}else{finish('cap');return}}
- if(mode===2&&!G.padOn){const left=G.deadline-Date.now();$('#tfill').style.width=Math.max(0,left/G.lim*100)+'%';if(left<=0){finish('time');return}}
+ if(mode===2){const left=G.deadline-Date.now();$('#tfill').style.width=Math.max(0,left/S_MAX*100)+'%';if(left<=0){G.snap={item:label(G.exp),heard:G.last,level:Math.floor((Date.now()-G.t0)/10000)+1,sec:Math.round((Date.now()-G.t0)/100)/10};finish('time');return}}
  requestAnimationFrame(tick)}
 function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 /* ---------- 語音 ---------- */
-function startRec(){try{rec=new SR()}catch(e){G.useKb=true;openPad(false);return}
+function noVoice(){if(mode===1){openPad(false);return}G.running=false;G.over=true;if(rec)stopRec();$('#stopBtn').hidden=true;$('#hint').textContent=t('needMic');$('#hint').className='hint warn'}
+function startRec(){try{rec=new SR()}catch(e){G.useKb=true;noVoice();return}
  rec.lang=lang==='zh'?'zh-TW':'en-US';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
  G.text='';G.pos=0;
  rec.onstart=()=>{$('#mic').classList.add('live');if(!$('#hint').textContent||$('#hint').textContent===t('warm'))$('#hint').textContent=G.exp===1&&mode===1?t('warm'):t('listen')};
  rec.onresult=onResult;
- rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('#hint').textContent=t('denied');$('#hint').className='hint warn';G.useKb=true;openPad(false)}};
+ rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){$('#hint').textContent=t('denied');$('#hint').className='hint warn';G.useKb=true;noVoice()}};
  rec.onend=()=>{$('#mic').classList.remove('live');if(G&&G.running&&!G.useKb&&!G.over){G.text='';G.pos=0;try{rec.start()}catch(e){}}};
  try{rec.start()}catch(e){}}
 function stopRec(){if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}$('#mic').classList.remove('live')}
@@ -335,16 +359,16 @@ function feed(text,isFinal,alts){
   if(NUMCH.test(rest)){G.pos=G.text.length;if(miss(rest))return;break}
   G.pos=G.text.length;if(!progressed)unclear();break}
 }
-function good(){G.consumed=G.text.slice(0,G.pos);if(mode===1)G.ts.push(Date.now()-G.t0);G.count++;G.unclear=0;G.miss=0;burst();
- if(mode===1){G.exp++;}else{G.exp=rnd();if(G.count%10===0)G.lim=Math.max(1500,G.lim-300);G.deadline=Date.now()+G.lim}
+function good(){if(mode===3){G.consumed=G.text.slice(0,G.pos);if(G.saidN===G.exp)return;G.saidN=G.exp;G.count++;burst();$('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';if(window.VB)VB.roomSaid(G.exp);return}
+ G.consumed=G.text.slice(0,G.pos);if(mode===1)G.ts.push(Date.now()-G.t0);G.count++;G.unclear=0;G.miss=0;burst();
+ if(mode===1){G.exp++;}else{G.exp=rnd();G.deadline=Math.min(Date.now()+S_MAX,G.deadline+bonus())}
  $('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';paint();
  if(mode===1&&G.exp>1000000){finish('done')}}
 function miss(h){G.miss++;const shown=h.slice(0,12);
- if(mode!==1&&who==='adult'&&G.miss>=2){wrong(h);return true}
- if(who==='kid'){G.unclear++;if(G.unclear>=3){openPad(true);return false}}
- $('#hint').className='hint warn';$('#hint').textContent=t('missH',{h:shown})+(who==='kid'?' ('+G.unclear+'/3)':'');return false}
-function unclear(){G.unclear++;$('#hint').className='hint warn';$('#hint').textContent=t('unclear')+(who==='kid'?' ('+G.unclear+'/3)':'');
- if(who==='kid'&&G.unclear>=3)openPad(true)}
+ if(who==='kid'&&mode===1){G.unclear++;if(G.unclear>=3){openPad(true);return false}}
+ $('#hint').className='hint warn';$('#hint').textContent=t('missH',{h:shown})+(who==='kid'&&mode===1?' ('+G.unclear+'/3)':'');return false}
+function unclear(){G.unclear++;$('#hint').className='hint warn';$('#hint').textContent=t('unclear')+(who==='kid'&&mode===1?' ('+G.unclear+'/3)':'');
+ if(who==='kid'&&mode===1&&G.unclear>=3)openPad(true)}
 function wrong(h){const shown=h.replace(/[a-z]+/g,w=>w).slice(0,12);$('#brick').classList.remove('wrong');void $('#brick').offsetWidth;$('#brick').classList.add('wrong');
  $('#hint').className='hint warn';$('#hint').textContent=t(who==='kid'?'wrongK':'wrongA',{h:shown});finish('wrong')}
 /* ---------- 隨機鍵盤 ---------- */
@@ -370,19 +394,21 @@ function finish(why){if(!G||G.over)return;G.over=true;G.running=false;stopRec();
  const before=yesterdayCount();addDaily(G.count);
  let run=null;if(mode===1&&G.count>0){const sec=x=>x==null?null:Math.round(x/100)/10;run={at:Date.now(),reach:G.count,dur:Math.round(el/1000),t100:sec(G.ts[99]),t1000:sec(G.ts[999]),ts:G.ts.slice()}}
  $('#m1res').innerHTML='';if(run&&window.VB)window.VB.saveRun(run);
- const reached=mode===1?Math.max(G.exp-1,G.start-1):G.count;
- setTimeout(()=>{$('#endTitle').textContent=why==='cap'?t('cap'):why==='time'?t('timeup'):(why==='stop'?t('endStop'):t(who==='kid'?'endK':'endA'));
-  $('#endScore').textContent=reached.toLocaleString('en-US');$('#eTime').textContent=fmt(el);$('#eBest').textContent=Math.max(prev,G.count);
+ if(mode===2&&window.VB){const sec=G.snap?G.snap.sec:Math.round(el/100)/10;window.VB.saveSmash({at:Date.now(),sec,items:G.count,snap:G.snap})}
+ const reached=mode===1?Math.max(G.exp-1,G.start-1):G.count;if(mode===3&&window.VB)VB.leaveRoom();const smashSec=mode===2?(G.snap?G.snap.sec:Math.round(el/100)/10):null;
+ setTimeout(()=>{$('#endTitle').textContent=why==='cap'?t('cap'):why==='time'?t('timeup'):(mode===3?t('endRoom'):why==='stop'?t('endStop'):mode===2?t('endSmash'):t(who==='kid'?'endK':'endA'));
+  $('#endScore').textContent=mode===2?t('secBig',{n:smashSec.toFixed(1)}):reached.toLocaleString('en-US');$('#eTime').textContent=fmt(el);$('#eBest').textContent=Math.max(prev,G.count);
   const d=S.get('daily',{});$('#eTotal').textContent=(d[today()]||0).toLocaleString('en-US');
-  $('#eHeard').textContent=G.last?t('heardEnd',{h:G.last}):'';
+  $('#eHeard').textContent=mode===2&&G.snap?t('snapEnd',{item:G.snap.item,h:G.snap.heard||'—',lv:G.snap.level}):(G.last?t('heardEnd',{h:G.last}):'');
   const up=(d[today()]||0)-before;$('#cheer').textContent=isBest?t('cheerBest'):(who==='kid'&&before&&up>0?t('cheerUp',{n:up}):t('cheerKeep'));
   show('end')},why==='wrong'?900:200)}
 /* ---------- 綁定 ---------- */
 $('#langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;S.set('lang',lang);document.querySelectorAll('#langSeg button').forEach(x=>x.classList.toggle('on',x===b));applyLang()});
 $('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;document.querySelectorAll('#who button').forEach(x=>x.classList.toggle('on',x===b));refreshHome()});
-document.querySelectorAll('.mode').forEach(m=>m.addEventListener('click',()=>{mode=+m.dataset.m;if(mode===3){$('#worldN').textContent=S.get('world',0).toLocaleString('en-US');show('soon');return}newGame()}));
+document.querySelectorAll('.mode').forEach(m=>m.addEventListener('click',()=>{mode=+m.dataset.m;if(mode===3){if(window.VB)VB.openLobby();return}newGame()}));
+window.vbRoomAdvance=n=>{if(!G||mode!==3)return;G.exp=n;G.saidN=null;G.consumed=G.text;G.pos=G.text.length;paint()};
 $('#startBtn').onclick=begin;$('#stopBtn').onclick=()=>finish('stop');$('#boardBtn').onclick=()=>window.VB&&VB.openBoard();$('#board2').onclick=()=>window.VB&&VB.openBoard();$('#home4').onclick=()=>{refreshHome();show('home')};
-$('#quit').onclick=()=>{if(G&&G.running)finish('quit');else show('home')};
+$('#quit').onclick=()=>{if(G&&G.running)finish('quit');else{if(mode===3&&window.VB)VB.leaveRoom();show('home')}};
 $('#again').onclick=newGame;$('#home2').onclick=()=>{refreshHome();show('home')};$('#home3').onclick=()=>show('home');
 lang=S.get('lang',navigator.language&&navigator.language.startsWith('zh')?'zh':'en');document.querySelectorAll('#langSeg button').forEach(x=>x.classList.toggle('on',x.dataset.l===lang));applyLang();
 /* 測試用：window.__vb.feed('1 2 3',true) 可模擬辨識結果 */
@@ -396,8 +422,8 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');btn.disabled=true;
- const p={v:'v6',lang,who,mode,ua:navigator.userAgent.slice(0,140),msg:document.getElementById('fbMsg').value.slice(0,800),
-  run:G?{exp:G.exp,count:G.count,miss:G.miss,last:G.last,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
+ const p={v:'v7',lang,who,mode,ua:navigator.userAgent.slice(0,140),msg:document.getElementById('fbMsg').value.slice(0,800),
+  run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value=''}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
 </script>
@@ -409,18 +435,20 @@ let fb=null,fbP=null,user=null,lastRank=null;
 function loadFB(){if(fbP)return fbP;fbP=(async()=>{try{
   const [a,au,fs]=await Promise.all([import(G_+'firebase-app.js'),import(G_+'firebase-auth.js'),import(G_+'firebase-firestore.js')]);
   const app=a.initializeApp(CFG);fb={au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};
-  au.onAuthStateChanged(fb.auth,u=>{user=u;if(u)S.set('everIn',1);if(u&&!S.get('nick_'+u.uid,null))S.set('nick_'+u.uid,(u.displayName||'Player').split(' ')[0].slice(0,20));renderAcct();refreshHome()});
+  au.onAuthStateChanged(fb.auth,u=>{user=u;if(u&&!u.isAnonymous)S.set('everIn',1);if(u&&!u.isAnonymous&&!S.get('nick_'+u.uid,null))S.set('nick_'+u.uid,(u.displayName||'Player').split(' ')[0].slice(0,20));renderAcct();refreshHome()});
   return fb}catch(e){console.warn('firebase unavailable',e);fb=null;return null}})();return fbP}
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const twDay=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
 /* 玩家：小孩＝這台裝置上的家人；大人＝登入就用 Google 帳號，沒登入就用「我」 */
 function profiles(){let p=S.get('profiles',null);if(!p||!p.length){p=[{id:'p1',name:lang==='zh'?'我':'Me'}];S.set('profiles',p)}return p}
 function curId(){const p=profiles();let c=S.get('cur','p1');if(!p.some(x=>x.id===c))c=p[0].id;return c}
-function pid(){return who==='adult'&&user?'g_'+user.uid:curId()}
+const signed=()=>!!(user&&!user.isAnonymous);
+function pid(){return who==='adult'&&signed()?'g_'+user.uid:curId()}
 function pname(id){if(id.startsWith('g_'))return S.get('nick_'+id.slice(2),'Player');const f=profiles().find(x=>x.id===id);return f?f.name:'?'}
 /* 每人只留 10 局：最好 5 局＋最差 5 局（以數到的數字排，同分比時間短） */
 function sortRuns(a){return a.slice().sort((x,y)=>y.reach-x.reach||x.dur-y.dur)}
 function keep10(a){const s=sortRuns(a);return s.length<=10?s:s.slice(0,5).concat(s.slice(-5))}
+function smashBest(id){let m=null;for(const r of S.get('smash_'+id,[]))if(m==null||r.sec>m)m=r.sec;return m}
 function bestOf(a){const b={reach:0};for(const r of a){if(r.reach>b.reach)b.reach=r.reach;if(r.t100!=null&&(b.t100==null||r.t100<b.t100))b.t100=r.t100;if(r.t1000!=null&&(b.t1000==null||r.t1000<b.t1000))b.t1000=r.t1000}return b}
 function enc(ts){let p=0;return ts.map(x=>{const d=Math.max(0,Math.round((x-p)/10));p=x;return d.toString(36)}).join(',')}
 const sec=n=>n==null?'—':t('sec',{n:(+n).toFixed(1)});
@@ -430,12 +458,13 @@ async function saveRun(run){
   S.set(key,kept);try{localStorage.setItem('vb_rund_'+id+'_'+run.at,enc(run.ts))}catch(e){}
   const dropped=old.concat([summ]).filter(r=>!keptAt.has(r.at));for(const r of dropped){try{localStorage.removeItem('vb_rund_'+id+'_'+r.at)}catch(e){}}
   showResult(id,kept,summ);
-  if(id.startsWith('g_')&&user){const f=await loadFB();if(!f)return setRank(t('offline'));
+  if(id.startsWith('g_')&&signed()){const f=await loadFB();if(!f)return setRank(t('offline'));
     const {fs}=f,uid=user.uid,b=bestOf(kept),best={reach:Math.round(b.reach)};if(b.t100!=null)best.t100=b.t100;if(b.t1000!=null)best.t1000=b.t1000;
     const runs=kept.map(r=>{const o={at:r.at,reach:r.reach,dur:r.dur};if(r.t100!=null)o.t100=r.t100;if(r.t1000!=null)o.t1000=r.t1000;return o});
     try{
       if(keptAt.has(run.at))await fs.setDoc(fs.doc(f.db,'runs',uid+'_'+run.at),{uid,at:run.at,reach:run.reach,d:enc(run.ts)});
       for(const r of dropped)if(r.at!==run.at)fs.deleteDoc(fs.doc(f.db,'runs',uid+'_'+r.at)).catch(()=>{});
+      const sm=smashBest(id);if(sm!=null)best.smash=sm;
       await fs.setDoc(fs.doc(f.db,'players',uid),{name:pname(id),best,runs,updated:fs.serverTimestamp()});
       const n=await fs.getCountFromServer(fs.query(fs.collection(f.db,'players'),fs.where('best.reach','>',best.reach)));
       setRank(t('rankW',{n:n.data().count+1}));
@@ -448,22 +477,23 @@ function showResult(id,kept,now){const s=sortRuns(kept),best=s.slice(0,5),worst=
    +'<div class="cols"><div><h4>'+esc(t('m1best'))+' · '+esc(pname(id))+'</h4><ol>'+best.map(li).join('')+'</ol></div><div><h4>'+esc(t('m1worst'))+'</h4><ol>'+worst.map(li).join('')+'</ol></div></div><div class="rank"></div>'}
 /* 家庭排行榜：這台裝置上所有人（含已登入的大人） */
 function famRows(kind){const ids=new Set(profiles().map(p=>p.id));for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(k.startsWith('vb_runs_'))ids.add(k.slice(8))}
-  const rows=[];for(const id of ids){const b=bestOf(S.get('runs_'+id,[]));if(kind==='reach'?b.reach>0:b[kind]!=null)rows.push({id,name:pname(id),v:kind==='reach'?b.reach:b[kind]})}
-  return rows.sort((a,b)=>kind==='reach'?b.v-a.v:a.v-b.v)}
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(k.startsWith('vb_smash_'))ids.add(k.slice(9))}
+  const rows=[];for(const id of ids){if(kind==='smash'){const v=smashBest(id);if(v!=null)rows.push({id,name:pname(id),v});continue}const b=bestOf(S.get('runs_'+id,[]));if(kind==='reach'?b.reach>0:b[kind]!=null)rows.push({id,name:pname(id),v:kind==='reach'?b.reach:b[kind]})}
+  const desc=kind==='reach'||kind==='smash';return rows.sort((a,b)=>desc?b.v-a.v:a.v-b.v)}
 let bScope='fam',bKind='reach';
 async function renderBoard(){const L=$('#bList'),M=$('#bMe');L.innerHTML='';M.textContent='';
   document.querySelectorAll('#bScope button').forEach(b=>b.classList.toggle('on',b.dataset.s===bScope));document.querySelectorAll('#bKind button').forEach(b=>b.classList.toggle('on',b.dataset.k===bKind));
-  const fmtV=v=>bKind==='reach'?(+v).toLocaleString('en-US'):sec(v);
+  const fmtV=v=>bKind==='reach'?(+v).toLocaleString('en-US'):sec(v);const desc=bKind==='reach'||bKind==='smash';
   if(bScope==='fam'){const rows=famRows(bKind);const me=pid();if(!rows.length){M.textContent=t('famEmpty');return}
     L.innerHTML=rows.slice(0,20).map(r=>'<li'+(r.id===me?' class="me"':'')+'>'+esc(r.name)+' — '+fmtV(r.v)+'</li>').join('');return}
   M.textContent=t('loading');const f=await loadFB();if(!f){M.textContent=t('offline');return}
   try{const {fs}=f,col=fs.collection(f.db,'players'),field='best.'+bKind;
-    const snap=await fs.getDocs(fs.query(col,fs.orderBy(field,bKind==='reach'?'desc':'asc'),fs.limit(20)));
+    const snap=await fs.getDocs(fs.query(col,fs.orderBy(field,desc?'desc':'asc'),fs.limit(20)));
     const rows=[];snap.forEach(d=>{const x=d.data();rows.push({uid:d.id,name:x.name,v:x.best&&x.best[bKind]})});
-    L.innerHTML=rows.map(r=>'<li'+(user&&r.uid===user.uid?' class="me"':'')+'>'+esc(r.name)+' — '+fmtV(r.v)+'</li>').join('');
+    L.innerHTML=rows.map(r=>'<li'+(signed()&&r.uid===user.uid?' class="me"':'')+'>'+esc(r.name)+' — '+fmtV(r.v)+'</li>').join('');
     M.textContent=rows.length?'':t('worldEmpty');
-    if(user){const my=await fs.getDoc(fs.doc(f.db,'players',user.uid));const v=my.exists()&&my.data().best?my.data().best[bKind]:null;
-      if(v!=null){const n=await fs.getCountFromServer(fs.query(col,fs.where(field,bKind==='reach'?'>':'<',v)));M.textContent=t('rankW',{n:n.data().count+1})}}
+    if(signed()){const my=await fs.getDoc(fs.doc(f.db,'players',user.uid));const v=my.exists()&&my.data().best?my.data().best[bKind]:null;
+      if(v!=null){const n=await fs.getCountFromServer(fs.query(col,fs.where(field,desc?'>':'<',v)));M.textContent=t('rankW',{n:n.data().count+1})}}
     else if(!M.textContent)M.textContent=t('worldNeed')}catch(e){console.warn(e);M.textContent=t('offline')}}
 function openBoard(){show('board');renderBoard()}
 document.querySelectorAll('#bScope button').forEach(b=>b.onclick=()=>{bScope=b.dataset.s;renderBoard()});
@@ -474,17 +504,63 @@ function renderAcct(){const A=$('#acct');if(!A)return;
     A.innerHTML='<span>'+esc(t('who1'))+'</span><select id="pSel">'+p.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===c?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select><input id="pNew" maxlength="12" placeholder="'+esc(t('addPh'))+'"><button id="pAdd">'+esc(t('addP'))+'</button>';
     $('#pSel').onchange=e=>{S.set('cur',e.target.value);refreshHome()};
     $('#pAdd').onclick=()=>{const v=$('#pNew').value.trim().slice(0,12);if(!v)return $('#pNew').focus();const p=profiles();const id='p'+Date.now().toString(36);p.push({id,name:v});S.set('profiles',p);S.set('cur',id);refreshHome()};return}
-  if(user){A.innerHTML='<span class="muted">'+esc(t('signedAs'))+'</span><input id="nick" maxlength="20" value="'+esc(S.get('nick_'+user.uid,''))+'" aria-label="'+esc(t('nick'))+'"><button id="nickSave">'+esc(t('saveNick'))+'</button><button id="gOut">'+esc(t('gOut'))+'</button>';
+  if(signed()){A.innerHTML='<span class="muted">'+esc(t('signedAs'))+'</span><input id="nick" maxlength="20" value="'+esc(S.get('nick_'+user.uid,''))+'" aria-label="'+esc(t('nick'))+'"><button id="nickSave">'+esc(t('saveNick'))+'</button><button id="gOut">'+esc(t('gOut'))+'</button>';
     $('#nickSave').onclick=async()=>{const v=$('#nick').value.trim().slice(0,20);if(!v)return;S.set('nick_'+user.uid,v);const f=await loadFB();if(f){try{const ref=f.fs.doc(f.db,'players',user.uid);const d=await f.fs.getDoc(ref);if(d.exists())await f.fs.setDoc(ref,{name:v,best:d.data().best,runs:d.data().runs||[],updated:f.fs.serverTimestamp()})}catch(e){console.warn(e)}}renderAcct()};
     $('#gOut').onclick=async()=>{const f=await loadFB();if(f)await f.au.signOut(f.auth)};return}
   A.innerHTML='<button class="gbtn" id="gIn">'+esc(t('gIn'))+'</button>';
   $('#gIn').onclick=async()=>{const f=await loadFB();if(!f)return alertBox();try{await f.au.signInWithPopup(f.auth,new f.au.GoogleAuthProvider())}catch(e){console.warn(e)}}}
 function alertBox(){$('#acct').insertAdjacentHTML('beforeend','<span class="muted">'+esc(t('offline'))+'</span>')}
+function homeInfo2(){const v=smashBest(pid());return v!=null?t('best',{n:t('secBig',{n:(+v).toFixed(1)})}):''}
 function homeInfo(){const b=bestOf(S.get('runs_'+pid(),[]));return b.reach?t('best',{n:b.reach.toLocaleString('en-US')}):''}
 /* 每日訪客：每台裝置每天算 1 次（台灣日期） */
 async function countVisit(){if(/[?&]nt=1/.test(location.search)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();if(S.get('vday','')===day)return;
   const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits',day),{n:f.fs.increment(1)},{merge:true});S.set('vday',day)}catch(e){console.warn(e)}}
-window.VB={saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows};
+async function saveSmash(r){const id=pid(),key='smash_'+id;const all=S.get(key,[]).concat([{at:r.at,sec:r.sec,items:r.items}]).sort((a,b)=>b.sec-a.sec);
+  const kept=all.length<=10?all:all.slice(0,5).concat(all.slice(-5));S.set(key,kept);
+  if(id.startsWith('g_')&&signed()){const f=await loadFB();if(!f)return;const {fs}=f,uid=user.uid;
+    const b=bestOf(S.get('runs_'+id,[])),best={reach:Math.round(b.reach)};if(b.t100!=null)best.t100=b.t100;if(b.t1000!=null)best.t1000=b.t1000;best.smash=smashBest(id);
+    const runs=S.get('runs_'+id,[]).map(x=>{const o={at:x.at,reach:x.reach,dur:x.dur};if(x.t100!=null)o.t100=x.t100;if(x.t1000!=null)o.t1000=x.t1000;return o});
+    try{await fs.setDoc(fs.doc(f.db,'players',uid),{name:pname(id),best,runs,updated:fs.serverTimestamp()})}catch(e){console.warn(e)}}}
+
+/* ---------- 模式三：多人房間，大家一起念同一個數字（Realtime Database） ---------- */
+const RTDB='https://voice-beast-default-rtdb.asia-southeast1.firebasedatabase.app';
+let rt=null,rtP=null,room=null,rState={n:1},rOn={},rSaid={},rOff=[],rTimer=null,lobbyOff=null;
+function loadRT(){if(rtP)return rtP;rtP=(async()=>{const f=await loadFB();if(!f)return null;try{const d=await import(G_+'firebase-database.js');
+  rt={d,db:d.getDatabase(f.auth.app,RTDB)};if(!f.auth.currentUser)await f.au.signInAnonymously(f.auth);return rt}catch(e){console.warn(e);rtP=null;return null}})();return rtP}
+const hm=ts=>{const x=new Date(ts);return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+function roomName(){if(who==='adult'&&signed())return S.get('nick_'+user.uid,'Player');const uid=(fb&&fb.auth.currentUser||{}).uid||'0000';return (who==='kid'?t('kidAnon'):t('guest'))+' #'+uid.slice(-4)}
+async function openLobby(){show('soon');const G1=$('#rgrid');G1.innerHTML=Array.from({length:100},(_,i)=>'<button data-r="'+(i+1)+'">'+(i+1)+'<small>·</small></button>').join('');
+  G1.onclick=e=>{const b=e.target.closest('button');if(b)joinRoom(+b.dataset.r)};
+  const r=await loadRT();if(!r){$('#rboard').innerHTML='<li>'+esc(t('roomOff'))+'</li>';return}
+  if(lobbyOff)lobbyOff();lobbyOff=r.d.onValue(r.d.ref(r.db,'roomStats'),snap=>{const v=snap.val()||{},now=Date.now(),rows=[];
+    G1.querySelectorAll('button').forEach(b=>{const x=v[b.dataset.r]||{};const on=x.upd&&now-x.upd<150000?(x.on||0):0;b.classList.toggle('live',on>0);b.querySelector('small').textContent=on?('👤'+on+' · '+(x.n||1)):(x.n?('#'+x.n):'·')});
+    for(const k in v)if(v[k].pm)rows.push([k,v[k].pm,v[k].peak||0]);rows.sort((a,b)=>b[1]-a[1]);
+    $('#rboard').innerHTML=rows.slice(0,10).map(([k,pm,pk])=>'<li>'+esc(t('roomNo',{r:k}))+' — '+esc(t('pm',{n:pm}))+' · max '+pk+'</li>').join('')||'<li>—</li>'})}
+function need(){return Math.max(1,Math.ceil(Object.keys(rOn).length*0.5))}
+function saidCount(n){let c=0;for(const k in rSaid)if(rSaid[k]===n)c++;return c}
+function drawRoom(logRows){const on=Object.keys(rOn).length,n=rState.n;
+  $('#roombar').innerHTML='<b>'+esc(t('roomLine',{r:room,on,c:saidCount(n),need:need()}))+'</b>'+(logRows?'<div class="rlog">'+logRows+'</div>':(drawRoom.last||''));if(logRows)drawRoom.last='<div class="rlog">'+logRows+'</div>'}
+async function tryAdvance(){const r=rt;if(!r||room==null)return;const n=rState.n;if(saidCount(n)<need())return;const c=saidCount(n),rm=room;
+  try{const res=await r.d.runTransaction(r.d.ref(r.db,'rooms/'+rm+'/state'),cur=>{if(cur&&cur.n===n)return {n:n+1,at:Date.now()};if(!cur&&n===1)return {n:2,at:Date.now()};return});
+    if(res.committed)r.d.set(r.d.ref(r.db,'rooms/'+rm+'/log/'+n),{at:Date.now(),c}).catch(()=>{})}catch(e){console.warn(e)}}
+function pushStats(addPm){const r=rt;if(!r||room==null)return;const rm=room,on=Object.keys(rOn).length;
+  r.d.update(r.d.ref(r.db,'roomStats/'+rm),{on,n:rState.n,upd:Date.now()}).catch(()=>{});
+  r.d.runTransaction(r.d.ref(r.db,'roomStats/'+rm+'/peak'),x=>Math.max(x||0,on)).catch(()=>{});
+  if(addPm)r.d.runTransaction(r.d.ref(r.db,'roomStats/'+rm+'/pm'),x=>(x||0)+1).catch(()=>{})}
+async function joinRoom(r0){const r=await loadRT();if(!r){alertBox();return}leaveRoom();room=r0;rState={n:1};rOn={};rSaid={};
+  const uid=fb.auth.currentUser.uid,base='rooms/'+room+'/',d=r.d,ref=p=>d.ref(r.db,base+p);
+  const me=ref('on/'+uid);d.onDisconnect(me).remove();await d.set(me,{nm:roomName(),t:Date.now()});
+  rOff.push(d.onValue(ref('state'),snap=>{const v=snap.val();rState=v||{n:1};window.vbRoomAdvance&&vbRoomAdvance(rState.n);drawRoom();tryAdvance()}));
+  rOff.push(d.onValue(ref('on'),snap=>{rOn=snap.val()||{};drawRoom();pushStats(false);tryAdvance()}));
+  rOff.push(d.onValue(ref('said'),snap=>{rSaid=snap.val()||{};drawRoom();tryAdvance()}));
+  rOff.push(d.onValue(d.query(ref('log'),d.limitToLast(5)),snap=>{const v=snap.val()||{};const rows=Object.keys(v).map(Number).sort((a,b)=>b-a).map(k=>esc(t('roomLog',{n:k.toLocaleString('en-US'),tm:hm(v[k].at),c:v[k].c}))).join('<br>');drawRoom(rows)}));
+  rTimer=setInterval(()=>pushStats(!!(G&&G.running&&mode===3)),60000);
+  mode=3;newGame();drawRoom()}
+function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.currentUser.uid;rSaid[uid]=n;r.d.set(r.d.ref(r.db,'rooms/'+room+'/said/'+uid),n).catch(()=>{});drawRoom();tryAdvance()}
+function leaveRoom(){for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;
+  if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{})}room=null}
+function roomN(){return rState.n||1}
+window.VB={openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows};
 refreshHome();
 setTimeout(()=>{countVisit();if(S.get('everIn',0))loadFB()},1200);
 </script>

@@ -1,22 +1,24 @@
 # Voice Beast 專注聲
 
-> A free browser game: count to 1,000,000 with your voice. Say every number out loud; one mistake and the run stops. Kids practise daily (speech retry plus a shuffled-keypad rescue); adults resume toward one million. Chinese (Taiwan) and English. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
+> A free browser game that trains kids' focus: count to 1,000,000 with your voice. Numbers are universal, so any child can play. Three modes: count to a million (no fail, every number timed), Smash (keep saying the item before the time bar runs out), and the world counts together (100 live rooms counting one number at a time). Chinese (Taiwan) and English. Made in Taiwan, which has the world's lowest birth rate, to raise attention for its children. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
 
-Last updated: 2026-12-13 (game v6)
+Last updated: 2026-12-13 (game v7)
 
 ## Key facts
-- Price: free. No account, no download.
-- Needs: Chrome, Edge or Safari with a microphone. Firefox has no speech recognition; a keypad mode is offered instead.
-- Privacy: no audio is recorded or stored. Signed-in adults' nickname and results are stored in Firebase. Speech is recognised by the browser's built-in service. Recognised text is sent to the developers only when a player presses "Report a problem / feedback".
-- Count to a million (mode 1): start at 1, no fail — the run ends when the player presses Stop. Every number is timed. Leaderboards: farthest count, fastest to 100, fastest to 1,000. Each player keeps their best 5 and worst 5 runs.
-- Kids play without an account on a family leaderboard stored on the device; after 3 unclear tries a shuffled keypad helps. Adults can sign in with Google for the world leaderboard (nickname only).
-- Smash (mode 2): random numbers with a timer; kids end after 2 keypad mistakes, adults after 2 misses on the same number.
-- Smash timer gets shorter every 10 correct answers.
+- Price: free forever for kids. No download. Adults never pay; traffic from adult players is the long-term plan.
+- Needs: Chrome, Edge or Safari with a microphone. Firefox has no speech recognition; a keypad mode is offered for mode 1.
+- Privacy: no audio is recorded or stored. Speech is recognised by the browser's built-in service. Signed-in adults' nickname and results are stored in Firebase. Recognised text is sent to the developers only when a player presses "Report a problem / feedback".
+- Count to a million (mode 1): start at 1, no fail; the run ends when the player presses Stop. Every number is timed. Leaderboards: farthest count, fastest to 100, fastest to 1,000. Each player keeps their best 5 and worst 5 runs.
+- Chinese digit-by-digit readings count (saying 二二 for 22 is correct), and common homophones are accepted.
+- Smash (mode 2): items are 0-9, up/down/left/right and north/south/east/west. A time bar starts at 6 seconds (max 8); every correct answer adds time, and the bonus shrinks every 10 seconds. Mistakes never lose; only running out of time ends the run, and the moment it ended is saved. Leaderboard: who lasts longest.
+- The world counts together (mode 3): 100 rooms; everyone in a room says the same number, and it moves on when half the people online have said it. Each number's time and how many said it are logged. Rooms are ranked by people x minutes. Kids appear as "Kid #xxxx", never by name.
+- Kids play without an account on a family leaderboard stored on the device. Adults can sign in with Google for the world leaderboard (nickname only).
 - Counting to 1,000,000 at one number per second would take about 11.6 days nonstop.
 
 ## Links
-- [Play](https://voice-beast.github.io/): count to a million, Smash, the world counts together (coming soon)
+- [Play](https://voice-beast.github.io/): count to a million, Smash, the world counts together (100 live rooms)
 - [Privacy](https://voice-beast.github.io/privacy.html)
+- [Fix log 回報處理進度](https://voice-beast.github.io/updates.html): every player report and its status
 - [YouTube @VoiceBeastCount](https://www.youtube.com/@VoiceBeastCount)
 - [Flow Chain Tech 賦產科技](https://flowchaintech.com/) (Tainan, Taiwan), the developer
 
