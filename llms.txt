@@ -25,7 +25,7 @@ Last updated: 2026-12-13 (game v8)
 
 ## Guides (one new bilingual article a day)
 - [Guides index 專注力小文章](https://voice-beast.github.io/learn/)
-- [How to train a child's focus at home with 5 minutes of counting](https://voice-beast.github.io/learn/kids-focus-counting.html)
+- [Does exercise improve children's attention? What 3 meta-analyses found](https://voice-beast.github.io/learn/exercise-focus-kids.html)
 
 ## Optional
 - Sister project for kids' maths: [竿趣學 Dare to Learn](https://binchang2026.github.io/ganquxue/), a battle-top maths game for Taiwan elementary students.
