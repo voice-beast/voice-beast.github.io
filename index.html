@@ -91,6 +91,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .cheer{font-size:16px;font-weight:700;max-width:480px;line-height:1.5}
 .soon{max-width:520px;text-align:center;line-height:1.6;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.shard,.brick.wrong,.mic.live i{animation:none}}
+.eheard{font-size:13px;color:var(--dim);margin:6px 0 10px;max-width:520px;text-align:center;word-break:break-all}
+.fbopen{margin-top:6px}
+.fbm{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.fbm.on{display:flex}
+.fbbox{background:#15171f;border:1px solid #2b2f3a;border-radius:18px;padding:20px;width:min(460px,100%)}
+.fbbox h3{font-size:20px;margin:0 0 6px}.fbnote{font-size:13px;color:var(--dim);margin:0 0 10px}
+.fbbox textarea{width:100%;box-sizing:border-box;background:#0d0f14;color:#fff;border:1px solid #333a48;border-radius:10px;padding:10px;font:inherit;font-size:15px}
+.fbrow{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.fbst{margin-top:10px;font-weight:700;color:#7dff9b;min-height:20px}
+.fblink{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 </style>
 </head>
 <body>
@@ -111,7 +120,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <button class="mode" data-m="2"><span class="ic">⚡</span><span><b data-t="m2">擊碎</b><small data-t="m2s">數字亂跳，越來越快</small></span><em id="m2info"></em></button>
     <button class="mode" data-m="3"><span class="ic num">🌍</span><span><b data-t="m3">全世界一起數</b><small data-t="m3s">每個人數對的數字都加進世界計數器</small></span><em data-t="m3soon">即將開放</em></button>
   </div>
-  <div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v4・2026-12-13</span></div>
+  <div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<button class="fblink fbopen" data-t="fbBtn">回報問題／給意見</button>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v5・2026-12-13</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -136,11 +145,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <div class="score" id="endScore">0</div>
     <div class="cards"><div class="card"><b id="eTime">0:00</b><span data-t="sTime">時間</span></div><div class="card"><b id="eBest">0</b><span data-t="sBest">最佳</span></div><div class="card"><b id="eTotal">0</b><span data-t="eTotal">累計</span></div></div>
     <div class="cheer" id="cheer"></div>
+    <div class="eheard" id="eHeard"></div>
+    <button class="ghost fbopen" data-t="fbBtn">回報問題／給意見</button>
     <button class="big" id="again" data-t="again">再來一局</button>
     <button class="ghost" id="home2" data-t="home">回首頁</button>
   </div>
 </section>
 
+<div class="fbm" id="fbm" role="dialog" aria-modal="true"><div class="fbbox">
+ <h3 data-t="fbTitle">告訴我們哪裡不好玩</h3>
+ <p class="fbnote" data-t="fbNote">只會送出辨識到的文字和你寫的話，不含任何錄音。</p>
+ <textarea id="fbMsg" rows="4" maxlength="800" data-tp="fbPh"></textarea>
+ <div class="fbrow"><button class="big" id="fbSend" data-t="fbSend">送出</button><button class="ghost" id="fbClose" data-t="fbClose">關閉</button></div>
+ <div class="fbst" id="fbSt"></div></div>
 <section class="screen" id="soon">
   <div class="result">
     <h2 data-t="m3">全世界一起數</h2>
@@ -154,9 +171,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 'use strict';
 /* ---------- 文字 ---------- */
 const T={zh:{tag:'專注聲・用聲音數到 100 萬',sub:'一個數字一個數字念出來，念錯就停。',kid:'小孩練專注',kidS:'聽不清可以重說，最後還有鍵盤救援',adult:'大人挑戰',adultS:'念錯就停，從斷點往 100 萬前進',m1:'數到 100 萬',m1s:'從上次停下的地方接著數',m2:'擊碎',m2s:'數字亂跳，越來越快',m3:'全世界一起數',m3s:'每個人數對的數字都加進世界計數器',m3soon:'即將開放',priv:'需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。',fan:'致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。',privL:'隱私說明',sCount:'這局',sTime:'時間',sBest:'最佳',tap:'點一下，開始念',eTotal:'累計',again:'再來一局',home:'回首頁',soonP:'即時大廳正在接上：之後可以看到現在全世界有幾個人在數、每一場數到哪、每個數字有幾個人數對。現在你在模式 1、2 數對的數字，會先記在這台裝置，上線後一起加進世界計數器。',
- say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'今天練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會越來越專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身'},
+ say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'今天練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會越來越專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身',missH:'聽成「{h}」，再說一次',fbBtn:'回報問題／給意見',fbTitle:'告訴我們哪裡不好玩',fbNote:'只會送出辨識到的文字和你寫的話，不含任何錄音。',fbPh:'例如：我念 10 它說我錯、會卡住、太難…',fbSend:'送出',fbClose:'關閉',fbThanks:'收到了，謝謝你！我們每天都會照回報修改。',fbFail:'沒送出去，請稍後再試。',heardEnd:'最後聽到：{h}'},
  en:{tag:'Count to 1,000,000 with your voice',sub:'Say every number out loud. One mistake and it stops.',kid:'Kids: focus',kidS:'Say it again if unclear; keyboard rescue at the end',adult:'Adults: challenge',adultS:'One mistake and it stops. Resume toward 1,000,000',m1:'Count to a million',m1s:'Resume where you stopped',m2:'Smash',m2s:'Random numbers, faster and faster',m3:'The world counts together',m3s:'Every correct number joins the world counter',m3soon:'Coming soon',priv:'Needs a microphone. Your voice is only used to recognise numbers by your browser\'s speech service. We store no recordings.',fan:'A fan-made tribute to MrBeast\'s counting challenge. Not affiliated with MrBeast.',privL:'Privacy',sCount:'This run',sTime:'Time',sBest:'Best',tap:'Tap to start talking',eTotal:'Total',again:'Play again',home:'Home',soonP:'The live lobby is being connected: soon you will see how many people are counting right now, how far each session got, and how many people got each number right. Numbers you count in modes 1 and 2 are kept on this device and will join the world counter at launch.',
- say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes of practice today. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10'}};
+ say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes of practice today. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10',missH:'Heard “{h}” — say it again',fbBtn:'Report a problem / feedback',fbTitle:'Tell us what felt wrong',fbNote:'We only send the recognised text and what you write. No recordings, ever.',fbPh:'e.g. I said 10 and it said I was wrong, it froze, too hard…',fbSend:'Send',fbClose:'Close',fbThanks:'Got it — thank you! We fix things from reports every day.',fbFail:'Could not send. Please try again later.',heardEnd:'Last heard: {h}'}};
 let lang='zh',who='kid',mode=1;
 const $=s=>document.querySelector(s);
 const t=(k,v)=>{let s=(T[lang][k]||k);if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
@@ -202,7 +219,7 @@ function canStart(c){return /[0-9零一二兩三四五六七八九十么是時�
 let G=null,rec=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const KIDCAP=15*60*1000;
 function newGame(){const isK=who==='kid';
- G={consumed:'',start:mode===1?(isK?1:S.get('resume_adult',1)):0,exp:0,count:0,t0:0,running:false,unclear:0,padErr:0,padOn:false,typed:'',text:'',pos:0,finalLen:0,deadline:0,lim:4000,over:false,useKb:!SR};
+ G={consumed:'',start:mode===1?(isK?1:S.get('resume_adult',1)):0,exp:0,count:0,t0:0,running:false,unclear:0,padErr:0,padOn:false,typed:'',text:'',pos:0,finalLen:0,deadline:0,lim:4000,over:false,useKb:!SR,miss:0,log:[],last:''};
  G.exp=mode===1?G.start:rnd();
  $('#sBest').textContent=S.get('best_'+who+'_'+mode,0);$('#sCount').textContent=0;$('#sTime').textContent='0:00';
  $('#tbar').hidden=mode!==2;$('#pad').classList.remove('on');$('#startBtn').hidden=false;$('#hint').className='hint';
@@ -233,12 +250,15 @@ function stopRec(){if(rec){try{rec.onend=null;rec.abort()}catch(e){}rec=null}$('
 function onResult(ev){if(!G||!G.running||G.padOn)return;
  let full='',allFinal=true,alts=[];
  for(let i=0;i<ev.results.length;i++){const r=ev.results[i];full+=r[0].transcript;if(!r.isFinal)allFinal=false;if(i===ev.results.length-1)for(let j=1;j<r.length;j++)alts.push(r[j].transcript)}
- $('#heard').textContent='🎙 '+full.slice(-40);
+ $('#heard').textContent='🎙 '+full.slice(-40);G.last=full.slice(-40);
+ if(allFinal){G.log.push({e:G.exp,h:full.slice(-40),a:alts.slice(0,2).map(x=>x.slice(-20))});if(G.log.length>25)G.log.shift()}
  feed(norm(full),allFinal,alts.map(norm))}
 /* 核心比對：文字流裡依序吃掉「目前要念的數字」 */
 function feed(text,isFinal,alts){
  // iPhone 的辨識常在停頓後重新開始一段（文字變短、從頭來），這時要對齊，不然會卡住沒反應
- const prev=G.consumed||'';if(prev&&!text.startsWith(prev)){let k=0;while(k<prev.length&&k<text.length&&prev[k]===text[k])k++;G.pos=k>=prev.length*0.6?k:0}
+ const prev=(G.text||'').slice(0,G.pos);if(prev&&!text.startsWith(prev)){let k=0;while(k<prev.length&&k<text.length&&prev[k]===text[k])k++;
+  // 辨識引擎常把聽過的字改寫（一二三 → 123）：對不齊時，改用「上一個數對的數字」在新文字裡最後出現的位置當起點
+  if(k>=prev.length*0.6)G.pos=k;else{let at=-1;if(mode===1&&G.exp>1){for(const x of forms(G.exp-1)){const i=text.lastIndexOf(x);if(i>=0&&i+x.length>at)at=i+x.length}}const fe=forms(G.exp);G.pos=(at<0||fe.some(x=>text.startsWith(x)))?0:at}}
  if(G.pos>text.length)G.pos=0;
  G.text=text;let progressed=false,skipped=0;
  for(let guard=0;guard<200;guard++){let rest=G.text.slice(G.pos);
@@ -248,20 +268,24 @@ function feed(text,isFinal,alts){
   // 擊碎：只要這段話裡有念到目標數字就算，前面的雜音或上一題殘留不管
   if(!hit&&mode===2){let bi=-1,bl=0;for(const x of f){const i=rest.indexOf(x);if(i>=0&&(bi<0||i<bi)){bi=i;bl=x.length}}if(bi>=0){G.pos+=bi;rest=rest.slice(bi);hit=rest.slice(0,bl)}}
   if(hit&&!(mode===1&&f.some(x=>x.length>hit.length&&x.startsWith(hit)&&!isFinal&&x.startsWith(rest)))){G.pos+=hit.length;progressed=true;good();if(!G.running)return;continue}
-  if(f.some(x=>x.startsWith(rest)))break;
+  {const m=rest.match(/^[0-9]+/),e=String(G.exp);if(m&&G.pos>0&&/[0-9]/.test(G.text[G.pos-1])&&e.length>m[0].length&&e.endsWith(m[0])&&(isFinal||rest.length>m[0].length)){G.pos+=m[0].length;progressed=true;good();if(!G.running)return;continue}}
   if(!isFinal)break;
   // 最後結果還是對不上：看候選
   if(alts&&alts.some(a=>{const r2=a.slice(Math.max(0,a.length-rest.length-4));return f.some(x=>r2.includes(x))})){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}
   // 辨識引擎常把連著念的數字併在一起（例如「九、十」變成 90），只剩目標數字的尾巴或包含目標時，算念對
   {const d=rest.replace(/[^0-9]/g,''),e=String(G.exp);if(d&&(e.endsWith(d)||d.includes(e))){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}}
   {const tail=G.text.slice(-14),dt=tail.replace(/[^0-9]/g,'');if(f.some(x=>tail.endsWith(x))||(dt&&dt.endsWith(String(G.exp)))){G.pos=G.text.length;progressed=true;good();if(!G.running)return;break}}
-  if(NUMCH.test(rest)){wrong(rest);return}
+  if(NUMCH.test(rest)){G.pos=G.text.length;if(miss(rest))return;break}
   G.pos=G.text.length;if(!progressed)unclear();break}
 }
-function good(){G.consumed=G.text.slice(0,G.pos);G.count++;G.unclear=0;burst();
+function good(){G.consumed=G.text.slice(0,G.pos);G.count++;G.unclear=0;G.miss=0;burst();
  if(mode===1){G.exp++;}else{G.exp=rnd();if(G.count%10===0)G.lim=Math.max(1500,G.lim-300);G.deadline=Date.now()+G.lim}
  $('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';paint();
  if(mode===1&&G.exp>1000000){finish('done')}}
+function miss(h){G.miss++;const shown=h.slice(0,12);
+ if(who==='adult'&&G.miss>=2){wrong(h);return true}
+ if(who==='kid'){G.unclear++;if(G.unclear>=3){openPad(true);return false}}
+ $('#hint').className='hint warn';$('#hint').textContent=t('missH',{h:shown})+(who==='kid'?' ('+G.unclear+'/3)':'');return false}
 function unclear(){G.unclear++;$('#hint').className='hint warn';$('#hint').textContent=t('unclear')+(who==='kid'?' ('+G.unclear+'/3)':'');
  if(who==='kid'&&G.unclear>=3)openPad(true)}
 function wrong(h){const shown=h.replace(/[a-z]+/g,w=>w).slice(0,12);$('#brick').classList.remove('wrong');void $('#brick').offsetWidth;$('#brick').classList.add('wrong');
@@ -292,6 +316,7 @@ function finish(why){if(!G||G.over)return;G.over=true;G.running=false;stopRec();
  setTimeout(()=>{$('#endTitle').textContent=why==='cap'?t('cap'):why==='time'?t('timeup'):t(who==='kid'?'endK':'endA');
   $('#endScore').textContent=reached.toLocaleString('en-US');$('#eTime').textContent=fmt(el);$('#eBest').textContent=Math.max(prev,G.count);
   const d=S.get('daily',{});$('#eTotal').textContent=(d[today()]||0).toLocaleString('en-US');
+  $('#eHeard').textContent=G.last?t('heardEnd',{h:G.last}):'';
   const up=(d[today()]||0)-before;$('#cheer').textContent=isBest?t('cheerBest'):(who==='kid'&&before&&up>0?t('cheerUp',{n:up}):t('cheerKeep'));
   show('end')},why==='wrong'?900:200)}
 /* ---------- 綁定 ---------- */
@@ -304,6 +329,20 @@ $('#again').onclick=newGame;$('#home2').onclick=()=>{refreshHome();show('home')}
 lang=S.get('lang',navigator.language&&navigator.language.startsWith('zh')?'zh':'en');document.querySelectorAll('#langSeg button').forEach(x=>x.classList.toggle('on',x.dataset.l===lang));applyLang();
 /* 測試用：window.__vb.feed('1 2 3',true) 可模擬辨識結果 */
 window.__vb={feed:(s,f)=>feed(norm(s),!!f,[]),state:()=>G,forms};
+
+/* ---------- 回饋 ---------- */
+const FB_URL='https://docs.google.com/forms/d/e/1FAIpQLScH8vSVKD2ZW07nSqrFCuh44_W0xPkihOg-VAg4yhFqO3Vsjg/formResponse';
+function fbOpen(){const m=document.getElementById('fbm');document.getElementById('fbSt').textContent='';const ta=document.getElementById('fbMsg');ta.placeholder=t('fbPh');m.classList.add('on');ta.focus()}
+function fbClose(){document.getElementById('fbm').classList.remove('on')}
+document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpen));
+document.getElementById('fbClose').onclick=fbClose;
+document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
+document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');btn.disabled=true;
+ const p={v:'v5',lang,who,mode,ua:navigator.userAgent.slice(0,140),msg:document.getElementById('fbMsg').value.slice(0,800),
+  run:G?{exp:G.exp,count:G.count,miss:G.miss,last:G.last,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
+ try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value=''}
+ catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
 </script>
+</div>
 </body>
 </html>
