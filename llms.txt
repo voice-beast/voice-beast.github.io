@@ -1,8 +1,23 @@
 # Voice Beast 專注聲
 
-> A free browser game: count to 1,000,000 with your voice. Say every number out loud; one mistake and it stops. Kids' version trains focus (speech retry plus a shuffled-keypad rescue); adults' version resumes toward one million. Chinese (Taiwan) and English. A fan-made tribute to MrBeast's counting challenge, not affiliated with MrBeast.
+> A free browser game: count to 1,000,000 with your voice. Say every number out loud; one mistake and the run stops. Kids practise daily (speech retry plus a shuffled-keypad rescue); adults resume toward one million. Chinese (Taiwan) and English. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
 
-- [Play](https://voice-beast.github.io/): modes — count to a million, Smash (random numbers, faster and faster), the world counts together (coming soon)
-- [Privacy](https://voice-beast.github.io/privacy.html): no audio is recorded or stored; recognition is done by the browser
-- YouTube: https://www.youtube.com/@VoiceBeastCount
-- Made by Flow Chain Tech 賦產科技 (Taiwan)
+Last updated: 2026-12-13 (game v5)
+
+## Key facts
+- Price: free. No account, no download.
+- Needs: Chrome, Edge or Safari with a microphone. Firefox has no speech recognition; a keypad mode is offered instead.
+- Privacy: no audio is recorded or stored. Speech is recognised by the browser's built-in service. Recognised text is sent to the developers only when a player presses "Report a problem / feedback".
+- Kids mode: after 3 unclear tries a shuffled keypad appears; 2 keypad mistakes end the run; each run is capped at 15 minutes.
+- Adults mode: 2 misses on the same number end the run; the next run resumes from the last number.
+- Smash mode: random numbers with a timer that gets shorter every 10 correct answers.
+- Counting to 1,000,000 at one number per second would take about 11.6 days nonstop.
+
+## Links
+- [Play](https://voice-beast.github.io/): count to a million, Smash, the world counts together (coming soon)
+- [Privacy](https://voice-beast.github.io/privacy.html)
+- [YouTube @VoiceBeastCount](https://www.youtube.com/@VoiceBeastCount)
+- [Flow Chain Tech 賦產科技](https://flowchaintech.com/) (Tainan, Taiwan), the developer
+
+## Optional
+- Sister project for kids' maths: [竿趣學 Dare to Learn](https://binchang2026.github.io/ganquxue/), a battle-top maths game for Taiwan elementary students.
