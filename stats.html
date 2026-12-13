@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Voice Beast 營運數字 · Ops numbers</title>
+<style>
+body{margin:0;font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:#0b2f34;color:#f4f1e8;padding:22px 16px}
+.w{max-width:760px;margin:auto}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#a9c3c0;font-size:14px;margin:0 0 18px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi div{background:rgba(0,0,0,.25);border-radius:14px;padding:12px;text-align:center}.kpi b{display:block;font-size:28px;color:#ffd60a}
+.kpi span{font-size:13px;color:#a9c3c0}
+.light{border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:700;line-height:1.5}
+.g{background:#174d2c}.y{background:#5a4a12}.r{background:#5c1d1d}
+.bars{display:flex;align-items:flex-end;gap:4px;height:160px;background:rgba(0,0,0,.2);border-radius:14px;padding:12px 10px 26px;position:relative;margin-bottom:16px}
+.bars i{flex:1;background:#ffd60a;border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.bars i span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:#a9c3c0;font-style:normal;white-space:nowrap}
+.bars i em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}td,th{border-bottom:1px solid #22585e;padding:8px 6px;text-align:left;vertical-align:top}
+th{color:#a9c3c0;font-weight:700}
+.note{font-size:13px;color:#a9c3c0;line-height:1.6}
+a{color:#7fd3ff}
+</style>
+</head>
+<body><div class="w">
+<h1>Voice Beast 營運數字 · Ops numbers</h1>
+<p class="sub">每日訪客＝每台裝置每天算 1 次（台灣日期），不含加了 ?nt=1 的自己。Daily visitors = one per device per day (Taiwan date), excluding your own devices opened once with ?nt=1.</p>
+<div class="kpi">
+ <div><b id="today">—</b><span>今天訪客 Today</span></div>
+ <div><b id="avg7">—</b><span>近 7 天平均 7-day avg</span></div>
+ <div><b id="players">—</b><span>上榜玩家 Players on board</span></div>
+</div>
+<div class="light" id="light">讀取中… Loading…</div>
+<div class="bars" id="bars"></div>
+<table>
+ <tr><th>燈號 Light</th><th>條件 When</th><th>怎麼做 What to do</th></tr>
+ <tr><td>🟢 綠 Green</td><td>近 7 天平均每天 300 人以下<br>7-day avg under 300/day</td><td>維持每天中午一次的排程（Claude ＋小模型）。<br>Keep the one daily run (Claude + small models).</td></tr>
+ <tr><td>🟡 黃 Yellow</td><td>300～1,000 人／天，或資料庫每日讀取超過 2 萬次<br>300–1,000/day, or over 20,000 database reads/day</td><td>排程改成一天兩次（回報變多）；排行榜改成每小時更新一次的摘要，省讀取；請創辦人決定是否升級 Firebase 付費方案。<br>Run twice a day; serve the leaderboard from an hourly summary to save reads; founder decides on the Firebase paid plan.</td></tr>
+ <tr><td>🔴 紅 Red</td><td>每天超過 1,000 人，或每日讀取超過 3.5 萬次（免費上限 5 萬的 70%），或要做即時大廳／正式防作弊<br>Over 1,000/day, or reads above 35,000/day (70% of the free 50,000), or live lobby / real anti-cheat needed</td><td>交給 IT 團隊（葉家兄弟）：伺服器端驗證成績、即時大廳、付費方案與監控。<br>Hand over to the IT team: server-side score checks, live lobby, paid plan and monitoring.</td></tr>
+</table>
+<p class="note">門檻是依 Firebase 免費方案（每天 5 萬次讀取、2 萬次寫入）估算：每位訪客約 1 次寫入，看一次排行榜約 20～60 次讀取。實際讀寫次數以 Firebase 主控台的「用量」為準，每日排程會一起檢查。<br>Thresholds are estimated from the Firebase free plan (50,000 reads and 20,000 writes per day): about 1 write per visitor and 20–60 reads per leaderboard view. The Firebase console Usage page is the source of truth; the daily run checks it.</p>
+<p class="note"><a href="./">← Voice Beast 專注聲</a></p>
+</div>
+<script type="module">
+const CFG={apiKey:'AIzaSyAtrbN4gA7WfK6Xu0WLrM7eahJjLDmxXA0',authDomain:'voice-beast.firebaseapp.com',projectId:'voice-beast',appId:'1:87143369838:web:28a97fe0486e3025112a7f'};
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const $=s=>document.querySelector(s);
+try{
+ const [a,fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-firestore.js')]);
+ const db=fs.getFirestore(a.initializeApp(CFG));
+ const snap=await fs.getDocs(fs.collection(db,'visits'));const m={};snap.forEach(d=>{m[d.id]=d.data().n||0});
+ const days=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()+8*3600e3-i*864e5).toISOString().slice(0,10);days.push([d,m[d]||0])}
+ const today=days[29][1],avg7=Math.round(days.slice(-7).reduce((s,x)=>s+x[1],0)/7),max=Math.max(1,...days.map(x=>x[1]));
+ $('#today').textContent=today.toLocaleString('en-US');$('#avg7').textContent=avg7.toLocaleString('en-US');
+ $('#bars').innerHTML=days.map(([d,n],i)=>'<i style="height:'+Math.round(n/max*100)+'%" title="'+d+': '+n+'">'+(n?'<em>'+n+'</em>':'')+(i%5===4?'<span>'+d.slice(5)+'</span>':'')+'</i>').join('');
+ const c=await fs.getCountFromServer(fs.collection(db,'players'));$('#players').textContent=c.data().count.toLocaleString('en-US');
+ const L=$('#light');
+ if(avg7>1000){L.className='light r';L.textContent='🔴 紅燈：近 7 天平均 '+avg7+' 人／天，該請 IT 團隊進來了。Red: time to bring in the IT team.'}
+ else if(avg7>=300){L.className='light y';L.textContent='🟡 黃燈：近 7 天平均 '+avg7+' 人／天，排程改一天兩次、排行榜改摘要。Yellow: run twice a day.'}
+ else{L.className='light g';L.textContent='🟢 綠燈：近 7 天平均 '+avg7+' 人／天，維持每天一次排程。Green: keep one daily run.'}
+}catch(e){$('#light').textContent='資料庫暫時連不上 Database unreachable: '+e.message}
+</script>
+</body>
+</html>

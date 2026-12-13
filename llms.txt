@@ -2,15 +2,16 @@
 
 > A free browser game: count to 1,000,000 with your voice. Say every number out loud; one mistake and the run stops. Kids practise daily (speech retry plus a shuffled-keypad rescue); adults resume toward one million. Chinese (Taiwan) and English. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
 
-Last updated: 2026-12-13 (game v5)
+Last updated: 2026-12-13 (game v6)
 
 ## Key facts
 - Price: free. No account, no download.
 - Needs: Chrome, Edge or Safari with a microphone. Firefox has no speech recognition; a keypad mode is offered instead.
-- Privacy: no audio is recorded or stored. Speech is recognised by the browser's built-in service. Recognised text is sent to the developers only when a player presses "Report a problem / feedback".
-- Kids mode: after 3 unclear tries a shuffled keypad appears; 2 keypad mistakes end the run; each run is capped at 15 minutes.
-- Adults mode: 2 misses on the same number end the run; the next run resumes from the last number.
-- Smash mode: random numbers with a timer that gets shorter every 10 correct answers.
+- Privacy: no audio is recorded or stored. Signed-in adults' nickname and results are stored in Firebase. Speech is recognised by the browser's built-in service. Recognised text is sent to the developers only when a player presses "Report a problem / feedback".
+- Count to a million (mode 1): start at 1, no fail — the run ends when the player presses Stop. Every number is timed. Leaderboards: farthest count, fastest to 100, fastest to 1,000. Each player keeps their best 5 and worst 5 runs.
+- Kids play without an account on a family leaderboard stored on the device; after 3 unclear tries a shuffled keypad helps. Adults can sign in with Google for the world leaderboard (nickname only).
+- Smash (mode 2): random numbers with a timer; kids end after 2 keypad mistakes, adults after 2 misses on the same number.
+- Smash timer gets shorter every 10 correct answers.
 - Counting to 1,000,000 at one number per second would take about 11.6 days nonstop.
 
 ## Links
