@@ -218,7 +218,7 @@ def T5(b):
     try:
         c.page.locator('#home2').evaluate('el => el.click()')
         wait_home(c.page)
-        c.page.click('#boardBtn')
+        c.page.click('#boardBtn:visible, #boardBtn2:visible')
         c.page.click('#bKind button[data-k="smash"]')
         c.page.wait_for_timeout(300)
         rows = c.page.inner_text('#bList').strip()
@@ -377,7 +377,7 @@ def T10(b):
         f"runs={len(runs)} reaches={reaches} dropped={dropped} ts files={files} counts={got} all_start_at_1={all_start_1}")
     rec('T10c end screen home button reachable by scrolling (all 11 runs)', home2_first_hidden is None,
         f"first run whose 回首頁 button sits below the viewport: run {home2_first_hidden}; bottoms={home2_bottoms}" if home2_first_hidden else f"bottoms={home2_bottoms}")
-    p.click('#boardBtn')
+    p.click('#boardBtn:visible, #boardBtn2:visible')
     on = p.evaluate("()=>document.getElementById('board').classList.contains('on')") and p.is_visible('#board')
     rows = p.inner_text('#bList')
     rec('T10b family board lists that member', on and 'QA成員' in rows and '11' in rows,
@@ -396,7 +396,7 @@ def T11(b):
     c.close()
     # 11b 排行榜按鈕開啟 #board
     c = Ctx(b, label='T11b'); p = c.page
-    p.click('#boardBtn')
+    p.click('#boardBtn:visible, #boardBtn2:visible')
     on = p.evaluate("()=>document.getElementById('board').classList.contains('on')") and p.is_visible('#board')
     rec('T11b #boardBtn opens #board', on, f"board visible={on}")
     c.close()
@@ -409,7 +409,7 @@ def T11(b):
         c.close()
     # 11d 排行榜在 390 寬不橫向溢出
     c = Ctx(b, 390, 844, label='T11d'); p = c.page
-    p.click('#boardBtn')
+    p.click('#boardBtn:visible, #boardBtn2:visible')
     res = p.evaluate("""()=>{const W=innerWidth;const doc=document.documentElement.scrollWidth;
       const over=[...document.querySelectorAll('#board *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>W+1}).slice(0,5).map(e=>e.id||e.className||e.tagName);
       return {W,doc,over}}""")
