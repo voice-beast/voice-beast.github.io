@@ -1,4 +1,4 @@
-import json, traceback
+import json, re, traceback
 from playwright.sync_api import sync_playwright
 
 import os, sys
@@ -11,8 +11,9 @@ OUT = '/tmp/qa/results.json'
 # Fake SpeechRecognition so startRec() takes the real (non-keypad) path in headless Chromium.
 FAKE_SR = """
 (()=>{
+  window.__recs=[];
   class FakeSR{
-    constructor(){this.continuous=false;this.interimResults=false;this.maxAlternatives=1;this.lang='';this.onresult=null;this.onstart=null;this.onend=null;this.onerror=null}
+    constructor(){this.continuous=false;this.interimResults=false;this.maxAlternatives=1;this.lang='';this.onresult=null;this.onstart=null;this.onend=null;this.onerror=null;window.__recs.push(this)}
     start(){const s=this;setTimeout(()=>{if(s.onstart)s.onstart()},0)}
     abort(){} stop(){}
   }
@@ -38,13 +39,20 @@ def zh(n):
 EN = ['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve',
       'thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty']
 
+ITEMS = ['0','1','2','3','4','5','6','7','8','9','up','down','left','right','north','south','east','west']
+# 擊碎的文字標籤（與 index.html 的 ILAB 相同），用來檢查 #eHeard 有沒有寫出目標
+ILAB = {'zh': {'up':'上 ↑','down':'下 ↓','left':'左 ←','right':'右 →','north':'北 N','south':'南 S','east':'東 E','west':'西 W'},
+        'en': {'up':'UP ↑','down':'DOWN ↓','left':'LEFT ←','right':'RIGHT →','north':'NORTH','south':'SOUTH','east':'EAST','west':'WEST'}}
+
 class Ctx:
-    def __init__(self, b, w=1280, h=800, label=''):
+    def __init__(self, b, w=1280, h=800, label='', sr=True):
         self.ctx = b.new_context(viewport={'width': w, 'height': h})  # fresh context = empty localStorage
-        self.ctx.add_init_script(FAKE_SR)
+        if sr: self.ctx.add_init_script(FAKE_SR)
+        else: self.ctx.add_init_script("delete window.SpeechRecognition;delete window.webkitSpeechRecognition;")  # 模擬沒有語音辨識的瀏覽器
         self.page = self.ctx.new_page()
         self.label = label
-        self.page.on('pageerror', lambda e: ERRS.append(f'[{label}] pageerror: {e}'))
+        self.perrs = []  # 這個情境自己的 pageerror
+        self.page.on('pageerror', lambda e: (ERRS.append(f'[{label}] pageerror: {e}'), self.perrs.append(str(e))))
         self.page.on('console', lambda m: ERRS.append(f'[{label}] console.{m.type}: {m.text}') if m.type in ('error', 'warning') else None)
         self.page.goto(URL, wait_until='domcontentloaded')
     def start(self, lang, who, mode):
@@ -101,6 +109,11 @@ def T1(b):
     ok, d = steps_run(c, [('一二三四五六七八', 9, 8), ('一二三四五六七八90', 11, 10)])
     rec('T1d zh kid merged 九十 -> 90 (expect 2 counted)', ok, d)
     c.close()
+    # 1e 逐位念法：22 念成「二二」也算對（v7 起 mode 1 接受中文逐位數字）
+    c = Ctx(b, label='T1e'); c.start('zh', 'kid', 1); c.jump(22)
+    ok, d = steps_run(c, [('二二', 23, 1)])
+    rec('T1e zh kid mode1 exp22 spoken digit-by-digit 二二 -> 23', ok, d)
+    c.close()
 
 def T2(b):
     cases = [
@@ -149,30 +162,85 @@ def T4(b):
         ok, d = steps_run(c, [(text, want, cnt)])
         rec(f'T4 en adult exp{start} spoken "{text}"', ok, d); c.close()
 
+def smash_wrongs(c, exp, n=3):
+    # 挑「另一個項目」的念法當成念錯：不能跟目前要的念法互相包含（否則會被算成念對）
+    ef = c.forms(exp); out = []
+    for it in ITEMS:
+        if it == exp: continue
+        w = c.forms(it)[0]
+        if any(x in w or w in x for x in ef): continue
+        out.append(w)
+        if len(out) == n: break
+    return out
+
 def T5(b):
-    # kid zh mode2: feed current exp in zh
+    # v7 擊碎：目標是字串項目（0–9、上下左右、東南西北），念對加時間、念錯不結束、時間到才結束
+    # 5a 小孩中文：連續念對 5 個
     c = Ctx(b, label='T5a'); c.start('zh', 'kid', 2)
-    e0 = c.st()['exp']; f = c.forms(e0)[1]
-    s = c.feed(f)
-    rec('T5a zh kid mode2 feed current exp', s['count'] == 1 and s['exp'] != e0,
-        f"exp {e0} spoken {f} -> exp{s['exp']} cnt{s['count']}"); c.close()
-    # adult en mode2
-    c = Ctx(b, label='T5b'); c.start('en', 'adult', 2)
-    e0 = c.st()['exp']; f = c.forms(e0)[1]
-    s = c.feed(f)
-    rec('T5b en adult mode2 feed current exp', s['count'] == 1 and s['exp'] != e0,
-        f"exp {e0} spoken '{f}' -> exp{s['exp']} cnt{s['count']}"); c.close()
-    # adult en mode2 wrong twice -> end
-    c = Ctx(b, label='T5c'); c.start('en', 'adult', 2); c.jump(5)
-    s1 = c.feed('7'); s2 = c.feed('77')
-    rec('T5c en adult mode2 wrong twice ends run', s1['miss'] == 1 and not s1['over'] and s2['over'],
-        f"after '7': miss={s1['miss']} over={s1['over']}; after '77': over={s2['over']}")
+    seen = []; s = None
+    for _ in range(5):
+        e = c.st()['exp']; seen.append(e)
+        s = c.feed(c.forms(e)[0])
+    st = c.st()
+    rec('T5a zh kid smash: 5 correct items counted, still running',
+        s['count'] == 5 and st['running'] and not st['over'] and all(x in ITEMS for x in seen),
+        f"items={seen}; count={st['count']} running={st['running']} over={st['over']} exp now={st['exp']}")
     c.close()
-    # kid zh mode2 wrong twice -> hint only
-    c = Ctx(b, label='T5d'); c.start('zh', 'kid', 2); c.jump(5)
-    s1 = c.feed('七'); s2 = c.feed('七七')
-    rec('T5d zh kid mode2 wrong twice keeps running', s2['unclear'] == 2 and not s2['over'] and not s2['padOn'],
-        f"after '七': unclear={s1['unclear']}; after '七七': unclear={s2['unclear']} over={s2['over']} padOn={s2['padOn']}")
+    # 5b 大人英文：連續念對 5 個（同一流程）
+    c = Ctx(b, label='T5b'); c.start('en', 'adult', 2)
+    seen = []; s = None
+    for _ in range(5):
+        e = c.st()['exp']; seen.append(e)
+        s = c.feed(c.forms(e)[0])
+    st = c.st()
+    rec('T5b en adult smash: 5 correct items counted, still running',
+        s['count'] == 5 and st['running'] and not st['over'] and all(x in ITEMS for x in seen),
+        f"items={seen}; count={st['count']} running={st['running']} over={st['over']} exp now={st['exp']}")
+    # 5c 念錯 3 次：還在跑、分數不變、不開鍵盤（同一局接著測 5d、5e）
+    cur = st['exp']; wr = smash_wrongs(c, cur, 3)
+    res = [c.feed(w) for w in wr]
+    st2 = c.st()
+    rec('T5c en adult smash: 3 wrong things keep running, count unchanged, no keypad',
+        len(wr) == 3 and st2['running'] and not st2['over'] and st2['count'] == 5 and not st2['padOn'],
+        f"wrong feeds={wr}; miss={st2['miss']} running={st2['running']} over={st2['over']} count={st2['count']} padOn={st2['padOn']}")
+    # 5d 等時間到（不輸入），結束畫面與秒數、#eHeard 寫出目標
+    target = cur
+    tlabel = str(target) if target.isdigit() else ILAB['en'][target]
+    ended = wait_end(c.page, timeout=12000)
+    txt = c.page.inner_text('#endScore').strip()
+    heard = c.page.inner_text('#eHeard').strip()
+    st3 = c.st()
+    secs_ok = ('秒' in txt) or txt.endswith('s')
+    rec('T5d smash ends only when time runs out: #end, #endScore in seconds, #eHeard has target',
+        ended and st3['over'] and secs_ok and tlabel in heard,
+        f"end screen={ended}; endScore='{txt}'; eHeard='{heard[:80]}'; target label='{tlabel}' (exp when time ran out={target})")
+    # 5e 家庭排行榜的擊碎分頁要列出一筆
+    try:
+        c.page.locator('#home2').evaluate('el => el.click()')
+        wait_home(c.page)
+        c.page.click('#boardBtn')
+        c.page.click('#bKind button[data-k="smash"]')
+        c.page.wait_for_timeout(300)
+        rows = c.page.inner_text('#bList').strip()
+        has = bool(re.search(r'\d+\.\d\s*(秒|s)', rows))
+        rec('T5e family board smash tab lists a row', has and len(rows) > 0, f"bList='{rows[:80]}'")
+    except Exception as e:
+        rec('T5e family board smash tab lists a row', False, f"error: {e}")
+    c.close()
+    # 5f 麥克風被拒絕：擊碎不開鍵盤，改顯示「要用麥克風」的提示
+    c = Ctx(b, label='T5f'); c.start('en', 'adult', 2)
+    c.page.evaluate("()=>{const r=window.__recs[window.__recs.length-1];if(r&&r.onerror)r.onerror({error:'not-allowed'})}")
+    c.page.wait_for_timeout(200)
+    st = c.st()
+    rec('T5f smash mic denied does not open the keypad', (not st['padOn']) and c.page.evaluate("()=>/mic|麥克風/i.test(document.querySelector('#hint').textContent)"),
+        f"after not-allowed: padOn={st['padOn']} running={st['running']} over={st['over']}")
+    c.close()
+    # 5g 瀏覽器沒有語音辨識：擊碎不該開鍵盤（規格：鍵盤在擊碎中永遠不開）
+    c = Ctx(b, label='T5g', sr=False); c.start('zh', 'kid', 2)
+    has_sr = c.page.evaluate("()=>!!(window.SpeechRecognition||window.webkitSpeechRecognition)")
+    st = c.st()
+    rec('T5g smash without speech API does not open the keypad', (not st['padOn']) and c.page.evaluate("()=>/mic|麥克風/i.test(document.querySelector('#hint').textContent)"),
+        f"speech API present={has_sr}; padOn={st['padOn']} running={st['running']}")
     c.close()
 
 def T6(b):
@@ -349,10 +417,31 @@ def T11(b):
         f"docW={res['doc']} vw={res['W']} overflowing={res['over']}")
     c.close()
 
+def T12(b):
+    # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
+    c = Ctx(b, 390, 844, label='T12'); p = c.page
+    p.click('.mode[data-m="3"]')
+    try:
+        p.wait_for_function("()=>document.getElementById('soon').classList.contains('on')", timeout=5000); shown = True
+    except Exception:
+        shown = False
+    n = p.evaluate("()=>document.querySelectorAll('#rgrid button').length")
+    try:
+        p.wait_for_function("()=>document.querySelector('#rboard li')", timeout=20000)
+    except Exception:
+        pass
+    board = p.inner_text('#rboard').strip()
+    res = p.evaluate("()=>[document.documentElement.scrollWidth, document.body.scrollWidth, innerWidth]")
+    no_overflow = res[0] <= res[2] and res[1] <= res[2]
+    rec('T12 mode3 lobby: #soon shown, 100 room buttons, no overflow at 390, no pageerror',
+        shown and n == 100 and no_overflow and not c.perrs,
+        f"soon shown={shown}; rgrid buttons={n}; docW={res[0]} bodyW={res[1]} vw={res[2]}; pageerrors={len(c.perrs)}; rboard='{board[:60]}'")
+    c.close()
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]:
             try:
                 fn(b)
             except Exception as e:
