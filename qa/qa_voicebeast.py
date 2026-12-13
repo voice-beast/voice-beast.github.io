@@ -188,9 +188,14 @@ def T6(b):
         f"unclear {s1['unclear']}->{s2['unclear']}->{s3['unclear']}; padOn={s3['padOn']} exp={s3['exp']} over={s3['over']}")
     c.close()
 
+def fb_open(page):
+    # 首頁的回報連結在 .foot 裡，版面高度超過視窗、body 不能捲動，Playwright 的 click 會判定「在視窗外」；
+    # 這裡直接觸發 click 事件，測的是彈窗本身，不是捲動。可見性另由 T7b 單獨檢查。
+    page.locator('#home .fbopen').evaluate('el => el.click()')
+
 def T7(b):
     c = Ctx(b, label='T7')
-    c.page.locator('#home .fbopen').click()
+    fb_open(c.page)
     opened = c.page.evaluate("()=>document.getElementById('fbm').classList.contains('on')")
     c.page.fill('#fbMsg', 'QA test message')
     c.page.click('#fbSend')
@@ -210,7 +215,7 @@ def T8(b):
             return c.page.evaluate("()=>[document.documentElement.scrollWidth, document.body.scrollWidth, innerWidth]")
         res = {}
         res['home'] = sw()
-        c.page.locator('#home .fbopen').click(); res['fbmodal'] = sw()
+        fb_open(c.page); res['fbmodal'] = sw()
         c.page.click('#fbClose')
         c.start('zh', 'kid', 1); res['game'] = sw()
         c.page.click('#quit'); c.page.wait_for_timeout(500); res['end'] = sw()
@@ -220,10 +225,134 @@ def T8(b):
             '; '.join(f"{k}: docW={v[0]} bodyW={v[1]} vw={v[2]}" for k, v in res.items()))
         c.close()
 
+def wait_end(page, timeout=5000):
+    try:
+        page.wait_for_function("()=>document.getElementById('end').classList.contains('on')", timeout=timeout)
+        return True
+    except Exception:
+        return False
+
+def wait_home(page, timeout=5000):
+    try:
+        page.wait_for_function("()=>document.getElementById('home').classList.contains('on')", timeout=timeout)
+        return True
+    except Exception:
+        return False
+
+def T9(b):
+    # v6 mode 1 rules: never fails
+    # 9a 大人連續 3 個念錯的數字：還在跑，之後念對照樣計數
+    c = Ctx(b, label='T9a'); c.start('zh', 'adult', 1)
+    s1 = c.feed('七'); s2 = c.feed('七七'); s3 = c.feed('七七七')
+    running = c.st()['running']
+    s4 = c.feed('七七七一')
+    rec('T9a mode1 adult 3 wrong numbers still running',
+        s3['miss'] == 3 and running and not s3['over'] and s3['count'] == 0 and s4['count'] == 1 and s4['exp'] == 2,
+        f"miss {s1['miss']}->{s2['miss']}->{s3['miss']}; running={running} over={s3['over']}; then 一 -> exp{s4['exp']} cnt{s4['count']}")
+    c.close()
+    # 9b 停止鍵：跑的時候看得到，按下去結束並顯示結果
+    c = Ctx(b, label='T9b'); c.start('zh', 'adult', 1)
+    vis = c.page.is_visible('#stopBtn')
+    c.feed('一'); c.feed('一二')
+    c.page.click('#stopBtn')
+    ended = wait_end(c.page)
+    st = c.st()
+    m1 = c.page.inner_text('#m1res').strip()
+    rec('T9b stop button visible during mode1 run and ends it',
+        vis and ended and st['over'] and not st['running'] and st['count'] == 2 and bool(m1),
+        f"visible={vis}; end screen={ended}; over={st['over']} running={st['running']} count={st['count']}; m1res chars={len(m1)}")
+    c.close()
+    # 9c ts 長度 == 數到的數字個數，且時間不倒退
+    c = Ctx(b, label='T9c'); c.start('zh', 'kid', 1)
+    acc = ''
+    for n in range(1, 13):
+        acc += str(n); c.feed(acc)
+    g = c.page.evaluate("()=>{const g=window.__vb.state();return {len:g.ts.length,count:g.count,mono:g.ts.every((x,i)=>i===0||x>=g.ts[i-1])}}")
+    rec('T9c mode1 ts length equals count', g['len'] == g['count'] == 12 and g['mono'],
+        f"ts.length={g['len']} count={g['count']} nondecreasing={g['mono']}")
+    c.close()
+
+def T10(b):
+    # 10 家庭成員：新增一位，連玩 11 局（數到 1..11），檢查 vb_runs_ 只留 10 局
+    c = Ctx(b, label='T10'); p = c.page
+    p.click('#who button[data-w="kid"]')
+    p.fill('#pNew', 'QA成員'); p.click('#pAdd')
+    pid = json.loads(p.evaluate("()=>localStorage.getItem('vb_cur')") or '"p1"')
+    all_start_1 = True; counts_ok = True; got = []; home2_first_hidden = None; home2_bottoms = []
+    for n in range(1, 12):
+        c.start('zh', 'kid', 1)
+        if c.st()['exp'] != 1: all_start_1 = False
+        acc = ''
+        for k in range(1, n + 1):
+            acc += str(k); c.feed(acc)
+        got.append(c.st()['count'])
+        if got[-1] != n: counts_ok = False
+        p.click('#stopBtn')
+        if not wait_end(p): counts_ok = False; break
+        p.wait_for_timeout(300)
+        # 結束畫面的「回首頁」：現況每局結果列表變長後會被推到視窗外（body 不能捲動）。
+        # 這裡用 JS click 繼續測，另外單獨記錄是否可以直接點到。
+        bottom = p.evaluate("()=>{const e=document.getElementById('home2');e.scrollIntoView({block:'end'});const r=e.getBoundingClientRect();return Math.round(r.bottom<=innerHeight+1?0:r.bottom)}")
+        vh = p.evaluate("()=>innerHeight")
+        home2_bottoms.append(bottom)
+        if bottom > vh and home2_first_hidden is None: home2_first_hidden = n
+        p.locator('#home2').evaluate('el => el.click()')
+        if not wait_home(p): counts_ok = False; break
+    raw = p.evaluate("(id)=>localStorage.getItem('vb_runs_'+id)", pid)
+    runs = json.loads(raw) if raw else []
+    reaches = sorted(r['reach'] for r in runs)
+    files = p.evaluate("(id)=>Object.keys(localStorage).filter(k=>k.startsWith('vb_rund_'+id+'_')).length", pid)
+    kept = set(reaches)
+    dropped = sorted(set(range(1, 12)) - kept)
+    rec('T10a family member 11 short runs keep exactly 10 (best 5 + worst 5)',
+        counts_ok and all_start_1 and len(runs) == 10 and 11 in kept and 1 in kept and kept == set(range(1, 12)) - {6} and files == 10,
+        f"runs={len(runs)} reaches={reaches} dropped={dropped} ts files={files} counts={got} all_start_at_1={all_start_1}")
+    rec('T10c end screen home button reachable by scrolling (all 11 runs)', home2_first_hidden is None,
+        f"first run whose 回首頁 button sits below the viewport: run {home2_first_hidden}; bottoms={home2_bottoms}" if home2_first_hidden else f"bottoms={home2_bottoms}")
+    p.click('#boardBtn')
+    on = p.evaluate("()=>document.getElementById('board').classList.contains('on')") and p.is_visible('#board')
+    rows = p.inner_text('#bList')
+    rec('T10b family board lists that member', on and 'QA成員' in rows and '11' in rows,
+        f"board on={on}; bList='{rows[:80]}'")
+    c.close()
+
+def T11(b):
+    # 11a 大人首頁：沒登入時顯示 Google 登入鈕
+    c = Ctx(b, label='T11a'); p = c.page
+    p.click('#who button[data-w="adult"]')
+    try:
+        p.wait_for_selector('#gIn', state='visible', timeout=3000); shown = True
+    except Exception:
+        shown = False
+    rec('T11a adults home shows #gIn when not signed in', shown, f"#gIn visible={shown}")
+    c.close()
+    # 11b 排行榜按鈕開啟 #board
+    c = Ctx(b, label='T11b'); p = c.page
+    p.click('#boardBtn')
+    on = p.evaluate("()=>document.getElementById('board').classList.contains('on')") and p.is_visible('#board')
+    rec('T11b #boardBtn opens #board', on, f"board visible={on}")
+    c.close()
+    # 11c 首頁的回報連結要不捲動就看得到（現況：版面超出視窗，會失敗）
+    for w, h in [(1280, 800), (390, 844)]:
+        c = Ctx(b, w, h, label=f'T11c-{w}')
+        r = c.page.evaluate("()=>{const e=document.querySelector('#home .fbopen');e.scrollIntoView({block:'end'});const r=e.getBoundingClientRect();return {bottom:r.bottom,vh:innerHeight+1}}")
+        rec(f'T11c {w}x{h} home feedback link reachable by scrolling', r['bottom'] <= r['vh'],
+            f"link bottom={round(r['bottom'])}px, viewport height={r['vh']}px; body overflow hidden so the page cannot scroll to it")
+        c.close()
+    # 11d 排行榜在 390 寬不橫向溢出
+    c = Ctx(b, 390, 844, label='T11d'); p = c.page
+    p.click('#boardBtn')
+    res = p.evaluate("""()=>{const W=innerWidth;const doc=document.documentElement.scrollWidth;
+      const over=[...document.querySelectorAll('#board *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>W+1}).slice(0,5).map(e=>e.id||e.className||e.tagName);
+      return {W,doc,over}}""")
+    rec('T11d board 390 no horizontal overflow', res['doc'] <= res['W'] and not res['over'],
+        f"docW={res['doc']} vw={res['W']} overflowing={res['over']}")
+    c.close()
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11]:
             try:
                 fn(b)
             except Exception as e:
