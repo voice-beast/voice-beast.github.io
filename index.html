@@ -229,6 +229,8 @@ function en999(n,and){const h=Math.floor(n/100),r=n%100;let s='';if(h)s+=EO[h]+'
 function enForms(n){const out=new Set();for(const and of[false,true]){let s='';const m=Math.floor(n/1e6),k=Math.floor(n/1000)%1000,r=n%1000;
  if(m)s+=en999(m,and)+'million';if(k)s+=en999(k,and)+'thousand';if(r||!s)s+=(s&&and&&r<100?'and':'')+en999(r,and);out.add(s)}
  if(n>=1000&&n<10000&&n%100&&Math.floor(n/100)%10){out.add(en99(Math.floor(n/100))+en99(n%100))}
+ // 「a hundred / a thousand / a million」= one hundred…
+ for(const x of[...out])if(/^one(hundred|thousand|million)/.test(x))out.add('a'+x.slice(3));
  return[...out]}
 const formsCache=new Map();
 function forms(n){const k=lang+n;if(formsCache.has(k))return formsCache.get(k);let z=lang==='zh'?zhForms(n):enForms(n);
