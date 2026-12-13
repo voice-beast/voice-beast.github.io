@@ -39,7 +39,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #game.screen{overflow-y:hidden}
 .screen.on{display:flex}
 /* 首頁 */
-.logo{margin-top:4vh;text-align:center}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:720px;margin-top:14px}
+.why>div{position:relative;border-radius:16px;padding:12px 14px 12px 50px;text-align:left;line-height:1.35}
+.why i{position:absolute;left:12px;top:12px;font:900 italic 20px Inter;font-style:normal;opacity:.9}
+.why b{display:block;font-weight:900;font-size:clamp(14px,2.6vw,17px)}
+.why span{display:block;font-size:12.5px;margin-top:3px;opacity:.92}
+.why .w1{background:linear-gradient(135deg,#ffd60a,#ffb000);color:#1d1600;box-shadow:0 6px 24px rgba(255,200,0,.25)}
+.why .w2{background:linear-gradient(135deg,#ff3d5a,#c4123a);color:#fff;box-shadow:0 6px 24px rgba(255,60,90,.25)}
+@media(max-width:560px){.why{grid-template-columns:1fr;gap:7px;margin-top:10px}.why>div{padding:9px 12px 9px 44px}.why span{font-size:11.5px}.why i{font-size:17px;top:10px}}
+.logo{margin-top:2.2vh;text-align:center}
 .logo h1{font-family:Inter;font-weight:900;font-size:clamp(40px,9vw,76px);line-height:1;letter-spacing:.01em}
 .logo h1 b{color:var(--hit)}
 .logo p{font-weight:900;font-size:clamp(18px,4vw,26px);letter-spacing:.14em;margin-top:6px}
@@ -62,6 +70,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mode[disabled]{opacity:.55;cursor:default}
 .foot{margin-top:auto;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.5;max-width:560px}
 .foot a{color:var(--dim)}
+.foot .ver{opacity:.5;margin-left:8px}
 /* 遊戲 */
 .bar{width:min(640px,100%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
 .x{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.3);font-size:18px}
@@ -136,11 +145,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .rgrid button.live{background:#ffd60a;color:#1b1a12;border-color:#ffd60a}.rgrid button small{font-size:9px;opacity:.75}
 .rbh{margin:6px 0 0;font-size:15px}.roombar{width:100%;max-width:560px;font-size:13px;background:rgba(0,0,0,.28);border-radius:12px;padding:8px 10px;line-height:1.5}
 .roombar b{color:#ffd60a}.roombar .rlog{opacity:.8;font-size:12px}
+.roombar .rwin{margin:4px 0;font-size:13px;opacity:.75}.roombar .rwin.on{opacity:1;color:#2ee66b;font-weight:800}
+.rbtab{margin:6px auto 4px}.rbtab button{font-size:12.5px;padding:6px 10px}
 </style>
 </head>
 <body>
 
 <section class="screen on" id="home">
+  <div class="why">
+    <div class="w1"><i>01</i><b data-t="whyA">練專注・全世界的孩子都能玩</b><span data-t="whyAs">數字是全世界共通的語言，一個一個念出來，專注力就一天天長大。</span></div>
+    <div class="w2"><i>02</i><b data-t="whyB">台灣出生率全球最低</b><span data-t="whyBs">2025 年台灣只出生 107,812 個寶寶。希望讓全世界看見台灣的孩子。</span></div>
+  </div>
   <div class="logo">
     <h1>VOICE <b>BEAST</b></h1>
     <p data-t="tag">專注聲・用聲音數到 100 萬</p>
@@ -161,7 +176,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <details class="faq"><summary>關於這個遊戲 · About</summary>
  <dl>
  <dt>這是什麼？ What is Voice Beast?</dt><dd>免費的瀏覽器遊戲，訓練孩子專注力：用聲音一個數字一個數字數下去，數字全世界通用。三種玩法：數到 100 萬（不會失敗）、擊碎（時間條用完才結束）、全世界一起數（100 間即時房間）。來自出生率全世界最低的台灣。非官方粉絲作品，致敬 MrBeast 2017 年數到 10 萬，與 MrBeast 無關。<br>A free browser game that trains kids' focus: say every number out loud — numbers are universal. Three modes: count to a million (no fail), Smash (play until the time bar runs out) and the world counts together (100 live rooms). Made in Taiwan, which has the world's lowest birth rate. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.</dd>
-<dt>多人房間怎麼玩？ How do the rooms work?</dt><dd>選 1–100 號房，大家一起念同一個數字，房裡一半的人念到就往下一個。房間排行看「人數×分鐘」。小朋友只顯示「小朋友 #編號」。<br>Pick room 1–100. Everyone says the same number; it moves on when half the people online have said it. Rooms rank by people × minutes. Kids show only as "Kid #number".</dd>
+<dt>多人房間怎麼玩？ How do the rooms work?</dt><dd>選 1–100 號房，大家一起念同一個數字。第一個人念出來開始 3 秒計時，3 秒內念到的都算「同時」（例如 10 人在線、6 人念到，就記 6 人），然後一起往下一個。排行榜有最多人同時念、數最遠、人數×分鐘。小朋友只顯示「小朋友 #編號」。<br>Pick room 1–100. Everyone says the same number. The first voice starts a 3-second window; everyone who says it inside counts as together (say 6 of 10 online), then the room moves on. Boards: most together, farthest, people × minutes. Kids show only as "Kid #number".</dd>
 <dt>念「二二」算對嗎？ Does "二二" count for 22?</dt><dd>算。中文逐位念法和常見同音字都接受。<br>Yes. Chinese digit-by-digit readings and common homophones count.</dd>
  <dt>需要什麼？ What do I need?</dt><dd>Chrome、Edge 或 Safari 和麥克風。不用下載、不用帳號、免費。<br>Chrome, Edge or Safari with a microphone. No download, no account, free.</dd>
  <dt>會錄音嗎？ Do you record my voice?</dt><dd>不會。辨識由瀏覽器內建的語音服務處理，我們只收到辨識出的文字，不存錄音。只有你按「回報問題」時才會送出最近辨識的文字。<br>No. Your browser's speech service recognises the numbers; we never store audio. Recognised text is sent only if you press "Report a problem".</dd>
@@ -169,7 +184,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
  <dt>小孩版和大人版差在哪？ Kids vs adults?</dt><dd>小孩版連續 3 次聽不清會跳出打亂位置的鍵盤幫忙。在「擊碎」模式，小孩打錯 2 次、大人同一個數字連錯 2 次就結束。<br>Kids get a shuffled keypad after 3 unclear tries. In Smash mode, kids end after 2 keypad mistakes and adults after 2 misses on the same number.</dd>
  <dt>數到一百萬要多久？ How long to count to 1,000,000?</dt><dd>就算一秒念一個，1,000,000 秒也大約是 11.6 天不停；大數字念得更久，所以要分很多天慢慢累積。<br>Even at one number per second, 1,000,000 seconds is about 11.6 days nonstop — and big numbers take longer to say, so it is a many-day challenge.</dd>
  </dl></details>
-<div class="foot"><span data-t="priv">需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。</span><br><a href="privacy.html" data-t="privL">隱私說明</a>・<a href="updates.html" data-t="updL">回報處理進度</a>・<a href="llms.txt">llms.txt</a>・<button class="fblink fbopen" data-t="fbBtn">回報問題／給意見</button>・<span data-t="fan">致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。</span><br><span style="opacity:.6">v7・2026-12-13</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="privacy.html" data-t="privL">隱私說明</a>・<button class="fblink fbopen" data-t="fbBtn2">回報問題</button>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v8</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -225,9 +240,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <section class="screen" id="soon">
   <div class="result lobby">
     <h2 data-t="m3">全世界一起數</h2>
-    <p class="soon" data-t="lobbyP">選一間房間，跟房裡的人一起念同一個數字。房間裡一半的人念到，就往下一個。不會失敗，想停就停。</p>
+    <p class="soon" data-t="lobbyP">選一間房，大家一起念同一個數字。第一個人念出來就開始 3 秒計時，3 秒內念到的都算「同時」，然後一起往下一個。不會失敗，想停就停。</p>
     <div class="rgrid" id="rgrid"></div>
-    <h3 class="rbh" data-t="roomBoard">房間排行榜（人數×分鐘）</h3>
+    <h3 class="rbh" data-t="roomBoard">房間排行榜</h3>
+    <div class="seg rbtab" id="rbTab"><button data-k="best" class="on" data-t="rbBest">最多人同時念</button><button data-k="far" data-t="rbFar">數最遠</button><button data-k="pm" data-t="rbPm">人數×分鐘</button></div>
     <ol class="blist" id="rboard"></ol>
     <button class="ghost" id="home3" data-t="home">回首頁</button>
   </div>
@@ -237,9 +253,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 'use strict';
 /* ---------- 文字 ---------- */
 const T={zh:{tag:'專注聲・用聲音數到 100 萬',sub:'一個數字一個數字念出來，越數越專注。',kid:'小孩練專注',kidS:'聽不清可以重說，最後還有鍵盤救援',adult:'大人挑戰',adultS:'Google 登入，上全世界排行榜',m1:'數到 100 萬',m1s:'不會失敗，按停止結束，比最遠和最快',m2:'擊碎',m2s:'念對加時間，念錯不會輸，比誰撐最久',m3:'全世界一起數',m3s:'選一間房，大家一起念同一個數字',m3soon:'即將開放',priv:'需要麥克風。聲音只用來辨識數字，由瀏覽器的語音服務處理，我們不存任何錄音。',fan:'致敬 MrBeast 數數挑戰的粉絲作品，與 MrBeast 無關。',privL:'隱私說明',sCount:'這局',sTime:'時間',sBest:'最佳',tap:'點一下，開始念',eTotal:'累計',again:'再來一局',home:'回首頁',soonP:'即時大廳正在接上：之後可以看到現在全世界有幾個人在數、每一場數到哪、每個數字有幾個人數對。現在你在模式 1、2 數對的數字，會先記在這台裝置，上線後一起加進世界計數器。',
- say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'這一局已經練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會越來越專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身',stop:'■ 停止',boardBtn:'🏆 排行榜',boardT:'排行榜',bFam:'家庭',bWorld:'全世界',bReach:'數最遠',b100:'到 100 最快',b1000:'到 1,000 最快',who1:'誰在玩：',addP:'＋ 新增',addPh:'名字',ok:'好',gIn:'用 Google 登入，上全世界排行榜',gOut:'登出',nick:'暱稱',saveNick:'存',signedAs:'已登入',worldNeed:'大人用 Google 登入後，才會出現在全世界排行榜。',famEmpty:'這台裝置還沒有紀錄，先玩一局吧！',worldEmpty:'還沒有人上榜，你可以當第一個！',loading:'讀取中…',offline:'排行榜暫時連不上，紀錄已先存在這台裝置。',m1best:'最好 5 局',m1worst:'最差 5 局',m1t100:'到 100',m1t1000:'到 1,000',m1reach:'數到',rankW:'全世界第 {n} 名',rankF:'家庭第 {n} 名',sec:'{n} 秒',capHint:'已經練了 15 分鐘，可以休息一下喔！要停就按「停止」。',padErr1:'打錯了，再找一次',updL:'回報處理進度',needMic:'這個玩法要用麥克風念，鍵盤不能玩。請用 Chrome、Edge 或 Safari 並允許麥克風，或按 ✕ 回去玩「數到 100 萬」。',updL2:'看每則回報的處理進度 →',lobbyP:'選一間房間，跟房裡的人一起念同一個數字。房間裡一半的人念到，就往下一個。不會失敗，想停就停。',roomBoard:'房間排行榜（人數×分鐘）',roomNo:'房間 {r}',roomLine:'房間 {r}・在線 {on} 人・這個數字已經 {c}/{need} 人念了',roomLog:'{n}：{tm} 念完，{c} 人',pm:'{n} 人分鐘',kidAnon:'小朋友',guest:'訪客',endRoom:'這次一起念了',roomOff:'多人房間暫時連不上。',snapEnd:'時間到的時候：題目「{item}」，聽到「{h}」，第 {lv} 級',secBig:'{n} 秒',endSmash:'這局撐了',bSmash:'擊碎撐最久',smashItems:'念對 {n} 個',endStop:'這局數到',missH:'聽成「{h}」，再說一次',fbBtn:'回報問題／給意見',fbTitle:'告訴我們哪裡不好玩',fbNote:'只會送出辨識到的文字和你寫的話，不含任何錄音。',fbPh:'例如：我念 10 它說我錯、會卡住、太難…',fbSend:'送出',fbClose:'關閉',fbThanks:'收到了，謝謝你！我們每天都會照回報修改。',fbFail:'沒送出去，請稍後再試。',heardEnd:'最後聽到：{h}'},
+ say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'這一局已經練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會越來越專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身',stop:'■ 停止',boardBtn:'🏆 排行榜',boardT:'排行榜',bFam:'家庭',bWorld:'全世界',bReach:'數最遠',b100:'到 100 最快',b1000:'到 1,000 最快',who1:'誰在玩：',addP:'＋ 新增',addPh:'名字',ok:'好',gIn:'用 Google 登入，上全世界排行榜',gOut:'登出',nick:'暱稱',saveNick:'存',signedAs:'已登入',worldNeed:'大人用 Google 登入後，才會出現在全世界排行榜。',famEmpty:'這台裝置還沒有紀錄，先玩一局吧！',worldEmpty:'還沒有人上榜，你可以當第一個！',loading:'讀取中…',offline:'排行榜暫時連不上，紀錄已先存在這台裝置。',m1best:'最好 5 局',m1worst:'最差 5 局',m1t100:'到 100',m1t1000:'到 1,000',m1reach:'數到',rankW:'全世界第 {n} 名',rankF:'家庭第 {n} 名',sec:'{n} 秒',capHint:'已經練了 15 分鐘，可以休息一下喔！要停就按「停止」。',padErr1:'打錯了，再找一次',updL:'回報處理進度',noRec:'不存任何錄音',fbBtn2:'回報問題',fan2:'非官方粉絲作品，與 MrBeast 無關',whyA:'練專注・全世界的孩子都能玩',whyAs:'數字是全世界共通的語言，一個一個念出來，專注力就一天天長大。',whyB:'台灣出生率全球最低',whyBs:'2025 年台灣只出生 107,812 個寶寶。希望讓全世界看見台灣的孩子。',rbBest:'最多人同時念',rbFar:'數最遠',rbPm:'人數×分鐘',rbBestRow:'{c} 人同時（數字 {n}）',rbFarRow:'數到 {n}',winOn:'⏱ 3 秒內一起念 {n}：剩 {s} 秒',winOff:'第一個人念出 {n}，就開始 3 秒計時',needMic:'這個玩法要用麥克風念，鍵盤不能玩。請用 Chrome、Edge 或 Safari 並允許麥克風，或按 ✕ 回去玩「數到 100 萬」。',updL2:'看每則回報的處理進度 →',lobbyP:'選一間房，大家一起念同一個數字。第一個人念出來就開始 3 秒計時，3 秒內念到的都算「同時」，然後一起往下一個。不會失敗，想停就停。',roomBoard:'房間排行榜',roomNo:'房間 {r}',roomLine:'房間 {r}・在線 {on} 人・這個數字 {c} 人念到',roomLog:'{n}：{tm}，{c}/{on} 人同時念到',pm:'{n} 人分鐘',kidAnon:'小朋友',guest:'訪客',endRoom:'這次一起念了',roomOff:'多人房間暫時連不上。',snapEnd:'時間到的時候：題目「{item}」，聽到「{h}」，第 {lv} 級',secBig:'{n} 秒',endSmash:'這局撐了',bSmash:'擊碎撐最久',smashItems:'念對 {n} 個',endStop:'這局數到',missH:'聽成「{h}」，再說一次',fbBtn:'回報問題／給意見',fbTitle:'告訴我們哪裡不好玩',fbNote:'只會送出辨識到的文字和你寫的話，不含任何錄音。',fbPh:'例如：我念 10 它說我錯、會卡住、太難…',fbSend:'送出',fbClose:'關閉',fbThanks:'收到了，謝謝你！我們每天都會照回報修改。',fbFail:'沒送出去，請稍後再試。',heardEnd:'最後聽到：{h}'},
  en:{tag:'Count to 1,000,000 with your voice',sub:'Say every number out loud. Stay focused, go farther.',kid:'Kids: focus',kidS:'Say it again if unclear; keyboard rescue at the end',adult:'Adults: challenge',adultS:'Sign in with Google for the world board',m1:'Count to a million',m1s:'No fail. Press Stop when done. Farthest & fastest boards',m2:'Smash',m2s:'Say what you see. Mistakes don’t lose — only time does',m3:'The world counts together',m3s:'Pick a room and say each number together',m3soon:'Coming soon',priv:'Needs a microphone. Your voice is only used to recognise numbers by your browser\'s speech service. We store no recordings.',fan:'A fan-made tribute to MrBeast\'s counting challenge. Not affiliated with MrBeast.',privL:'Privacy',sCount:'This run',sTime:'Time',sBest:'Best',tap:'Tap to start talking',eTotal:'Total',again:'Play again',home:'Home',soonP:'The live lobby is being connected: soon you will see how many people are counting right now, how far each session got, and how many people got each number right. Numbers you count in modes 1 and 2 are kept on this device and will join the world counter at launch.',
- say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes in this run. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10',stop:'■ Stop',boardBtn:'🏆 Leaderboard',boardT:'Leaderboard',bFam:'Family',bWorld:'World',bReach:'Farthest',b100:'Fastest to 100',b1000:'Fastest to 1,000',who1:'Who is playing: ',addP:'+ Add',addPh:'Name',ok:'OK',gIn:'Sign in with Google for the world board',gOut:'Sign out',nick:'Nickname',saveNick:'Save',signedAs:'Signed in',worldNeed:'Adults appear on the world board after signing in with Google.',famEmpty:'No runs on this device yet — play one!',worldEmpty:'Nobody on the board yet. Be the first!',loading:'Loading…',offline:'Leaderboard is unreachable right now; your run is saved on this device.',m1best:'Best 5',m1worst:'Worst 5',m1t100:'To 100',m1t1000:'To 1,000',m1reach:'Reached',rankW:'World rank #{n}',rankF:'Family rank #{n}',sec:'{n}s',capHint:'15 minutes of practice — maybe take a break! Press Stop whenever you like.',padErr1:'Not that one — try again',updL:'Fix log',needMic:'This mode needs your voice — no keypad here. Use Chrome, Edge or Safari and allow the microphone, or tap ✕ to play Count to a million.',updL2:'See the status of every report →',lobbyP:'Pick a room and say the same number together. When half the room has said it, the room moves on. No fail — stop any time.',roomBoard:'Room leaderboard (people × minutes)',roomNo:'Room {r}',roomLine:'Room {r} · {on} online · {c}/{need} have said this number',roomLog:'{n}: done at {tm} by {c}',pm:'{n} people-minutes',kidAnon:'Kid',guest:'Guest',endRoom:'You said together',roomOff:'Rooms are unreachable right now.',snapEnd:'When time ran out: target "{item}", heard "{h}", level {lv}',secBig:'{n}s',endSmash:'You lasted',bSmash:'Smash: longest',smashItems:'{n} correct',endStop:'You counted to',missH:'Heard “{h}” — say it again',fbBtn:'Report a problem / feedback',fbTitle:'Tell us what felt wrong',fbNote:'We only send the recognised text and what you write. No recordings, ever.',fbPh:'e.g. I said 10 and it said I was wrong, it froze, too hard…',fbSend:'Send',fbClose:'Close',fbThanks:'Got it — thank you! We fix things from reports every day.',fbFail:'Could not send. Please try again later.',heardEnd:'Last heard: {h}'}};
+ say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes in this run. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10',stop:'■ Stop',boardBtn:'🏆 Leaderboard',boardT:'Leaderboard',bFam:'Family',bWorld:'World',bReach:'Farthest',b100:'Fastest to 100',b1000:'Fastest to 1,000',who1:'Who is playing: ',addP:'+ Add',addPh:'Name',ok:'OK',gIn:'Sign in with Google for the world board',gOut:'Sign out',nick:'Nickname',saveNick:'Save',signedAs:'Signed in',worldNeed:'Adults appear on the world board after signing in with Google.',famEmpty:'No runs on this device yet — play one!',worldEmpty:'Nobody on the board yet. Be the first!',loading:'Loading…',offline:'Leaderboard is unreachable right now; your run is saved on this device.',m1best:'Best 5',m1worst:'Worst 5',m1t100:'To 100',m1t1000:'To 1,000',m1reach:'Reached',rankW:'World rank #{n}',rankF:'Family rank #{n}',sec:'{n}s',capHint:'15 minutes of practice — maybe take a break! Press Stop whenever you like.',padErr1:'Not that one — try again',updL:'Fix log',noRec:'No recordings stored',fbBtn2:'Report a problem',fan2:'Fan-made, not affiliated with MrBeast',whyA:'Focus training for every kid on Earth',whyAs:'Numbers are a language every child shares. Say them one by one and focus grows a little each day.',whyB:'Taiwan has the world\'s lowest birth rate',whyBs:'Only 107,812 babies were born in Taiwan in 2025. Help the world see Taiwan\'s kids.',rbBest:'Most together',rbFar:'Farthest',rbPm:'People × minutes',rbBestRow:'{c} together (number {n})',rbFarRow:'reached {n}',winOn:'⏱ Say {n} together within 3 s: {s} s left',winOff:'The first voice to say {n} starts a 3-second window',needMic:'This mode needs your voice — no keypad here. Use Chrome, Edge or Safari and allow the microphone, or tap ✕ to play Count to a million.',updL2:'See the status of every report →',lobbyP:'Pick a room and say the same number together. The first voice starts a 3-second window; everyone who says it inside the window counts as together, then the room moves on. No fail — stop any time.',roomBoard:'Room leaderboard',roomNo:'Room {r}',roomLine:'Room {r} · {on} online · {c} said this number',roomLog:'{n}: {tm}, {c} of {on} together',pm:'{n} people-minutes',kidAnon:'Kid',guest:'Guest',endRoom:'You said together',roomOff:'Rooms are unreachable right now.',snapEnd:'When time ran out: target "{item}", heard "{h}", level {lv}',secBig:'{n}s',endSmash:'You lasted',bSmash:'Smash: longest',smashItems:'{n} correct',endStop:'You counted to',missH:'Heard “{h}” — say it again',fbBtn:'Report a problem / feedback',fbTitle:'Tell us what felt wrong',fbNote:'We only send the recognised text and what you write. No recordings, ever.',fbPh:'e.g. I said 10 and it said I was wrong, it froze, too hard…',fbSend:'Send',fbClose:'Close',fbThanks:'Got it — thank you! We fix things from reports every day.',fbFail:'Could not send. Please try again later.',heardEnd:'Last heard: {h}'}};
 let lang='zh',who='kid',mode=1;
 const $=s=>document.querySelector(s);
 const t=(k,v)=>{let s=(T[lang][k]||k);if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
@@ -422,7 +438,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');btn.disabled=true;
- const p={v:'v7',lang,who,mode,ua:navigator.userAgent.slice(0,140),msg:document.getElementById('fbMsg').value.slice(0,800),
+ const p={v:'v8',lang,who,mode,ua:navigator.userAgent.slice(0,140),msg:document.getElementById('fbMsg').value.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value=''}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
@@ -532,32 +548,45 @@ function roomName(){if(who==='adult'&&signed())return S.get('nick_'+user.uid,'Pl
 async function openLobby(){show('soon');const G1=$('#rgrid');G1.innerHTML=Array.from({length:100},(_,i)=>'<button data-r="'+(i+1)+'">'+(i+1)+'<small>·</small></button>').join('');
   G1.onclick=e=>{const b=e.target.closest('button');if(b)joinRoom(+b.dataset.r)};
   const r=await loadRT();if(!r){$('#rboard').innerHTML='<li>'+esc(t('roomOff'))+'</li>';return}
-  if(lobbyOff)lobbyOff();lobbyOff=r.d.onValue(r.d.ref(r.db,'roomStats'),snap=>{const v=snap.val()||{},now=Date.now(),rows=[];
+  let rbK='best',lastV={};const drawRB=()=>{const v=lastV,rows=[];for(const k in v){const x=v[k];if(rbK==='best'&&x.top&&x.top.c)rows.push([k,x.top.c,t('rbBestRow',{c:x.top.c,n:(x.top.n||0).toLocaleString('en-US')})]);
+      if(rbK==='far'&&x.n>1)rows.push([k,x.n-1,t('rbFarRow',{n:(x.n-1).toLocaleString('en-US')})]);if(rbK==='pm'&&x.pm)rows.push([k,x.pm,t('pm',{n:x.pm})])}
+    rows.sort((a,b)=>b[1]-a[1]);$('#rboard').innerHTML=rows.slice(0,10).map(([k,,txt])=>'<li>'+esc(t('roomNo',{r:k}))+' — '+esc(txt)+'</li>').join('')||'<li>—</li>'};
+  $('#rbTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;rbK=b.dataset.k;$('#rbTab').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawRB()};
+  if(lobbyOff)lobbyOff();lobbyOff=r.d.onValue(r.d.ref(r.db,'roomStats'),snap=>{const v=snap.val()||{},now=Date.now();lastV=v;
     G1.querySelectorAll('button').forEach(b=>{const x=v[b.dataset.r]||{};const on=x.upd&&now-x.upd<150000?(x.on||0):0;b.classList.toggle('live',on>0);b.querySelector('small').textContent=on?('👤'+on+' · '+(x.n||1)):(x.n?('#'+x.n):'·')});
-    for(const k in v)if(v[k].pm)rows.push([k,v[k].pm,v[k].peak||0]);rows.sort((a,b)=>b[1]-a[1]);
-    $('#rboard').innerHTML=rows.slice(0,10).map(([k,pm,pk])=>'<li>'+esc(t('roomNo',{r:k}))+' — '+esc(t('pm',{n:pm}))+' · max '+pk+'</li>').join('')||'<li>—</li>'})}
-function need(){return Math.max(1,Math.ceil(Object.keys(rOn).length*0.5))}
-function saidCount(n){let c=0;for(const k in rSaid)if(rSaid[k]===n)c++;return c}
-function drawRoom(logRows){const on=Object.keys(rOn).length,n=rState.n;
-  $('#roombar').innerHTML='<b>'+esc(t('roomLine',{r:room,on,c:saidCount(n),need:need()}))+'</b>'+(logRows?'<div class="rlog">'+logRows+'</div>':(drawRoom.last||''));if(logRows)drawRoom.last='<div class="rlog">'+logRows+'</div>'}
-async function tryAdvance(){const r=rt;if(!r||room==null)return;const n=rState.n;if(saidCount(n)<need())return;const c=saidCount(n),rm=room;
-  try{const res=await r.d.runTransaction(r.d.ref(r.db,'rooms/'+rm+'/state'),cur=>{if(cur&&cur.n===n)return {n:n+1,at:Date.now()};if(!cur&&n===1)return {n:2,at:Date.now()};return});
-    if(res.committed)r.d.set(r.d.ref(r.db,'rooms/'+rm+'/log/'+n),{at:Date.now(),c}).catch(()=>{})}catch(e){console.warn(e)}}
-function pushStats(addPm){const r=rt;if(!r||room==null)return;const rm=room,on=Object.keys(rOn).length;
+    drawRB()})}
+const WIN=3000;let srvOff=0,rOpening=false,rClosing=false,rTick=null;
+const now2=()=>Date.now()+srvOff;
+function onN(){return Object.keys(rOn).length}
+function saidIn(n,w){let c=0;for(const k in rSaid){const x=rSaid[k];if(x&&typeof x==='object'&&x.n===n&&(!w||x.t<=w+WIN+500))c++}return c}
+function drawRoom(logRows){const on=onN(),n=rState.n,w=rState.w;const nn=n.toLocaleString('en-US');
+  const win=w?t('winOn',{n:nn,s:Math.max(0,(w+WIN-now2())/1000).toFixed(1)}):t('winOff',{n:nn});
+  $('#roombar').innerHTML='<b>'+esc(t('roomLine',{r:room,on,c:saidIn(n,w)}))+'</b><div class="rwin'+(w?' on':'')+'">'+esc(win)+'</div>'+(logRows?'<div class="rlog">'+logRows+'</div>':(drawRoom.last||''));if(logRows)drawRoom.last='<div class="rlog">'+logRows+'</div>'}
+async function tryAdvance(){const r=rt;if(!r||room==null)return;const N=rState.n,w=rState.w,rm=room,sref=r.d.ref(r.db,'rooms/'+rm+'/state');
+  if(!w){if(saidIn(N)<1||rOpening)return;rOpening=true;
+    try{await r.d.runTransaction(sref,cur=>{if(!cur)cur={n:1,at:now2()};if(cur.n===N&&!cur.w)return {n:N,at:cur.at||now2(),w:now2()};return})}catch(e){console.warn(e)}rOpening=false;return}
+  const c=saidIn(N,w),on=onN();if(!(now2()>=w+WIN||(on>0&&c>=on))||rClosing)return;rClosing=true;
+  try{const res=await r.d.runTransaction(sref,cur=>{if(cur&&cur.n===N&&cur.w===w)return {n:N+1,at:now2()};return});
+    if(res.committed){const st=r.db,d=r.d;d.set(d.ref(st,'rooms/'+rm+'/log/'+N),{at:now2(),c,on}).catch(()=>{});
+      d.runTransaction(d.ref(st,'roomStats/'+rm+'/top'),x=>(!x||c>(x.c||0))?{c,n:N,at:now2()}:undefined).catch(()=>{});
+      d.update(d.ref(st,'roomStats/'+rm),{n:N+1,upd:Date.now()}).catch(()=>{})}}catch(e){console.warn(e)}rClosing=false}
+function pushStats(addPm){const r=rt;if(!r||room==null)return;const rm=room,on=onN();
   r.d.update(r.d.ref(r.db,'roomStats/'+rm),{on,n:rState.n,upd:Date.now()}).catch(()=>{});
   r.d.runTransaction(r.d.ref(r.db,'roomStats/'+rm+'/peak'),x=>Math.max(x||0,on)).catch(()=>{});
   if(addPm)r.d.runTransaction(r.d.ref(r.db,'roomStats/'+rm+'/pm'),x=>(x||0)+1).catch(()=>{})}
 async function joinRoom(r0){const r=await loadRT();if(!r){alertBox();return}leaveRoom();room=r0;rState={n:1};rOn={};rSaid={};
   const uid=fb.auth.currentUser.uid,base='rooms/'+room+'/',d=r.d,ref=p=>d.ref(r.db,base+p);
-  const me=ref('on/'+uid);d.onDisconnect(me).remove();await d.set(me,{nm:roomName(),t:Date.now()});
-  rOff.push(d.onValue(ref('state'),snap=>{const v=snap.val();rState=v||{n:1};window.vbRoomAdvance&&vbRoomAdvance(rState.n);drawRoom();tryAdvance()}));
+  rOff.push(d.onValue(d.ref(r.db,'.info/serverTimeOffset'),s=>{srvOff=s.val()||0}));
+  const me=ref('on/'+uid);d.onDisconnect(me).remove();d.onDisconnect(ref('said/'+uid)).remove();await d.set(me,{nm:roomName(),t:Date.now()});
+  rOff.push(d.onValue(ref('state'),snap=>{const prev=rState.n;rState=snap.val()||{n:1};if(rState.n!==prev||!G||G.exp!==rState.n)window.vbRoomAdvance&&vbRoomAdvance(rState.n);drawRoom();tryAdvance()}));
   rOff.push(d.onValue(ref('on'),snap=>{rOn=snap.val()||{};drawRoom();pushStats(false);tryAdvance()}));
   rOff.push(d.onValue(ref('said'),snap=>{rSaid=snap.val()||{};drawRoom();tryAdvance()}));
-  rOff.push(d.onValue(d.query(ref('log'),d.limitToLast(5)),snap=>{const v=snap.val()||{};const rows=Object.keys(v).map(Number).sort((a,b)=>b-a).map(k=>esc(t('roomLog',{n:k.toLocaleString('en-US'),tm:hm(v[k].at),c:v[k].c}))).join('<br>');drawRoom(rows)}));
+  rOff.push(d.onValue(d.query(ref('log'),d.limitToLast(5)),snap=>{const v=snap.val()||{};const rows=Object.keys(v).map(Number).sort((a,b)=>b-a).map(k=>esc(t('roomLog',{n:k.toLocaleString('en-US'),tm:hm(v[k].at),c:v[k].c,on:v[k].on||v[k].c}))).join('<br>');drawRoom(rows)}));
   rTimer=setInterval(()=>pushStats(!!(G&&G.running&&mode===3)),60000);
+  rTick=setInterval(()=>{if(rState.w){drawRoom();tryAdvance()}},250);
   mode=3;newGame();drawRoom()}
-function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.currentUser.uid;rSaid[uid]=n;r.d.set(r.d.ref(r.db,'rooms/'+room+'/said/'+uid),n).catch(()=>{});drawRoom();tryAdvance()}
-function leaveRoom(){for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;
+function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.currentUser.uid,x={n,t:now2()};rSaid[uid]=x;r.d.set(r.d.ref(r.db,'rooms/'+room+'/said/'+uid),x).catch(()=>{});drawRoom();tryAdvance()}
+function leaveRoom(){for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;if(rTick)clearInterval(rTick);rTick=null;
   if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{})}room=null}
 function roomN(){return rState.n||1}
 window.VB={openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows};
