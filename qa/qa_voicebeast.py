@@ -426,6 +426,20 @@ def T11(b):
         f"docW={res['doc']} vw={res['W']} overflowing={res['over']}")
     c.close()
 
+def T13(b):
+    # v10 不登入上全世界排行榜：裝置最佳成績合併家人，名字只用匿名代碼，不帶家人名字
+    c = Ctx(b, label='T13'); p = c.page
+    p.evaluate("""()=>{localStorage.setItem('vb_profiles',JSON.stringify([{id:'p1',name:'我'},{id:'pX',name:'小明'}]));
+      localStorage.setItem('vb_runs_p1',JSON.stringify([{at:1,reach:50,dur:40,t100:null,t1000:null}]));
+      localStorage.setItem('vb_runs_pX',JSON.stringify([{at:2,reach:130,dur:90,t100:61.2,t1000:null}]));
+      localStorage.setItem('vb_runs_g_abc',JSON.stringify([{at:3,reach:999,dur:900,t100:30}]));
+      localStorage.setItem('vb_smash_pX',JSON.stringify([{at:4,sec:12.5,items:9}]));}""")
+    r = p.evaluate("()=>({b:window.VB._deviceBest(),n:window.VB._anonName('abcdefXy12')})")
+    b = r['b']; n = r['n']
+    ok = b.get('reach') == 130 and b.get('t100') == 61.2 and b.get('smash') == 12.5 and 't1000' not in b and n.endswith('#XY12') and '小明' not in n
+    rec('T13 anon world entry: device best merges family (not Google), name is anon code', ok, f"best={b} name={n}")
+    c.close()
+
 def T12(b):
     # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
     c = Ctx(b, 390, 844, label='T12'); p = c.page
@@ -450,7 +464,7 @@ def T12(b):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]:
             try:
                 fn(b)
             except Exception as e:
