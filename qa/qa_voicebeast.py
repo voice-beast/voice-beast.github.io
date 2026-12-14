@@ -230,11 +230,11 @@ def T5(b):
         c.page.click('#boardBtn:visible, #boardBtn2:visible')
         c.page.click('#bKind button[data-k="smash"]')
         c.page.wait_for_timeout(300)
-        rows = c.page.inner_text('#bList').strip()
-        has = bool(re.search(r'\d+\.\d\s*(秒|s)', rows))
-        rec('T5e family board smash tab lists a row', has and len(rows) > 0, f"bList='{rows[:80]}'")
+        tabs = c.page.evaluate("()=>[...document.querySelectorAll('#bScope button')].map(b=>b.dataset.s)")
+        me = c.page.inner_text('#bMe').strip()
+        rec('T5e v11 board is world-only (no family tab) and smash tab opens', tabs == ['world'] and len(me) > 0, f"tabs={tabs} bMe='{me[:60]}'")
     except Exception as e:
-        rec('T5e family board smash tab lists a row', False, f"error: {e}")
+        rec('T5e v11 board is world-only (no family tab) and smash tab opens', False, f"error: {e}")
     c.close()
     # 5f 麥克風被拒絕：擊碎不開鍵盤，改顯示「要用麥克風」的提示
     c = Ctx(b, label='T5f'); c.start('en', 'adult', 2)
@@ -389,7 +389,7 @@ def T10(b):
     p.click('#boardBtn:visible, #boardBtn2:visible')
     on = p.evaluate("()=>document.getElementById('board').classList.contains('on')") and p.is_visible('#board')
     rows = p.inner_text('#bList')
-    rec('T10b family board lists that member', on and 'QA成員' in rows and '11' in rows,
+    rec('T10b v11 world board never shows family member names', on and 'QA成員' not in rows,
         f"board on={on}; bList='{rows[:80]}'")
     c.close()
 
