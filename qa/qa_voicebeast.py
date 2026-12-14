@@ -115,6 +115,15 @@ def T1(b):
     rec('T1e zh kid mode1 exp22 spoken digit-by-digit 二二 -> 23', ok, d)
     c.close()
 
+    # 1f v9：17、18 常被聽成「時期」「是吧」，十八常被寫成「10 8」
+    c = Ctx(b, label='T1f'); c.start('zh', 'kid', 1); c.jump(16)
+    ok, d = steps_run(c, [('十六', 17, 1), ('十六時期', 18, 2), ('十六時期是吧', 19, 3)])
+    c.close()
+    c = Ctx(b, label='T1f2'); c.start('zh', 'kid', 1); c.jump(18)
+    ok2, d2 = steps_run(c, [('10 8', 19, 1)])
+    rec('T1f zh kid 17/18 homophones (時期/是吧) and "10 8" -> 18', ok and ok2, d + ' | ' + d2)
+    c.close()
+
 def T2(b):
     cases = [
         ('T2a 99->100->101 zh', 99, [('九十九', 100, 1), ('九十九一百', 101, 2)]),
