@@ -1,8 +1,9 @@
 {
-  "updated": "2026-12-13",
-  "version": "v7",
+  "updated": "2026-12-14",
+  "version": "v9",
   "music_used": [
-    "Blast Off To Glory"
+    "Blast Off To Glory",
+    "Twin Engines"
   ],
   "shorts": [
     {
@@ -15,6 +16,14 @@
       "id": "CokNTxpbPg8",
       "topic": "Say 1 to 20 in 8 seconds",
       "music": "Blast Off To Glory"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "foUJNccB35o",
+      "topic": "9 minutes of fast cartoons, then a focus test (Lillard 2011)",
+      "music": "Twin Engines",
+      "made_for_kids": false,
+      "article": "learn/screens-focus-kids.html"
     }
   ],
   "mrbeast_commented": [
@@ -27,6 +36,16 @@
       "date": "2026-12-13",
       "id": "r9aWeGqp43s",
       "title": "Make-A-Wish kids"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "XmtiNajqbnI",
+      "title": "We Schooled Hundreds of Teachers"
+    },
+    {
+      "date": "2026-12-14",
+      "id": "CvPtDd3B3PE",
+      "title": "We Saved 100 Children's Hearts in Africa"
     }
   ],
   "weekly_email": [
@@ -42,6 +61,12 @@
       "path": "learn/exercise-focus-kids.html",
       "theme": "research: exercise",
       "title": "運動能提升孩子專注力嗎？3 份整合分析的實驗與數據"
+    },
+    {
+      "date": "2026-12-14",
+      "path": "learn/screens-focus-kids.html",
+      "theme": "research: screens & games",
+      "title": "打電動、看螢幕會讓孩子不專心嗎？5 份研究看電玩、社群、電視的差別"
     }
   ],
   "numbers": [
@@ -49,6 +74,42 @@
       "date": "2026-12-13",
       "yt_subs": 2,
       "short1_views": 747
+    },
+    {
+      "date": "2026-12-14",
+      "visitors_today": 2,
+      "visitors_7d_avg": 1,
+      "light": "green",
+      "yt_subs": 2,
+      "short1_views": 1164,
+      "short2_views": 1090,
+      "yt_28d_views": 1430,
+      "firestore_reads_24h": 1,
+      "firestore_writes_24h": 6,
+      "rtdb_peak_connections": 2,
+      "form_responses_total": 2,
+      "form_new": 0,
+      "board_players": 0
+    }
+  ],
+  "search_checks": [
+    {
+      "date": "2026-12-14",
+      "q": "打電動 螢幕 孩子 專注力 研究",
+      "found": false
+    },
+    {
+      "date": "2026-12-14",
+      "q": "does exercise improve kids attention meta-analysis",
+      "found": false
+    }
+  ],
+  "yt_replies": [
+    {
+      "date": "2026-12-14",
+      "video": "CokNTxpbPg8",
+      "comment": "@ChristineChristine-p3x2q: 7",
+      "replied": true
     }
   ]
 }
