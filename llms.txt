@@ -2,7 +2,7 @@
 
 > A free browser game that trains kids' focus: count to 1,000,000 with your voice. Numbers are universal, so any child can play. Three modes: count to a million (no fail, every number timed), Smash (keep saying the item before the time bar runs out), and the world counts together (100 live rooms counting one number at a time). Chinese (Taiwan) and English. Made in Taiwan, which has the world's lowest birth rate, to raise attention for its children. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
 
-Last updated: 2026-12-14 (game v10)
+Last updated: 2026-12-14 (game v11)
 
 ## Key facts
 - Price: free forever for kids. No download. Adults never pay; traffic from adult players is the long-term plan.
@@ -12,7 +12,7 @@ Last updated: 2026-12-14 (game v10)
 - Chinese digit-by-digit readings count (saying 二二 for 22 is correct), and common homophones are accepted (since v9 also 時期/是吧 for 17/18 and "10 8" for 18).
 - Smash (mode 2): items are 0-9, up/down/left/right and north/south/east/west. A time bar starts at 6 seconds (max 8); every correct answer adds time, and the bonus shrinks every 10 seconds. Mistakes never lose; only running out of time ends the run, and the moment it ended is saved. Leaderboard: who lasts longest.
 - The world counts together (mode 3): 100 rooms; everyone in a room says the same number. The first voice starts a 3-second window; everyone who says it inside the window counts as together (for example 6 of 10 online), then the room moves on. Each number's time and how many said it together are logged. Leaderboards: most people together on one number, farthest count, people x minutes. Kids appear as "Kid #xxxx", never by name.
-- No account needed: after a run, the device's best result joins the world leaderboard under an anonymous code shown as "Kid #code" or "Player #code" (since v10); family names stay on the device. Adults can sign in with Google to show a nickname.
+- No account needed: after a run, the device's best result joins the world leaderboard under an anonymous code shown as "Kid #code" or "Player #code" (since v10); family names stay on the device. Since v11 there is only the world leaderboard (no family board). Adults can sign in with Google to show a nickname.
 - Taiwan's birth rate: only 107,812 babies were born in Taiwan in 2025, and the CIA World Factbook ranks Taiwan last of 227 for total fertility rate.
 - Counting to 1,000,000 at one number per second would take about 11.6 days nonstop.
 
