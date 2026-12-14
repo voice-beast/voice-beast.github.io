@@ -204,7 +204,7 @@ body.ingame .fbfab{display:none}
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <div class="fbcta"><button class="fbbig fbopen" data-t="fbBig">💬 回報問題・給意見</button><a href="updates.html" data-t="fbProgS">📋 看處理進度</a></div>
-<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v8</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v9</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -320,10 +320,14 @@ function numForms(n){const k=lang+n;if(formsCache.has(k))return formsCache.get(k
  if(lang==='zh'&&n>=10)z=z.concat([String(n).split('').map(d=>ZD[+d]).join('')]);
  // 單獨念「十」常被聽成同音字（是、時、石、實），九也常變「久、酒」
  if(lang==='zh'){const more=[];for(const x of z){for(const h of['是','時','石','實','拾'])if(x.includes('十'))more.push(x.split('十').join(h));for(const h of['久','酒'])if(x.includes('九'))more.push(x.split('九').join(h))}z=z.concat(more)}
+ // v9：17、18 常被聽成「時期」「是吧」，引擎也常把十寫成 10（十八 → 10 8）：兩位數以內加同音字與「10 8」寫法
+ if(lang==='zh'&&n>=10&&n<100){const H7=['期','起','其','奇','氣','妻','騎'],H8=['吧','爸','把','巴','拔'],more=[];
+  for(const x of z){for(const h of H7)if(x.includes('七'))more.push(x.split('七').join(h));for(const h of H8)if(x.includes('八'))more.push(x.split('八').join(h))}
+  if(n>10&&n%10)more.push(String(n-n%10)+(n%10));z=z.concat(more)}
  const f=[String(n)].concat(z);formsCache.set(k,f);if(formsCache.size>400)formsCache.delete(formsCache.keys().next().value);return f}
 function norm(s){return s.toLowerCase().replace(/[\s,，.。、!！?？\-–—'"“”:;：；()（）]/g,'')}
 const NUMCH=/[0-9零一二兩三四五六七八九十百千萬么]|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fifteen|twenty|thirty|forty|fifty|hundred|thousand|million/;
-function canStart(c){return /[0-9零一二兩三四五六七八九十么是時石實拾久酒a-z上下左右東南西北尚賞夏嚇佐做又有友冬咚男難希吸溪被杯背東]/.test(c)}
+function canStart(c){return /[0-9零一二兩三四五六七八九十么是時石實拾久酒期起其奇氣妻騎吧爸把巴拔a-z上下左右東南西北尚賞夏嚇佐做又有友冬咚男難希吸溪被杯背東]/.test(c)}
 /* 擊碎題目：0–9＋上下左右＋東南西北（不容易聽錯） */
 const ITEMS=['0','1','2','3','4','5','6','7','8','9','up','down','left','right','north','south','east','west'];
 const ILAB={zh:{up:'上 ↑',down:'下 ↓',left:'左 ←',right:'右 →',north:'北 N',south:'南 S',east:'東 E',west:'西 W'},en:{up:'UP ↑',down:'DOWN ↓',left:'LEFT ←',right:'RIGHT →',north:'NORTH',south:'SOUTH',east:'EAST',west:'WEST'}};
@@ -461,7 +465,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;document.getElementById('fbChips').onclick=fbChip;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');const tags=[...document.querySelectorAll('#fbChips .on')].map(x=>x.dataset.c),txt=document.getElementById('fbMsg').value.trim();if(!tags.length&&!txt){st.style.color='#ffd60a';st.textContent=t('fbNeed');return}btn.disabled=true;
- const p={v:'v8',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
+ const p={v:'v9',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value='';document.querySelectorAll('#fbChips .on').forEach(x=>x.classList.remove('on'))}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};

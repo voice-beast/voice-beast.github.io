@@ -30,7 +30,7 @@ a{color:#7fd3ff}
 /* 每日排程在這裡加一筆：[日期, 管道, 狀態 done|doing|new, 中文問題, 英文問題, 中文處理, 英文處理] */
 const LOG=[
  ['2026-12-13','直接回饋 Direct','done','念「22」被聽成「二二」判錯','Saying "22" was heard as "二二" and rejected','v7 起中文逐位念法也算對。','Since v7, digit-by-digit Chinese readings count.'],
- ['2026-12-13','直接回饋 Direct','doing','數到 17、18 時語音好像跟不上','Recognition lags around 17 → 18','正在用回報裡的辨識文字找原因；遇到請按「回報問題」。','Investigating with recognised-text reports; please press "Report a problem" when it happens.'],
+ ['2026-12-14','直接回饋 Direct','done','數到 17、18 時語音好像跟不上','Recognition lags around 17 → 18','v9 起：17、18 常被聽成「時期」「是吧」，十八被寫成「10 8」，現在都算對。還是卡住請按「回報問題」。','Since v9, common mishearings of 17/18 (時期, 是吧) and "10 8" for 18 count. Still stuck? Press "Report a problem".'],
  ['2026-12-13','直接回饋 Direct','done','發音正確卻一直判錯','Correct pronunciation still marked wrong','v5 起語音引擎聽錯不再判輸，引擎改寫文字（一二三→123）會重新對齊。','Since v5, engine mishearing no longer ends the run, and rewritten text (一二三 → 123) re-aligns.'],
  ['2026-12-13','直接回饋 Direct','done','念 10 被判成「0」','Saying 10 was judged as "0"','v4／v5 修好連著念被併成「90」的問題。','Fixed in v4/v5: merged "9 10" → "90" now counts.']
 ];
