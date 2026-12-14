@@ -38,5 +38,6 @@ const L={done:'已修好 Fixed',doing:'處理中 In progress',new:'已收到 Rec
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('list').innerHTML=LOG.map(r=>`<div class="item"><div class="top"><span class="st ${r[2]}">${L[r[2]]}</span><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div><b>${esc(r[3])}<br><small style="font-weight:600;color:#a9c3c0">${esc(r[4])}</small></b><p>${esc(r[5])}<br>${esc(r[6])}</p></div>`).join('');
 </script>
+<script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
 </body>
 </html>

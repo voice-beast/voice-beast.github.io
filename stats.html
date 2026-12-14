@@ -62,5 +62,6 @@ try{
  else{L.className='light g';L.textContent='🟢 綠燈：近 7 天平均 '+avg7+' 人／天，維持每天一次排程。Green: keep one daily run.'}
 }catch(e){$('#light').textContent='資料庫暫時連不上 Database unreachable: '+e.message}
 </script>
+<script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
 </body>
 </html>
