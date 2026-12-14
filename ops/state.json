@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-14",
-  "version": "v9",
+  "version": "v10",
   "music_used": [
     "Blast Off To Glory",
     "Twin Engines"
@@ -110,6 +110,17 @@
       "video": "CokNTxpbPg8",
       "comment": "@ChristineChristine-p3x2q: 7",
       "replied": true
+    }
+  ],
+  "playtest": [
+    {
+      "date": "2026-12-14",
+      "site": "v10",
+      "mode1_adult_signed": "30 → world #1 as TEST 測試員 OK",
+      "mode1_kid_anon": "12 → world #2 as Kid #LZ33 OK (Chrome, not signed in)",
+      "world_board_read": "OK 2 rows",
+      "room99_two_browsers": "online 2 OK",
+      "issue": "kid runs on a device where an adult is signed in to Google don't reach the world board"
     }
   ]
 }
