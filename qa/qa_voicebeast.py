@@ -440,6 +440,20 @@ def T13(b):
     rec('T13 anon world entry: device best merges family (not Google), name is anon code', ok, f"best={b} name={n}")
     c.close()
 
+def T14(b):
+    # v12 大廳推薦房間：人最多 > 數最遠 > 1 號房；過期的在線人數不算；結束畫面有去多人房間的按鈕
+    c = Ctx(b, 390, 844, label='T14'); p = c.page
+    r = p.evaluate("""()=>{const f=window.VB._pickRoom,now=1e12;return [
+      f({3:{on:2,n:5,upd:now-1000},7:{on:4,n:2,upd:now-1000},9:{on:9,n:900,upd:now-200000}},now),
+      f({3:{on:0,n:5,upd:now},9:{on:9,n:900,upd:now-200000}},now), f({},now)]}""")
+    ok = r[0]['r'] == 7 and r[0]['total'] == 6 and r[1]['r'] == 9 and r[1]['total'] == 0 and r[2]['r'] == 1
+    rec('T14a lobby picks busiest, then farthest, then room 1', ok, str(r))
+    c.start('zh', 'kid', 1); c.feed('1 2 3'); p.click('#stopBtn'); wait_end(p)
+    vis = p.is_visible('#goRooms'); p.click('#goRooms')
+    on = p.evaluate("()=>document.getElementById('soon').classList.contains('on')")
+    rec('T14b end screen button opens the lobby', vis and on, f"visible={vis} lobby={on}")
+    c.close()
+
 def T12(b):
     # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
     c = Ctx(b, 390, 844, label='T12'); p = c.page
@@ -464,7 +478,7 @@ def T12(b):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]:
             try:
                 fn(b)
             except Exception as e:
