@@ -638,7 +638,7 @@ async function joinRoom(r0){const r=await loadRT();if(!r){alertBox();return}leav
   mode=3;newGame();drawRoom()}
 function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.currentUser.uid,x={n,t:now2()};rSaid[uid]=x;r.d.set(r.d.ref(r.db,'rooms/'+room+'/said/'+uid),x).catch(()=>{});drawRoom();tryAdvance()}
 function leaveRoom(){const left=room!=null?Math.max(0,onN()-1):0,lr=room;for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;if(rTick)clearInterval(rTick);rTick=null;
-  if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{});if(left===0)rt.d.update(rt.d.ref(rt.db,'roomStats/'+lr),{on:0,n:rState.n,upd:Date.now()}).catch(()=>{})}room=null}
+  if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{});if(left===0)rt.d.update(rt.d.ref(rt.db,'roomStats/'+lr),{on:0,n:rState.n||1,upd:Date.now()}).catch(()=>{})}room=null}
 function roomN(){return rState.n||1}
 window.VB={_pickRoom:pickRoom,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName};
 refreshHome();
