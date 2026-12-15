@@ -1,9 +1,10 @@
 {
-  "updated": "2026-12-14",
-  "version": "v10",
+  "updated": "2026-12-15",
+  "version": "v12",
   "music_used": [
     "Blast Off To Glory",
-    "Twin Engines"
+    "Twin Engines",
+    "Sugar Zone"
   ],
   "shorts": [
     {
@@ -24,6 +25,14 @@
       "music": "Twin Engines",
       "made_for_kids": false,
       "article": "learn/screens-focus-kids.html"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "ZXi74BlCpWM",
+      "topic": "Kid can't sit still? 10-minute movement break classroom test (Howie 2014)",
+      "music": "Sugar Zone",
+      "made_for_kids": false,
+      "article": "learn/active-breaks-focus-kids.html"
     }
   ],
   "mrbeast_commented": [
@@ -46,6 +55,16 @@
       "date": "2026-12-14",
       "id": "CvPtDd3B3PE",
       "title": "We Saved 100 Children's Hearts in Africa"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "HhBhWdoXSdg",
+      "title": "Empowering Girls in India"
+    },
+    {
+      "date": "2026-12-15",
+      "id": "TsV0lCqB4zQ",
+      "title": "We Gave Away $1 Million of Toys"
     }
   ],
   "weekly_email": [
@@ -67,6 +86,12 @@
       "path": "learn/screens-focus-kids.html",
       "theme": "research: screens & games",
       "title": "打電動、看螢幕會讓孩子不專心嗎？5 份研究看電玩、社群、電視的差別"
+    },
+    {
+      "date": "2026-12-15",
+      "path": "learn/active-breaks-focus-kids.html",
+      "theme": "research: exercise (active breaks)",
+      "title": "上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗"
     }
   ],
   "numbers": [
@@ -90,6 +115,26 @@
       "form_responses_total": 2,
       "form_new": 0,
       "board_players": 0
+    },
+    {
+      "date": "2026-12-15",
+      "visitors_today": 2,
+      "visitors_7d_avg": 2,
+      "light": "green",
+      "yt_subs": 2,
+      "short1_views": 1185,
+      "short2_views": 1238,
+      "short3_views": 588,
+      "short4_views": 0,
+      "yt_28d_views": 2834,
+      "firestore_reads_24h": 18,
+      "firestore_writes_24h": 10,
+      "rtdb_peak_connections": 2,
+      "form_responses_total": 2,
+      "form_new": 0,
+      "board_players": 3,
+      "threads_followers": 0,
+      "threads_yesterday": "no post yesterday"
     }
   ],
   "search_checks": [
@@ -101,6 +146,16 @@
     {
       "date": "2026-12-14",
       "q": "does exercise improve kids attention meta-analysis",
+      "found": false
+    },
+    {
+      "date": "2026-12-15",
+      "q": "運動 孩子 專注力",
+      "found": false
+    },
+    {
+      "date": "2026-12-15",
+      "q": "does exercise improve kids attention",
       "found": false
     }
   ],
@@ -121,6 +176,49 @@
       "world_board_read": "OK 2 rows",
       "room99_two_browsers": "online 2 OK",
       "issue": "kid runs on a device where an adult is signed in to Google don't reach the world board"
+    },
+    {
+      "date": "2026-12-15",
+      "site": "v12",
+      "mode1_adult_signed": "31 → world #1 OK (v11, before deploy)",
+      "smash_adult_signed": "2.1s, on world smash board OK",
+      "mode1_kid_on_signed_device": "21 (best 26 kept) → world #2 OK",
+      "mode1_kid_anon": "14 → world #3 OK (Chrome)",
+      "room1_two_browsers": "online 2 OK; number 6→7 advanced; leaving clears lobby count OK",
+      "deep_test": "7b multiplayer rooms + new lobby picker",
+      "form_test": "not sent (last [TEST] 2026-12-13, weekly)",
+      "issue": "anonymous names mix zh/en on one board; browsers cache the old version ~10 min after deploy"
+    }
+  ],
+  "threads": [
+    {
+      "d": "2026-12-15",
+      "id": "18136685105486296",
+      "topic": "10-minute movement break (Howie 2014)",
+      "text": "孩子寫功課坐不住？有個課堂實驗讓 96 位小學生先動 10 分鐘再上課：87.6% vs 77.1% … 你家孩子今天動了多久？",
+      "url": "https://www.threads.com/@voicebeastcount/post/Dg9J4DxDJuz"
+    }
+  ],
+  "runs": [
+    {
+      "d": "2026-12-15",
+      "slot": "noon",
+      "done": [
+        "1",
+        "1b",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "999"
+      ],
+      "failed": [],
+      "note": "step 8 is Sunday only"
     }
   ]
 }
