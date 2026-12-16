@@ -454,6 +454,22 @@ def T14(b):
     rec('T14b end screen button opens the lobby', vis and on, f"visible={vis} lobby={on}")
     c.close()
 
+def T15(b):
+    # v13 邀請朋友：房號解析、?room=7 打開會進大廳並把 room 從網址拿掉（nt 保留）、按邀請會複製只含房號的連結、390 寬不溢出
+    c = Ctx(b, 390, 844, label='T15'); p = c.page
+    r = p.evaluate("()=>['?room=7','?nt=1&room=100','?room=0','?room=101','?room=7abc','?room=-3',''].map(window.VB._linkRoom)")
+    rec('T15a room link parsing', r == [7, 100, 0, 0, 0, 0, 0], str(r))
+    p.goto(URL + '?nt=1&room=7', wait_until='domcontentloaded')
+    on = p.evaluate("()=>document.getElementById('soon').classList.contains('on')"); q = p.evaluate("()=>location.search")
+    rec('T15b ?room=7 opens the lobby, room removed from the URL, nt kept', on and q == '?nt=1' and not c.perrs, f"lobby={on} search={q}")
+    c.ctx.grant_permissions(['clipboard-read', 'clipboard-write'])
+    txt = p.evaluate("""async()=>{const b=document.getElementById('invLobby');window.__cp='';
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async x=>{window.__cp=x}}});
+      VB._setInvite(b,7);b.hidden=false;b.click();await new Promise(r=>setTimeout(r,100));
+      return [window.__cp,b.textContent,document.documentElement.scrollWidth<=innerWidth]}""")
+    rec('T15c invite copies a link with only the room number', txt[0].endswith('https://voice-beast.github.io/?room=7') and '✓' in txt[1] and txt[2], str(txt))
+    c.close()
+
 def T12(b):
     # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
     c = Ctx(b, 390, 844, label='T12'); p = c.page
@@ -478,7 +494,7 @@ def T12(b):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]:
             try:
                 fn(b)
             except Exception as e:
