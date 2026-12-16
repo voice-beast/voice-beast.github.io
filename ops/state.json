@@ -1,22 +1,32 @@
 {
-  "updated": "2026-12-15",
-  "version": "v12",
+  "updated": "2026-12-16",
+  "version": "v13",
   "music_used": [
     "Blast Off To Glory",
     "Twin Engines",
-    "Sugar Zone"
+    "Sugar Zone",
+    "Stalling",
+    "Tough"
   ],
   "shorts": [
     {
       "date": "2026-12-13",
       "id": "yNEmmbawHj0",
-      "topic": "Count to 1,000,000, one mistake = over"
+      "topic": "Count to 1,000,000, one mistake = over",
+      "views_latest": {
+        "d": "2026-12-16",
+        "n": 1196
+      }
     },
     {
       "date": "2026-12-13",
       "id": "CokNTxpbPg8",
       "topic": "Say 1 to 20 in 8 seconds",
-      "music": "Blast Off To Glory"
+      "music": "Blast Off To Glory",
+      "views_latest": {
+        "d": "2026-12-16",
+        "n": 1251
+      }
     },
     {
       "date": "2026-12-14",
@@ -24,7 +34,11 @@
       "topic": "9 minutes of fast cartoons, then a focus test (Lillard 2011)",
       "music": "Twin Engines",
       "made_for_kids": false,
-      "article": "learn/screens-focus-kids.html"
+      "article": "learn/screens-focus-kids.html",
+      "views_latest": {
+        "d": "2026-12-16",
+        "n": 627
+      }
     },
     {
       "date": "2026-12-15",
@@ -32,7 +46,34 @@
       "topic": "Kid can't sit still? 10-minute movement break classroom test (Howie 2014)",
       "music": "Sugar Zone",
       "made_for_kids": false,
-      "article": "learn/active-breaks-focus-kids.html"
+      "article": "learn/active-breaks-focus-kids.html",
+      "views_24h": 206,
+      "avg_viewed_pct": 56.3
+    },
+    {
+      "d": "2026-12-16",
+      "id": "c8du4cCDMMA",
+      "topic": "Social media, games or TV: which is linked to less focus (Nivins 2025)",
+      "style": "A",
+      "style_note": "問句開頭＋三選一猜猜看＋倒數 3-2-1（靠近前兩名的「挑戰、參與」風格）",
+      "music": "Stalling",
+      "made_for_kids": false,
+      "article": "learn/social-media-focus-kids.html",
+      "views_24h": null,
+      "views_7d": null
+    },
+    {
+      "d": "2026-12-16",
+      "id": "sRCiew_2HVg",
+      "topic": "Social media, games or TV: which is linked to less focus (Nivins 2025)",
+      "style": "B",
+      "style_note": "數字開頭「8,324 kids. 4 years. 3 screens.」＋長條圖；其餘配色、片尾同 A",
+      "music": "Tough",
+      "made_for_kids": false,
+      "article": "learn/social-media-focus-kids.html",
+      "publish_at": "2026-12-16 13:30 台北（YouTube 排程）",
+      "views_24h": null,
+      "views_7d": null
     }
   ],
   "mrbeast_commented": [
@@ -65,6 +106,16 @@
       "date": "2026-12-15",
       "id": "TsV0lCqB4zQ",
       "title": "We Gave Away $1 Million of Toys"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "OCKQBMlXeGc",
+      "title": "We Built A School"
+    },
+    {
+      "date": "2026-12-16",
+      "id": "Q49kJeG6nr8",
+      "title": "100 Kids Smile For The First Time"
     }
   ],
   "weekly_email": [
@@ -92,6 +143,14 @@
       "path": "learn/active-breaks-focus-kids.html",
       "theme": "research: exercise (active breaks)",
       "title": "上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗"
+    },
+    {
+      "date": "2026-12-16",
+      "path": "learn/social-media-focus-kids.html",
+      "theme": "research: screens (social media vs games vs TV)",
+      "title": "滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究",
+      "impr": null,
+      "clicks": null
     }
   ],
   "numbers": [
@@ -135,6 +194,41 @@
       "board_players": 3,
       "threads_followers": 0,
       "threads_yesterday": "no post yesterday"
+    },
+    {
+      "date": "2026-12-16",
+      "visitors_today": 0,
+      "visitors_7d_avg": 2,
+      "shared_counter": {
+        "2026-12-15": 10,
+        "2026-12-16": 1
+      },
+      "light": "green",
+      "yt_subs": 2,
+      "short1_views": 1196,
+      "short2_views": 1251,
+      "short3_views": 627,
+      "short4_views": 206,
+      "yt_28d_views": 3252,
+      "yt_stayed_to_watch_pct": 26.8,
+      "firestore_reads_24h": 9,
+      "firestore_writes_24h": 10,
+      "rtdb_peak_connections": null,
+      "form_responses_total": 2,
+      "form_new": 0,
+      "board_players": 4,
+      "threads_followers": 0,
+      "threads_yesterday": {
+        "views": 7,
+        "likes": 0,
+        "replies": 0
+      },
+      "gsc": {
+        "impr": 0,
+        "clicks": 0,
+        "through": "2026-12-14"
+      },
+      "rtdb_note": "連線數頁面今天沒讀到；自己試玩時同時 2 人"
     }
   ],
   "search_checks": [
@@ -156,6 +250,16 @@
     {
       "date": "2026-12-15",
       "q": "does exercise improve kids attention",
+      "found": false
+    },
+    {
+      "date": "2026-12-16",
+      "q": "社群媒體 孩子 不專心 研究 打電動 看電視 差別",
+      "found": false
+    },
+    {
+      "date": "2026-12-16",
+      "q": "does social media or video games hurt kids focus more",
       "found": false
     }
   ],
@@ -188,6 +292,18 @@
       "deep_test": "7b multiplayer rooms + new lobby picker",
       "form_test": "not sent (last [TEST] 2026-12-13, weekly)",
       "issue": "anonymous names mix zh/en on one board; browsers cache the old version ~10 min after deploy"
+    },
+    {
+      "date": "2026-12-16",
+      "site": "v13",
+      "mode1_adult_signed": "32 → world #1 OK",
+      "mode1_kid_on_signed_device": "27 → world #3 OK",
+      "mode1_kid_anon": "16 → world #4 OK (Chrome)",
+      "smash": "Browser pane blocks the microphone, so the real start button cannot finish a Smash run; fed one item by script, count 1 OK; result not saved today",
+      "room7_two_browsers": "joined through ?room=7, online 2 OK; 1→4 advanced; leaving clears the lobby count OK",
+      "deep_test": "7b multiplayer rooms + new invite link",
+      "form_test": "not sent (weekly, last [TEST] 2026-12-13)",
+      "issue": "none new in the game"
     }
   ],
   "threads": [
@@ -197,6 +313,12 @@
       "topic": "10-minute movement break (Howie 2014)",
       "text": "孩子寫功課坐不住？有個課堂實驗讓 96 位小學生先動 10 分鐘再上課：87.6% vs 77.1% … 你家孩子今天動了多久？",
       "url": "https://www.threads.com/@voicebeastcount/post/Dg9J4DxDJuz"
+    },
+    {
+      "d": "2026-12-16",
+      "id": "18193510198419560",
+      "topic": "social media vs games vs TV (Nivins 2025)",
+      "text": "滑社群、打電動、看電視，哪一種和孩子不專心有關？追蹤 8,324 位美國孩子 4 年 … 你家孩子最常用哪一種？"
     }
   ],
   "runs": [
@@ -219,6 +341,31 @@
       ],
       "failed": [],
       "note": "step 8 is Sunday only"
+    },
+    {
+      "d": "2026-12-16",
+      "slot": "noon",
+      "done": [
+        "1",
+        "1b",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "999"
+      ],
+      "failed": [
+        {
+          "step": "3-check",
+          "why": "第二支 Shorts sRCiew_2HVg 排在 13:30 公開，晚上確認它已公開、兩支的音樂都在；沒公開就改成公開"
+        }
+      ],
+      "note": "step 8 is Sunday only. 影片對照：這是第一天 A/B，還沒有前一天的 A/B 可比；昨天單支 24 小時 206 次（看完比例 56.3%）。前三名：1–20 八秒念完 1,251、數到 100 萬 1,196、快節奏卡通 627。Realtime 連線數沒讀到。"
     }
   ]
 }
