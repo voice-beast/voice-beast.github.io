@@ -1,12 +1,14 @@
 {
-  "updated": "2026-12-16",
-  "version": "v13",
+  "updated": "2026-12-17",
+  "version": "v14",
   "music_used": [
     "Blast Off To Glory",
     "Twin Engines",
     "Sugar Zone",
     "Stalling",
-    "Tough"
+    "Tough",
+    "No Turning Back",
+    "March To Victory"
   ],
   "shorts": [
     {
@@ -14,8 +16,8 @@
       "id": "yNEmmbawHj0",
       "topic": "Count to 1,000,000, one mistake = over",
       "views_latest": {
-        "d": "2026-12-16",
-        "n": 1196
+        "d": "2026-12-17 12:27",
+        "n": 1186
       }
     },
     {
@@ -24,8 +26,8 @@
       "topic": "Say 1 to 20 in 8 seconds",
       "music": "Blast Off To Glory",
       "views_latest": {
-        "d": "2026-12-16",
-        "n": 1251
+        "d": "2026-12-17 12:27",
+        "n": 1236
       }
     },
     {
@@ -36,8 +38,8 @@
       "made_for_kids": false,
       "article": "learn/screens-focus-kids.html",
       "views_latest": {
-        "d": "2026-12-16",
-        "n": 627
+        "d": "2026-12-17 12:27",
+        "n": 628
       }
     },
     {
@@ -48,7 +50,11 @@
       "made_for_kids": false,
       "article": "learn/active-breaks-focus-kids.html",
       "views_24h": 206,
-      "avg_viewed_pct": 56.3
+      "avg_viewed_pct": 56.3,
+      "views_latest": {
+        "d": "2026-12-17 12:27",
+        "n": 205
+      }
     },
     {
       "d": "2026-12-16",
@@ -59,12 +65,13 @@
       "music": "Stalling",
       "made_for_kids": false,
       "article": "learn/social-media-focus-kids.html",
-      "views_24h": null,
+      "views_24h": 153,
       "views_7d": null,
       "views_latest": {
-        "d": "2026-12-17 09:10",
-        "n": 150
-      }
+        "d": "2026-12-17 12:27",
+        "n": 153
+      },
+      "swiped_away_pct": 89.7
     },
     {
       "d": "2026-12-16",
@@ -76,12 +83,46 @@
       "made_for_kids": false,
       "article": "learn/social-media-focus-kids.html",
       "publish_at": "2026-12-16 13:30 台北（YouTube 排程）",
+      "views_24h": 124,
+      "views_7d": null,
+      "views_latest": {
+        "d": "2026-12-17 12:27",
+        "n": 124
+      },
+      "views_24h_note": "滿 23 小時讀的",
+      "swiped_away_pct": 92.8
+    },
+    {
+      "d": "2026-12-17",
+      "id": "r8J1SddB9DU",
+      "topic": "The middle-fish focus test (flanker), after-school exercise (Hillman 2014)",
+      "title": "Which way is the middle fish swimming? 5-round focus test",
+      "style": "A",
+      "style_note": "第 0 秒直接開始的挑戰：5 題、越來越快，再給研究數字",
+      "music": "No Turning Back",
+      "made_for_kids": false,
+      "article": "learn/after-school-exercise-focus-kids.html",
       "views_24h": null,
       "views_7d": null,
       "views_latest": {
-        "d": "2026-12-17 09:10",
-        "n": 114
-      }
+        "d": "2026-12-17 約 12:38（發布約 20 分鐘）",
+        "n": 158
+      },
+      "music_checked": true
+    },
+    {
+      "d": "2026-12-17",
+      "id": "J6ktsqOcRqI",
+      "topic": "The middle-fish focus test (flanker), after-school exercise (Hillman 2014)",
+      "title": "Does after-school exercise help kids focus? 221 kids, 9 months",
+      "style": "B",
+      "style_note": "數字開頭「221 kids. 9 months. 1 fish test.」，只有 3 題；其餘同 A",
+      "music": "March To Victory",
+      "made_for_kids": false,
+      "article": "learn/after-school-exercise-focus-kids.html",
+      "publish_at": "2026-12-17 13:30 台北（YouTube 排程）",
+      "views_24h": null,
+      "views_7d": null
     }
   ],
   "mrbeast_commented": [
@@ -157,6 +198,14 @@
       "path": "learn/social-media-focus-kids.html",
       "theme": "research: screens (social media vs games vs TV)",
       "title": "滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究",
+      "impr": null,
+      "clicks": null
+    },
+    {
+      "date": "2026-12-17",
+      "path": "learn/after-school-exercise-focus-kids.html",
+      "theme": "research: exercise (after-school programmes)",
+      "title": "放學後讓孩子運動，真的會更專心嗎？3 個隨機實驗的數據",
       "impr": null,
       "clicks": null
     }
@@ -237,6 +286,48 @@
         "through": "2026-12-14"
       },
       "rtdb_note": "連線數頁面今天沒讀到；自己試玩時同時 2 人"
+    },
+    {
+      "date": "2026-12-17",
+      "visitors_today": 0,
+      "visitors_7d_avg": 2,
+      "from_youtube_today": 0,
+      "from_invite_today": 0,
+      "shared_counter": {
+        "2026-12-15": 10,
+        "2026-12-16": 5
+      },
+      "light": "green",
+      "yt_subs": 2,
+      "short1_views": 1186,
+      "short2_views": 1236,
+      "short3_views": 628,
+      "short4_views": 205,
+      "yt_28d_views": 3517,
+      "yt_48h_views": 381,
+      "firestore_reads_24h": 10,
+      "firestore_writes_24h": 4,
+      "rtdb_peak_connections": null,
+      "rtdb_note": "用量頁又跳回專案總覽，沒讀到；自己試玩時同時 2 人",
+      "form_responses_total": 2,
+      "form_new": 0,
+      "board_players": 4,
+      "threads_followers": 0,
+      "threads_yesterday": {
+        "views": 20,
+        "likes": 0,
+        "replies": 0
+      },
+      "gsc": {
+        "impr": 0,
+        "clicks": 0,
+        "through": "2026-12-15",
+        "indexed_pages": 1,
+        "sitemap": "無法擷取，12/17 重新提交",
+        "request_index": "exercise-focus-kids：當天額度已滿"
+      },
+      "observer": "開頭前 2 秒就要有動作；打通搜尋收錄",
+      "top_model": "沒有必須立刻修的；空大廳推薦房改 7 號、看從 YouTube 來的台數"
     }
   ],
   "search_checks": [
@@ -268,6 +359,16 @@
     {
       "date": "2026-12-16",
       "q": "does social media or video games hurt kids focus more",
+      "found": false
+    },
+    {
+      "date": "2026-12-17",
+      "q": "運動 孩子 專注力 研究 放學後",
+      "found": false
+    },
+    {
+      "date": "2026-12-17",
+      "q": "does after-school exercise help kids focus",
       "found": false
     }
   ],
@@ -312,6 +413,18 @@
       "deep_test": "7b multiplayer rooms + new invite link",
       "form_test": "not sent (weekly, last [TEST] 2026-12-13)",
       "issue": "none new in the game"
+    },
+    {
+      "date": "2026-12-17",
+      "site": "v14",
+      "mode1_adult_signed": "33 → world #1 OK",
+      "mode1_kid_on_signed_device": "28 → world #3 OK",
+      "mode1_kid_anon": "18 → world #4 OK (Chrome)",
+      "smash_kid_anon": "10.1 s, 5 correct → smash board #1 OK (speech engine replaced by a stub so the real start button works)",
+      "room7_two_browsers": "joined through ?room=7, online 2 OK; 4→7 advanced; after leaving the lobby shows empty OK",
+      "deep_test": "7b 邀請連結（v14 結束畫面三種模式都有按鈕）",
+      "form_test": "not sent (weekly, last [TEST] 2026-12-13)",
+      "issue": "none in the game"
     }
   ],
   "threads": [
@@ -327,6 +440,12 @@
       "id": "18193510198419560",
       "topic": "social media vs games vs TV (Nivins 2025)",
       "text": "滑社群、打電動、看電視，哪一種和孩子不專心有關？追蹤 8,324 位美國孩子 4 年 … 你家孩子最常用哪一種？"
+    },
+    {
+      "d": "2026-12-17",
+      "id": "18064955942799962",
+      "topic": "after-school exercise (Hillman 2014)",
+      "text": "放學後，先運動還是先寫功課？… 你家是哪一種？留 1 或 2"
     }
   ],
   "runs": [
@@ -383,6 +502,34 @@
       ],
       "failed": [],
       "note": "排程延遲，12/17 09:09（台北）才跑，只補 12/16 的 3-check；12/17 的工作留給中午那趟。sRCiew_2HVg 已於 12/16 13:30 公開，兩支音樂都在（Stalling、Tough）。約 20 小時觀看：A 150、B 114，未滿 24 小時，中午補 views_24h 再比。"
+    },
+    {
+      "d": "2026-12-17",
+      "slot": "noon",
+      "done": [
+        "1",
+        "1b",
+        "2",
+        "3",
+        "5",
+        "6",
+        "7",
+        "9",
+        "10",
+        "11",
+        "999"
+      ],
+      "failed": [
+        {
+          "step": "3-check",
+          "why": "B 版 J6ktsqOcRqI 排在 13:30 公開，晚上確認已公開、兩支音樂都在"
+        },
+        {
+          "step": "4",
+          "why": "MrBeast 系影片留言被「嚴格篩選模式」隱藏，兩個瀏覽器都一樣；晚上再試一次，還是不行就跳過"
+        }
+      ],
+      "note": "step 8 is Sunday only. 影片對照：12/16 A 153／B 124，A（問句＋猜猜看）贏；12/17 A 用能跟著答的挑戰，B 用數字開頭。前三名：1–20 八秒 1,236、數到 100 萬 1,186、快節奏卡通 628。"
     }
   ]
 }
