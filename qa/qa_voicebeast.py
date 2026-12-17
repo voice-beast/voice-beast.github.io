@@ -470,6 +470,16 @@ def T15(b):
     rec('T15c invite copies a link with only the room number', txt[0].endswith('https://voice-beast.github.io/?room=7') and '✓' in txt[1] and txt[2], str(txt))
     c.close()
 
+def T16(b):
+    # v14 結束畫面的邀請按鈕（模式 1 約在 7 號房）、來源判斷、手機不橫向溢出
+    c = Ctx(b, 390, 844, label='T16'); p = c.page
+    c.start('zh', 'kid', 1); c.feed('1 2 3'); p.click('#stopBtn'); wait_end(p)
+    vis = p.is_visible('#invEnd'); txt = p.inner_text('#invEnd'); r = p.evaluate("()=>[document.getElementById('invEnd').dataset.r,document.documentElement.scrollWidth<=innerWidth]")
+    rec('T16a end screen invite button points to room 7', vis and '7' in txt and r == ['7', True] and not c.perrs, f"{vis} {txt} {r}")
+    q = p.evaluate("()=>[['?src=yt',''],['?room=7&src=yt',''],['','https://www.youtube.com/'],['?room=3','https://youtu.be/x'],['','https://notyoutube.com/'],['?src=ytx',''],['','']].map(x=>window.VB._srcOf(x[0],x[1]).join('+'))")
+    rec('T16b visit source', q == ['yt', 'yt+room', 'yt', 'yt+room', '', '', ''], str(q))
+    c.close()
+
 def T12(b):
     # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
     c = Ctx(b, 390, 844, label='T12'); p = c.page
@@ -494,7 +504,7 @@ def T12(b):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]:
             try:
                 fn(b)
             except Exception as e:
