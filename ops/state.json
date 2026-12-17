@@ -60,7 +60,11 @@
       "made_for_kids": false,
       "article": "learn/social-media-focus-kids.html",
       "views_24h": null,
-      "views_7d": null
+      "views_7d": null,
+      "views_latest": {
+        "d": "2026-12-17 09:10",
+        "n": 150
+      }
     },
     {
       "d": "2026-12-16",
@@ -73,7 +77,11 @@
       "article": "learn/social-media-focus-kids.html",
       "publish_at": "2026-12-16 13:30 台北（YouTube 排程）",
       "views_24h": null,
-      "views_7d": null
+      "views_7d": null,
+      "views_latest": {
+        "d": "2026-12-17 09:10",
+        "n": 114
+      }
     }
   ],
   "mrbeast_commented": [
@@ -366,6 +374,15 @@
         }
       ],
       "note": "step 8 is Sunday only. 影片對照：這是第一天 A/B，還沒有前一天的 A/B 可比；昨天單支 24 小時 206 次（看完比例 56.3%）。前三名：1–20 八秒念完 1,251、數到 100 萬 1,196、快節奏卡通 627。Realtime 連線數沒讀到。"
+    },
+    {
+      "d": "2026-12-16",
+      "slot": "night",
+      "done": [
+        "3-check"
+      ],
+      "failed": [],
+      "note": "排程延遲，12/17 09:09（台北）才跑，只補 12/16 的 3-check；12/17 的工作留給中午那趟。sRCiew_2HVg 已於 12/16 13:30 公開，兩支音樂都在（Stalling、Tough）。約 20 小時觀看：A 150、B 114，未滿 24 小時，中午補 views_24h 再比。"
     }
   ]
 }
