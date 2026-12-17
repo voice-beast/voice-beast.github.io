@@ -105,8 +105,8 @@
       "views_24h": null,
       "views_7d": null,
       "views_latest": {
-        "d": "2026-12-17 約 12:38（發布約 20 分鐘）",
-        "n": 158
+        "d": "2026-12-17 22:12",
+        "n": 1236
       },
       "music_checked": true
     },
@@ -122,7 +122,12 @@
       "article": "learn/after-school-exercise-focus-kids.html",
       "publish_at": "2026-12-17 13:30 台北（YouTube 排程）",
       "views_24h": null,
-      "views_7d": null
+      "views_7d": null,
+      "views_latest": {
+        "d": "2026-12-17 22:12",
+        "n": 212
+      },
+      "publish_check": "已公開、非不公開；編輯器音軌有波形（未再核對曲名）"
     }
   ],
   "mrbeast_commented": [
@@ -165,6 +170,16 @@
       "date": "2026-12-16",
       "id": "Q49kJeG6nr8",
       "title": "100 Kids Smile For The First Time"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "5OLs1GWB4OA",
+      "title": "I Built 10 Schools Around The World"
+    },
+    {
+      "date": "2026-12-17",
+      "id": "lVylRtlPOIE",
+      "title": "I Granted 100 Kids Their Biggest Wish"
     }
   ],
   "weekly_email": [
@@ -530,6 +545,16 @@
         }
       ],
       "note": "step 8 is Sunday only. 影片對照：12/16 A 153／B 124，A（問句＋猜猜看）贏；12/17 A 用能跟著答的挑戰，B 用數字開頭。前三名：1–20 八秒 1,236、數到 100 萬 1,186、快節奏卡通 628。"
+    },
+    {
+      "d": "2026-12-17",
+      "slot": "night",
+      "done": [
+        "3-check",
+        "4"
+      ],
+      "failed": [],
+      "note": "兩支 Shorts 都已公開、都有音軌。約 22:12 觀看：A r8J1SddB9DU 1,236（發布約 10 小時）、B J6ktsqOcRqI 212（約 8.7 小時），未滿 24 小時，中午補 views_24h 再比。MrBeast 留言區晚上恢復正常（Chrome，嚴格篩選模式顯示停用），2 則已發。 內建瀏覽器的 YouTube 頻道切回「矽谷找台廠」這一步被自動模式擋下，沒有完成。"
     }
   ]
 }
