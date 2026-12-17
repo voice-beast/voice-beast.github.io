@@ -205,7 +205,7 @@ body.ingame .fbfab{display:none}
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <div class="fbcta"><button class="fbbig fbopen" data-t="fbBig">💬 回報問題・給意見</button><a href="updates.html" data-t="fbProgS">📋 看處理進度</a></div>
-<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v13</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v14</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -237,6 +237,7 @@ body.ingame .fbfab{display:none}
     <div class="eheard" id="eHeard"></div>
     <button class="ghost fbopen" data-t="fbBtn">回報問題／給意見</button>
     <button class="big" id="again" data-t="again">再來一局</button>
+    <button class="ghost invite" id="invEnd" hidden></button>
     <button class="ghost gotoroom" id="goRooms" data-t="goRooms">🌍 和全世界一起數</button>
     <button class="ghost" id="board2" data-t="boardBtn">🏆 排行榜</button>
     <button class="ghost" id="home2" data-t="home">回首頁</button>
@@ -443,7 +444,7 @@ function finish(why){if(!G||G.over)return;G.over=true;G.running=false;stopRec();
  let run=null;if(mode===1&&G.count>0){const sec=x=>x==null?null:Math.round(x/100)/10;run={at:Date.now(),reach:G.count,dur:Math.round(el/1000),t100:sec(G.ts[99]),t1000:sec(G.ts[999]),ts:G.ts.slice()}}
  $('#m1res').innerHTML='';if(run&&window.VB)window.VB.saveRun(run);
  if(mode===2&&window.VB){const sec=G.snap?G.snap.sec:Math.round(el/100)/10;window.VB.saveSmash({at:Date.now(),sec,items:G.count,snap:G.snap})}
- const reached=mode===1?Math.max(G.exp-1,G.start-1):G.count;if(mode===3&&window.VB)VB.leaveRoom();const smashSec=mode===2?(G.snap?G.snap.sec:Math.round(el/100)/10):null;
+ const reached=mode===1?Math.max(G.exp-1,G.start-1):G.count;if(window.VB){VB.endInvite();if(mode===3)VB.leaveRoom()}const smashSec=mode===2?(G.snap?G.snap.sec:Math.round(el/100)/10):null;
  setTimeout(()=>{$('#endTitle').textContent=why==='cap'?t('cap'):why==='time'?t('timeup'):(mode===3?t('endRoom'):why==='stop'?t('endStop'):mode===2?t('endSmash'):t(who==='kid'?'endK':'endA'));
   $('#endScore').textContent=mode===2?t('secBig',{n:smashSec.toFixed(1)}):reached.toLocaleString('en-US');$('#eTime').textContent=fmt(el);$('#eBest').textContent=Math.max(prev,G.count);
   const d=S.get('daily',{});$('#eTotal').textContent=(d[today()]||0).toLocaleString('en-US');
@@ -472,7 +473,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;document.getElementById('fbChips').onclick=fbChip;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');const tags=[...document.querySelectorAll('#fbChips .on')].map(x=>x.dataset.c),txt=document.getElementById('fbMsg').value.trim();if(!tags.length&&!txt){st.style.color='#ffd60a';st.textContent=t('fbNeed');return}btn.disabled=true;
- const p={v:'v13',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
+ const p={v:'v14',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value='';document.querySelectorAll('#fbChips .on').forEach(x=>x.classList.remove('on'))}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
@@ -575,8 +576,12 @@ function alertBox(){$('#acct').insertAdjacentHTML('beforeend','<span class="mute
 function homeInfo2(){const v=smashBest(pid());return v!=null?t('best',{n:t('secBig',{n:(+v).toFixed(1)})}):''}
 function homeInfo(){const b=bestOf(S.get('runs_'+pid(),[]));return b.reach?t('best',{n:b.reach.toLocaleString('en-US')}):''}
 /* 每日訪客：每台裝置每天算 1 次（台灣日期） */
-async function countVisit(){if(/[?&]nt=1/.test(location.search)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();if(S.get('vday','')===day)return;
-  const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits',day),{n:f.fs.increment(1)},{merge:true});S.set('vday',day)}catch(e){console.warn(e)}}
+/* v14：另外各記一個「從 YouTube 來」「從邀請連結來」的台數（visits/yt-日期、visits/room-日期），只有數字 */
+function srcOf(q,ref){const a=[];if(/[?&]src=yt(?:&|$)/.test(q)||/^https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)(\/|$)/i.test(ref))a.push('yt');if(linkRoom(q))a.push('room');return a}
+const SRC=srcOf(location.search,document.referrer||'');
+async function countVisit(){if(/[?&]nt=1/.test(location.search)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();
+  const todo=[['vday',day]].concat(SRC.map(x=>['vday_'+x,x+'-'+day])).filter(x=>S.get(x[0],'')!==day);if(!todo.length)return;
+  const f=await loadFB();if(!f)return;for(const [k,id] of todo){try{await f.fs.setDoc(f.fs.doc(f.db,'visits',id),{n:f.fs.increment(1)},{merge:true});S.set(k,day)}catch(e){console.warn(e)}}}
 async function saveSmash(r){const id=pid(),key='smash_'+id;const all=S.get(key,[]).concat([{at:r.at,sec:r.sec,items:r.items}]).sort((a,b)=>b.sec-a.sec);
   const kept=all.length<=10?all:all.slice(0,5).concat(all.slice(-5));S.set(key,kept);
   if(id.startsWith('g_')&&signed()){const f=await loadFB();if(!f)return;const {fs}=f,uid=user.uid;
@@ -604,6 +609,9 @@ async function invite(b,n){const url=roomUrl(n),text=t('invTxt',{r:n});
   if(navigator.share&&/Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({title:'Voice Beast',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);b.textContent=t('invOk')}catch(e){b.textContent=url}
   setTimeout(()=>{b.textContent=t('inv',{r:+b.dataset.r})},4000)}
+/* v14：結束畫面也能找朋友——剛玩過的房間；玩模式 1、2 時固定約在 7 號房，讓大家集中在同一間 */
+const MEET=7;
+function endInvite(){const b=$('#invEnd');setInvite(b,room!=null?room:MEET);b.hidden=false}
 function drawHot(v){const k=pickRoom(v,Date.now()),b=$('#joinHot');setInvite($('#invLobby'),k.r);$('#invLobby').hidden=false;$('#lobNow').textContent=k.total?t('lobOn',{n:k.total}):t('lobZero');b.disabled=false;
   b.textContent=k.hot?t('joinHot',{r:k.r,on:k.hot.on}):k.far?t('joinFar',{r:k.r,n:k.far.n.toLocaleString('en-US')}):t('joinNew',{r:k.r});b.onclick=()=>{b.disabled=true;joinRoom(k.r)}}
 async function openLobby(){show('soon');$('#invLobby').hidden=true;$('#lobNow').textContent='';$('#joinHot').disabled=true;$('#joinHot').textContent=t('loading');const G1=$('#rgrid');G1.innerHTML=Array.from({length:100},(_,i)=>'<button data-r="'+(i+1)+'">'+(i+1)+'<small>·</small></button>').join('');
@@ -650,7 +658,7 @@ function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.curre
 function leaveRoom(){const left=room!=null?Math.max(0,onN()-1):0,lr=room;for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;if(rTick)clearInterval(rTick);rTick=null;
   if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{});if(left===0)rt.d.update(rt.d.ref(rt.db,'roomStats/'+lr),{on:0,n:rState.n||1,upd:Date.now()}).catch(()=>{})}room=null}
 function roomN(){return rState.n||1}
-window.VB={_pickRoom:pickRoom,_linkRoom:linkRoom,_setInvite:setInvite,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName};
+window.VB={endInvite,_srcOf:srcOf,_pickRoom:pickRoom,_linkRoom:linkRoom,_setInvite:setInvite,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName};
 refreshHome();
 {const lr=linkRoom(location.search);if(lr){mode=3;const q=new URLSearchParams(location.search);q.delete('room');const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));openLobby().then(()=>{if(rt)joinRoom(lr)})}}
 setTimeout(()=>{countVisit();if(S.get('everIn',0))loadFB()},1200);

@@ -32,6 +32,7 @@ a{color:#7fd3ff}
  <div><b id="avg7">—</b><span>近 7 天平均 7-day avg</span></div>
  <div><b id="players">—</b><span>上榜玩家 Players on board</span></div>
 </div>
+<p class="note" id="src">—</p>
 <div class="light" id="light">讀取中… Loading…</div>
 <div class="bars" id="bars"></div>
 <table>
@@ -55,6 +56,8 @@ try{
  const today=days[29][1],avg7=Math.round(days.slice(-7).reduce((s,x)=>s+x[1],0)/7),max=Math.max(1,...days.map(x=>x[1]));
  $('#today').textContent=today.toLocaleString('en-US');$('#avg7').textContent=avg7.toLocaleString('en-US');
  $('#bars').innerHTML=days.map(([d,n],i)=>'<i style="height:'+Math.round(n/max*100)+'%" title="'+d+': '+n+'">'+(n?'<em>'+n+'</em>':'')+(i%5===4?'<span>'+d.slice(5)+'</span>':'')+'</i>').join('');
+ const week=days.slice(-7).map(x=>x[0]),sum=k=>week.reduce((a,d)=>a+(m[k+'-'+d]||0),0),td=days[29][0];
+ $('#src').textContent='從 YouTube 來 From YouTube：今天 '+(m['yt-'+td]||0)+'・7 天 '+sum('yt')+'　｜　從邀請連結來 From invite links：今天 '+(m['room-'+td]||0)+'・7 天 '+sum('room');
  const c=await fs.getCountFromServer(fs.collection(db,'players'));$('#players').textContent=c.data().count.toLocaleString('en-US');
  const L=$('#light');
  if(avg7>1000){L.className='light r';L.textContent='🔴 紅燈：近 7 天平均 '+avg7+' 人／天，該請 IT 團隊進來了。Red: time to bring in the IT team.'}
