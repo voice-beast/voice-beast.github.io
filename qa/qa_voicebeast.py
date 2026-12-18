@@ -446,8 +446,8 @@ def T14(b):
     r = p.evaluate("""()=>{const f=window.VB._pickRoom,now=1e12;return [
       f({3:{on:2,n:5,upd:now-1000},7:{on:4,n:2,upd:now-1000},9:{on:9,n:900,upd:now-200000}},now),
       f({3:{on:0,n:5,upd:now},9:{on:9,n:900,upd:now-200000}},now), f({},now)]}""")
-    ok = r[0]['r'] == 7 and r[0]['total'] == 6 and r[1]['r'] == 9 and r[1]['total'] == 0 and r[2]['r'] == 1
-    rec('T14a lobby picks busiest, then farthest, then room 1', ok, str(r))
+    ok = r[0]['r'] == 7 and r[0]['total'] == 6 and r[1]['r'] == 7 and r[1]['total'] == 0 and r[2]['r'] == 7
+    rec('T14a lobby picks busiest, else meeting room 7 (v15)', ok, str(r))
     c.start('zh', 'kid', 1); c.feed('1 2 3'); p.click('#stopBtn'); wait_end(p)
     vis = p.is_visible('#goRooms'); p.click('#goRooms')
     on = p.evaluate("()=>document.getElementById('soon').classList.contains('on')")
