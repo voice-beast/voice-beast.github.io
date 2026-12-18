@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-18 night",
  "version": "v15",
  "music_used": [
   "Blast Off To Glory",
@@ -145,7 +145,11 @@
    "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
    "published": "2026-12-18 約 12:13 台北",
    "views_24h": null,
-   "views_7d": null
+   "views_7d": null,
+   "views_latest": {
+    "d": "2026-12-18 23:40",
+    "n": 1022
+   }
   },
   {
    "d": "2026-12-18",
@@ -159,7 +163,12 @@
    "article": "learn/how-long-count-to-a-million.html",
    "publish_at": "2026-12-18 13:30 台北（YouTube 排程）",
    "views_24h": null,
-   "views_7d": null
+   "views_7d": null,
+   "views_latest": {
+    "d": "2026-12-18 23:40",
+    "n": 237
+   },
+   "publish_check": "已公開（publishDate 2026-12-18 13:30 台北）、非不公開；公開頁有 8 個音訊格式（有音軌，曲名公開頁讀不到）"
   }
  ],
  "mrbeast_commented": [
@@ -710,6 +719,16 @@
     }
    ],
    "note": "step 8 只在週日。影片對照：12/17 A 1,235／B 235，挑戰式 A 贏約 5 倍（12/16 也是 A 贏）；今天 A 沿用挑戰式（10 秒數到 30），B 試英文 vs 中文賽跑。前三名：1–20 八秒 1,236、中間的魚 1,235、數到 100 萬 1,186，全是『挑戰／跟著做』。等創辦人：內建瀏覽器的遊戲 Google 登入（TEST 測試員）失效。Search Console 要求建立索引超過配額（第 2 天）。第 10 步沒有先做 ChatGPT/Gemini/Grok 辯論（時間優先給影片），文章由最強模型核對過數字。"
+  },
+  {
+   "d": "2026-12-18",
+   "slot": "night",
+   "done": [
+    "12b",
+    "3-check"
+   ],
+   "failed": [],
+   "note": "X：回 2 則（MindShiftKQED 螢幕時間替代、IvanaDGreco 在家數學），沒人回我們、無限制提示；今天貼文 10 次瀏覽。第 3 組搜尋多是政治貼文，跳過。B 版 rmguXERDxfM 已公開、有音軌。約 23:40 觀看：A 1,022（約 11.5 小時）、B 237（約 10 小時）。"
   }
  ],
  "x": [
@@ -720,5 +739,18 @@
    "self_reply": "game URL"
   }
  ],
- "x_replies": []
+ "x_replies": [
+  {
+   "d": "2026-12-18",
+   "url": "https://x.com/ape20110425/status/2133947530241335597",
+   "to": "https://x.com/MindShiftKQED/status/2133638407632965877",
+   "text": "Movement is a strong candidate. In the FITKids trial (Hillman et al., Pediatrics 2014), 221 kids aged 7–9 in a 9-month after-school activity program improved on attention and inhibition tasks vs. a wait-list group. Classroom version: 2–3 min of moving, then a quiet task."
+  },
+  {
+   "d": "2026-12-18",
+   "url": "https://x.com/ape20110425/status/2133947806763430339",
+   "to": "https://x.com/IvanaDGreco/status/2133200133609468145",
+   "text": "PJ math with Dad is the best kind. One tiny add-on that travels well: skip-count out loud together (2s, 5s, 10s) and take turns saying the next number. It keeps both voices in it and quietly builds toward times tables."
+  }
+ ]
 }
