@@ -480,6 +480,18 @@ def T16(b):
     rec('T16b visit source', q == ['yt', 'yt+room', 'yt', 'yt+room', '', '', ''], str(q))
     c.close()
 
+def T17(b):
+    # v16 世界榜的匿名名字依看的人的語言顯示
+    c = Ctx(b, 390, 844, label='T17'); p = c.page
+    names = "['小朋友 #AB12','Kid #CD34','玩家 #EF56','Player #GH78','TEST 測試員','Kid #abc']"
+    p.click('#langSeg button[data-l="en"]')
+    en = p.evaluate(f"()=>{names}.map(window.VB._locName)")
+    p.click('#langSeg button[data-l="zh"]')
+    zh = p.evaluate(f"()=>{names}.map(window.VB._locName)")
+    ok = en == ['Kid #AB12','Kid #CD34','Player #EF56','Player #GH78','TEST 測試員','Kid #abc'] and zh == ['小朋友 #AB12','小朋友 #CD34','玩家 #EF56','玩家 #GH78','TEST 測試員','Kid #abc']
+    rec('T17 anonymous names follow the viewer language (v16)', ok, f"{en} {zh}")
+    c.close()
+
 def T12(b):
     # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
     c = Ctx(b, 390, 844, label='T12'); p = c.page
@@ -504,7 +516,7 @@ def T12(b):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]:
             try:
                 fn(b)
             except Exception as e:
