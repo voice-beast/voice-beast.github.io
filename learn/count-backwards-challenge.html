@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰｜Can you count backwards from 20 to 1 in 10 seconds?</title>
+<meta name="description" content="倒數挑戰：從 20 倒著大聲數到 1，不跳號、10 秒內完成。玩法、依年齡調整難度，以及為什麼倒著數比正著數難（我們的推論）。A quick out-loud focus challenge for kids and families: count backwards from 20 to 1 in 10 seconds.">
+<link rel="canonical" href="https://voice-beast.github.io/learn/count-backwards-challenge.html">
+<meta property="og:title" content="倒著數 20 到 1，10 秒做得到嗎？">
+<meta property="og:description" content="Can you count backwards from 20 to 1, out loud, in 10 seconds? A focus challenge for kids and families.">
+<meta property="og:image" content="https://voice-beast.github.io/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Article","headline":"倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰 / Can you count backwards from 20 to 1 in 10 seconds?","inLanguage":["zh-TW","en"],"datePublished":"2026-12-19","author":{"@type":"Organization","name":"Flow Chain Tech 賦產科技","url":"https://flowchaintech.com/"},"publisher":{"@type":"Organization","name":"Voice Beast 專注聲","url":"https://voice-beast.github.io/"},"mainEntityOfPage":"https://voice-beast.github.io/learn/count-backwards-challenge.html"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"倒數挑戰怎麼玩？ How do you play the count-backwards challenge?","acceptedAnswer":{"@type":"Answer","text":"按下 10 秒計時，從 20 開始大聲倒著數到 1，每個數字都要念出來、不能跳號，念錯就從錯的地方重念。10 秒內念完 1 就算成功。 Start a 10-second timer and count backwards from 20 to 1 out loud. Every number must be said, no skipping; if you slip, repeat from that number. Reaching 1 within 10 seconds is a win."}},
+{"@type":"Question","name":"為什麼倒著數比正著數難？ Why is counting backwards harder than counting up?","acceptedAnswer":{"@type":"Answer","text":"這是我們的推論，不是研究結論：正著數 1、2、3 從小念到很熟，幾乎不用想；倒著數沒有現成的順序，要一邊記住現在念到哪、一邊想出前一個數字，所以更需要專心。 This is our reasoning, not a research finding: counting up is a well-practised sequence, while counting down asks you to hold your place and work out the previous number at every step."}},
+{"@type":"Question","name":"幾歲可以玩倒數挑戰？ What age is the challenge for?","acceptedAnswer":{"@type":"Answer","text":"會從 1 數到 10 的孩子就可以從 10 倒數到 1，不計時；國小可以挑戰 20 到 1 在 10 秒內；大人可以試 50 到 1，或每次減 2。依孩子程度調整，重點是每天一點點、玩得開心。 Children who can count to 10 can try 10 to 1 without a timer; primary-school kids can try 20 to 1 in 10 seconds; adults can try 50 to 1 or counting down by twos."}}
+]}]}
+</script>
+<style>
+/* 挑戰類短頁：第一屏就有計時挑戰與「▶ 免費玩」；配色同遊戲（深青＋磚黃 #ffd60a＋紅 #ff3d5a） */
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 10%,#14535b,#06222a 75%);color:#f4f1e8;min-height:100vh}
+a{color:#9fe8ff}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.back{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:99px;background:#ffd60a;color:#1b1a12;font-weight:900;text-decoration:none}
+.top small{color:#ffd60a;font-weight:800;font-size:12px;letter-spacing:.06em}
+h1{font:900 26px/1.3 "Noto Sans TC",sans-serif}
+h1 span{display:block;font:800 16px Inter;color:#ffd60a;margin-top:4px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:12px 0}
+.box{background:rgba(0,0,0,.26);border:1px solid #2c5a60;border-radius:16px;padding:14px 16px}
+.ans{background:#ffd60a;color:#1b1a12;border-radius:12px;padding:12px 14px;font-weight:800;line-height:1.6}
+.ans .en{color:#3a3300;font-weight:600;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.grid b{display:grid;place-items:center;height:44px;border-radius:10px;background:#123f45;border:2px solid #2c5a60;font:900 20px Inter;color:#9fb6b4;transition:.15s}
+.grid b.on{background:#ffd60a;color:#1b1a12;border-color:#ffd60a}
+.timer{font:900 44px Inter;text-align:center}
+.bar{height:10px;border-radius:9px;background:#123f45;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;width:100%;background:#ff3d5a;transition:width .1s linear}
+button.go{width:100%;padding:12px;border:0;border-radius:12px;background:#21d07a;color:#06210f;font:900 18px "Noto Sans TC",Inter;cursor:pointer}
+.play{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#ff3d5a;color:#fff;font:900 18px "Noto Sans TC",Inter;text-decoration:none}
+h2{font:900 20px/1.35 "Noto Sans TC",sans-serif;margin:18px 0 8px}
+h2 span{display:block;font:800 14px Inter;color:#ffd60a}
+p,li{font-size:15px;line-height:1.75}
+p.en,li .en{color:#bcd3d0;font-size:14px}
+ol,ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{border-bottom:1px solid #2c5a60;padding:8px 6px;text-align:left;vertical-align:top}
+th{color:#ffd60a}
+.note{font-size:13px;color:#a9c3c0;line-height:1.6;margin-top:8px}
+.foot{margin-top:22px;font-size:12.5px;color:#a9c3c0;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a class="back" href="./" aria-label="返回文章目錄 Back to guides">←</a><small>03 遊戲玩法與挑戰・CHALLENGE</small></div>
+<h1>倒著數 20 到 1，10 秒做得到嗎？<span>Can you count backwards from 20 to 1, out loud, in 10 seconds?</span></h1>
+
+<div class="hero">
+ <div class="box">
+  <div class="ans">結論：從 20 大聲倒著數到 1，每個數字都要念、不能跳號，10 秒內念完就成功。倒著數沒有「念熟的順序」可以靠，每一步都要記住現在到哪、想出前一個數字，所以是很好的專注小練習（這是我們的推論，研究沒有測過這個挑戰）。<div class="en">The answer: say every number from 20 down to 1, no skipping, within 10 seconds. There is no well-worn sequence to lean on, so each step asks you to hold your place and find the previous number. That is our reasoning; no study has tested this challenge.</div></div>
+  <a class="play" href="../?src=learn">▶ 免費玩 Play free · 加入這週的統計</a>
+ </div>
+ <div class="box" aria-label="10 秒倒數挑戰 10-second challenge">
+  <div class="timer" id="t">10.0</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="grid" id="g"></div>
+  <button class="go" id="go">開始 10 秒・Start 10 s</button>
+  <p class="note">按開始後大聲念，念到哪就點那一格（或請家人幫忙點）。不錄音、不存任何資料。Tap each number as you say it. Nothing is recorded or saved.</p>
+ </div>
+</div>
+
+<h2>怎麼玩<span>How to play</span></h2>
+<ol>
+<li>按「開始 10 秒」，從 20 開始大聲倒著數。<span class="en">Press Start and count down from 20 out loud.</span></li>
+<li>每個數字都要念出來；念錯或跳號，就從錯的那個數字重念。<span class="en">Say every number. If you slip or skip, repeat from that number.</span></li>
+<li>10 秒內念到 1 就成功；沒成功就記下念到哪，明天再挑戰。<span class="en">Reach 1 inside 10 seconds to win; if not, note where you got to and try again tomorrow.</span></li>
+<li>全家輪流，比誰念得穩，不只比誰快。<span class="en">Take turns as a family: steady beats fast.</span></li>
+</ol>
+
+<h2>依年齡調整難度<span>Make it easier or harder</span></h2>
+<table>
+<tr><th>程度 Level</th><th>挑戰 Challenge</th></tr>
+<tr><td>剛會數到 10<br><span class="en">Can count to 10</span></td><td>10 倒數到 1，不計時，念完拍拍手。<br><span class="en">10 down to 1, no timer.</span></td></tr>
+<tr><td>國小<br><span class="en">Primary school</span></td><td>20 倒數到 1，10 秒內；再試 30 倒數到 1。<br><span class="en">20 to 1 in 10 s, then 30 to 1.</span></td></tr>
+<tr><td>大人、高年級<br><span class="en">Adults, older kids</span></td><td>50 倒數到 1；或從 40 開始每次減 2。<br><span class="en">50 to 1, or count down by twos from 40.</span></td></tr>
+</table>
+
+<h2>哪些是研究、哪些是我們的推論<span>What is research and what is our reasoning</span></h2>
+<p>這一頁是遊戲玩法，不是研究整理。「倒著數比較考專注」是我們的推論：正著數的順序從小念到熟，倒著數要多做一步「找出前一個數字」。我們沒有找到測過「10 秒倒數 20 到 1」這個挑戰的研究，所以不說它能提升專注力、也不是治療；它是一個每天可以玩 10 秒的小練習。</p>
+<p class="en">This page is a game guide, not a research summary. "Counting down takes more focus" is our reasoning, not a tested finding. We found no study of this exact challenge, so we make no claim that it improves attention, and it is not a treatment: it is a 10-second daily practice game.</p>
+
+<h2>遊戲裡的數字<span>Numbers from the game</span></h2>
+<p>Voice Beast 會把全世界孩子的成績加總起來（只放加總、不放名字）。目前上榜人數還在累積，等超過 20 人再公布平均。<span class="en">Voice Beast adds up results from players worldwide (totals only, never names). The board is still filling up; we will publish averages once more than 20 players are on it.</span></p>
+
+<h2>常見問題<span>FAQ</span></h2>
+<p><b>倒數挑戰怎麼玩？</b> 按下 10 秒計時，從 20 大聲倒著數到 1，不能跳號，念錯從錯的地方重念，10 秒內念到 1 就成功。<span class="en">Start a 10-second timer, count from 20 down to 1 out loud with no skipping; reach 1 in time to win.</span></p>
+<p><b>為什麼倒著數比正著數難？</b> 這是我們的推論：正著數是念熟的順序，倒著數要一邊記住現在到哪、一邊想前一個數字。<span class="en">Our reasoning: counting up is a practised sequence; counting down asks you to hold your place and find the previous number each time.</span></p>
+<p><b>幾歲可以玩？</b> 會數到 10 就能從 10 倒數；國小挑戰 20 到 1、10 秒內；大人試 50 到 1 或每次減 2。<span class="en">From 10-to-1 for little ones, 20-to-1 in 10 s for primary school, 50-to-1 or by twos for adults.</span></p>
+
+<a class="play" href="../?src=learn">▶ Play free · 加入這週的統計</a>
+<p class="foot">Voice Beast 專注聲・不存任何錄音・非官方粉絲作品，與 MrBeast 無關 · Fan-made, not affiliated with MrBeast · <a href="./">← 文章目錄 Guides</a></p>
+</div>
+<script>
+(function(){var g=document.getElementById('g'),t=document.getElementById('t'),bar=document.getElementById('bar'),go=document.getElementById('go'),cells=[],timer=null,t0=0;
+for(var n=20;n>=1;n--){var b=document.createElement('b');b.textContent=n;b.onclick=function(){this.classList.add('on')};g.appendChild(b);cells.push(b)}
+go.onclick=function(){cells.forEach(function(c){c.classList.remove('on')});clearInterval(timer);t0=Date.now();
+ timer=setInterval(function(){var left=Math.max(0,10-(Date.now()-t0)/1000);t.textContent=left.toFixed(1);bar.style.width=(left*10)+'%';
+  if(left<=0){clearInterval(timer);var done=cells.filter(function(c){return c.classList.contains('on')}).length;t.textContent=done===20?'🎉 20/20':done+'/20'}},100)}})();
+</script>
+</body></html>
