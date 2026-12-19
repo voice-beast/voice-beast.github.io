@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-18 night",
- "version": "v15",
+ "updated": "2026-12-19 noon",
+ "version": "v16",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -10,7 +10,9 @@
   "No Turning Back",
   "March To Victory",
   "Hot Heat",
-  "Fire Breather"
+  "Fire Breather",
+  "Can't Stop What's Coming",
+  "Are You Ready To Go"
  ],
  "shorts": [
   {
@@ -107,7 +109,7 @@
    "views_24h": 1235,
    "views_7d": null,
    "views_latest": {
-    "d": "2026-12-18 12:20",
+    "d": "2026-12-19 09:20",
     "n": 1235
    },
    "music_checked": true
@@ -126,8 +128,8 @@
    "views_24h": 235,
    "views_7d": null,
    "views_latest": {
-    "d": "2026-12-18 12:20",
-    "n": 235
+    "d": "2026-12-19 09:20",
+    "n": 291
    },
    "publish_check": "已公開、非不公開；編輯器音軌有波形（未再核對曲名）",
    "views_24h_note": "約 23 小時讀的（公開頁數字）"
@@ -144,11 +146,11 @@
    "article": "learn/how-long-count-to-a-million.html",
    "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
    "published": "2026-12-18 約 12:13 台北",
-   "views_24h": null,
+   "views_24h": 1019,
    "views_7d": null,
    "views_latest": {
-    "d": "2026-12-18 23:40",
-    "n": 1022
+    "d": "2026-12-19 09:20",
+    "n": 1019
    }
   },
   {
@@ -162,13 +164,41 @@
    "made_for_kids": false,
    "article": "learn/how-long-count-to-a-million.html",
    "publish_at": "2026-12-18 13:30 台北（YouTube 排程）",
-   "views_24h": null,
+   "views_24h": 240,
    "views_7d": null,
    "views_latest": {
-    "d": "2026-12-18 23:40",
-    "n": 237
+    "d": "2026-12-19 09:20",
+    "n": 240
    },
    "publish_check": "已公開（publishDate 2026-12-18 13:30 台北）、非不公開；公開頁有 8 個音訊格式（有音軌，曲名公開頁讀不到）"
+  },
+  {
+   "d": "2026-12-19",
+   "id": "rQZWOSLyvIY",
+   "topic": "Count BACKWARDS 20→1 in 10 seconds (challenge)",
+   "title": "Can you count BACKWARDS from 20 to 1 in 10 seconds? Out loud #shorts #challenge",
+   "style_note": "沿用贏的單人挑戰式（10 秒數到 30 的 1,019 次）：第 0 秒問句＋3-2-1，20 格數字磚倒著亮、10 秒計時條，片尾黑框「Comment your time」＋綠框「Tap our profile → ▶ Play free」",
+   "music": "Can't Stop What's Coming",
+   "made_for_kids": false,
+   "article": "learn/count-backwards-challenge.html",
+   "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
+   "published": "2026-12-19 約 09:20 台北",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-19",
+   "id": "Xs15mjXjqQc",
+   "topic": "Say what you see (numbers + arrows, speeds up) — Smash mode as a challenge",
+   "title": "Say what you see, out loud. It gets faster. Can you keep up? #shorts #challenge",
+   "style_note": "新題目：大字一次一個數字或箭頭、越來越快、10 秒計時條；片尾「How far did you get? Comment the last one you said」＋「Tap our profile → ▶ Play free」。原本片尾用擊碎榜 45.8 秒，因無法確認是真人成績而拿掉",
+   "music": "Are You Ready To Go",
+   "made_for_kids": false,
+   "article": "learn/count-backwards-challenge.html",
+   "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
+   "publish_at": "2026-12-19 10:30 台北（YouTube 排程）",
+   "views_24h": null,
+   "views_7d": null
   }
  ],
  "mrbeast_commented": [
@@ -231,6 +261,16 @@
    "date": "2026-12-18",
    "id": "GiqdbZLq0oM",
    "title": "We Rescued Kids Living in a Garbage Dump"
+  },
+  {
+   "date": "2026-12-19",
+   "id": "3fKTFq-0_IY",
+   "title": "Giving 20,000 Shoes To Kids In Africa"
+  },
+  {
+   "date": "2026-12-19",
+   "id": "HpVGe9EE9-0",
+   "title": "Giving $300,000 to Students"
   }
  ],
  "weekly_email": [
@@ -283,6 +323,15 @@
    "impr": null,
    "clicks": null,
    "debate": "skipped (time)"
+  },
+  {
+   "date": "2026-12-19",
+   "path": "learn/count-backwards-challenge.html",
+   "theme": "game & challenge (count backwards 20→1), our reasoning, no external numbers",
+   "title": "倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰",
+   "impr": null,
+   "clicks": null,
+   "debate": "skipped (challenge page with no external numbers)"
   }
  ],
  "numbers": [
@@ -445,6 +494,41 @@
    },
    "observer": "A/B 同時段比；置頂留言放 Room 7 連結＋具體邀約；停止要求建立索引，靠 sitemap 與站內連結",
    "top_model": "Harper 來源改 NPR、『好幾倍』改約 3 倍（已修）；明天置頂留言放 Room 7 連結，看從 YouTube 來"
+  },
+  {
+   "date": "2026-12-19",
+   "visitors_today": 0,
+   "visitors_7d_avg": 3,
+   "from_youtube_7d": 2,
+   "from_invite_7d": 0,
+   "light": "green",
+   "yt_subs": 2,
+   "yt_28d_views": 6285,
+   "views": {
+    "mlqXdrbz1UU": 1019,
+    "rmguXERDxfM": 240,
+    "r8J1SddB9DU": 1235,
+    "CokNTxpbPg8": 1236,
+    "yNEmmbawHj0": 1189,
+    "J6ktsqOcRqI": 291
+   },
+   "firestore_reads_24h": 35,
+   "firestore_writes_24h": 7,
+   "rtdb_peak_connections": null,
+   "form_responses_total": 2,
+   "form_new": 0,
+   "board_players": 6,
+   "threads_followers": 0,
+   "threads_yesterday": {
+    "views": 12,
+    "likes": 0,
+    "replies": 0
+   },
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": 14,
+    "replies": 0
+   }
   }
  ],
  "search_checks": [
@@ -496,6 +580,16 @@
   {
    "date": "2026-12-18",
    "q": "數到 100 萬要多久 中文 英文",
+   "found": false
+  },
+  {
+   "date": "2026-12-19",
+   "q": "voice beast count to a million kids voice game",
+   "found": false
+  },
+  {
+   "date": "2026-12-19",
+   "q": "screens video games kids focus study 8,324 children social media",
    "found": false
   }
  ],
@@ -572,6 +666,19 @@
    "deep_test": "7b 多人房間（邀請連結進房、離開）",
    "form_test": "not sent (weekly)",
    "issue": "內建瀏覽器的 TEST 測試員登入失效"
+  },
+  {
+   "date": "2026-12-19",
+   "site": "v15（v16 上線後再驗）",
+   "mode1_kid_builtin": "36 → world #1 OK（內建瀏覽器大人 Google 登入仍失效）",
+   "mode1_adult_signed": "沒做：等創辦人在內建瀏覽器重新登入",
+   "smash_kid_anon": "14.2 s, 7 correct → smash board #2 OK (Chrome)",
+   "mode1_kid_anon": "22 → world #5 OK (Chrome)",
+   "world_board_read": "OK 6 rows",
+   "room7_two_browsers": "?room=7 兩個瀏覽器在線 2 OK；7→8 前進；離開正常",
+   "deep_test": "7b 手機一個畫面不捲動：iPhone SE 568/568、iPhone 13 664/664、Pixel 7 839/839 OK",
+   "form_test": "not sent (weekly; Sunday)",
+   "issue": "無新 bug。測試方法注意：多人房要先按開始鍵（begin），直接設 running 會讓結束畫面時間從 0 算起（不是遊戲 bug）"
   }
  ],
  "threads": [
@@ -599,6 +706,12 @@
    "id": "18138213229850932",
    "topic": "count to 30 in 10 seconds (syllables)",
    "text": "10 秒內大聲數到 30、不能念錯，你家孩子做得到嗎？… 留 1（做到了）或 2（差一點）"
+  },
+  {
+   "d": "2026-12-19",
+   "id": "17891768169690570",
+   "topic": "count backwards 20→1 in 10 s",
+   "text": "倒著數：從 20 數回 1 … 留 1（做到了）或 2（差一點）"
   }
  ],
  "runs": [
@@ -729,6 +842,27 @@
    ],
    "failed": [],
    "note": "X：回 2 則（MindShiftKQED 螢幕時間替代、IvanaDGreco 在家數學），沒人回我們、無限制提示；今天貼文 10 次瀏覽。第 3 組搜尋多是政治貼文，跳過。B 版 rmguXERDxfM 已公開、有音軌。約 23:40 觀看：A 1,022（約 11.5 小時）、B 237（約 10 小時）。"
+  },
+  {
+   "d": "2026-12-19",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "12a",
+    "999"
+   ],
+   "failed": [],
+   "note": "本趟 09:07 啟動。v16 上線並在真網站驗證（榜上 Kid #LZ33 在中文顯示為 小朋友 #LZ33）。Shorts ① rQZWOSLyvIY 約 09:18 公開＋Can't Stop What's Coming；② Xs15mjXjqQc 排程 10:30 公開＋Are You Ready To Go（晚上確認已公開、音軌在）。影片學到：12/18 單人挑戰 1,019 vs 中英賽跑 240，前三名全是『N 秒內做得到嗎』。等創辦人：內建瀏覽器遊戲 Google 登入（TEST 測試員）。文章是挑戰類短頁、沒有外部數字，未做三方辯論。最強模型：#DU52 擊碎 45.8 秒無法確認是真人 → 影片②片尾改掉；文章刪掉『超過 20 人公布平均』承諾。"
   }
  ],
  "x": [
@@ -736,6 +870,12 @@
    "d": "2026-12-18",
    "text": "Can you count from 1 to 30 out loud in 10 seconds, no slips? That's 62 syllables in English… Try it with your kids: made it, or almost?",
    "url": "https://x.com/ape20110425/status/2133778211268133127",
+   "self_reply": "game URL"
+  },
+  {
+   "d": "2026-12-19",
+   "text": "Focus challenge: count BACKWARDS from 20 to 1, out loud, in 10 seconds. No skipping. …",
+   "url": "https://x.com/ape20110425/status/2134097013394505769",
    "self_reply": "game URL"
   }
  ],
