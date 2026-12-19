@@ -205,7 +205,7 @@ body.ingame .fbfab{display:none}
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <div class="fbcta"><button class="fbbig fbopen" data-t="fbBig">💬 回報問題・給意見</button><a href="updates.html" data-t="fbProgS">📋 看處理進度</a></div>
-<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v15</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v16</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -473,7 +473,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;document.getElementById('fbChips').onclick=fbChip;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');const tags=[...document.querySelectorAll('#fbChips .on')].map(x=>x.dataset.c),txt=document.getElementById('fbMsg').value.trim();if(!tags.length&&!txt){st.style.color='#ffd60a';st.textContent=t('fbNeed');return}btn.disabled=true;
- const p={v:'v15',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
+ const p={v:'v16',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value='';document.querySelectorAll('#fbChips .on').forEach(x=>x.classList.remove('on'))}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
@@ -543,6 +543,8 @@ function famRows(kind){const ids=new Set(profiles().map(p=>p.id));for(let i=0;i<
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i)||'';if(k.startsWith('vb_smash_'))ids.add(k.slice(9))}
   const rows=[];for(const id of ids){if(kind==='smash'){const v=smashBest(id);if(v!=null)rows.push({id,name:pname(id),v});continue}const b=bestOf(S.get('runs_'+id,[]));if(kind==='reach'?b.reach>0:b[kind]!=null)rows.push({id,name:pname(id),v:kind==='reach'?b.reach:b[kind]})}
   const desc=kind==='reach'||kind==='smash';return rows.sort((a,b)=>desc?b.v-a.v:a.v-b.v)}
+/* v16：匿名名字依「看的人」的語言顯示（小朋友 #／Kid #、玩家 #／Player #），資料庫內容不變 */
+function locName(n){const m=/^(小朋友|Kid|玩家|Player) #([A-Z0-9]{4})$/.exec(n||'');if(!m)return n;return (m[1]==='小朋友'||m[1]==='Kid'?t('kidAnon'):t('player'))+' #'+m[2]}
 let bScope='world',bKind='reach';
 async function renderBoard(){const L=$('#bList'),M=$('#bMe');L.innerHTML='';M.textContent='';
   document.querySelectorAll('#bScope button').forEach(b=>b.classList.toggle('on',b.dataset.s===bScope));document.querySelectorAll('#bKind button').forEach(b=>b.classList.toggle('on',b.dataset.k===bKind));
@@ -553,7 +555,7 @@ async function renderBoard(){const L=$('#bList'),M=$('#bMe');L.innerHTML='';M.te
   try{const {fs}=f,col=fs.collection(f.db,'players'),field='best.'+bKind;
     const snap=await fs.getDocs(fs.query(col,fs.orderBy(field,desc?'desc':'asc'),fs.limit(20)));
     const rows=[];snap.forEach(d=>{const x=d.data();rows.push({uid:d.id,name:x.name,v:x.best&&x.best[bKind]})});
-    const cu=f.auth.currentUser,myUid=cu&&(signed()&&who==='adult'?cu.uid:devDoc(cu));L.innerHTML=rows.map(r=>'<li'+(r.uid===myUid?' class="me"':'')+'>'+esc(r.name)+' — '+fmtV(r.v)+'</li>').join('');
+    const cu=f.auth.currentUser,myUid=cu&&(signed()&&who==='adult'?cu.uid:devDoc(cu));L.innerHTML=rows.map(r=>'<li'+(r.uid===myUid?' class="me"':'')+'>'+esc(locName(r.name))+' — '+fmtV(r.v)+'</li>').join('');
     M.textContent=rows.length?'':t('worldEmpty');
     if(myUid){const my=await fs.getDoc(fs.doc(f.db,'players',myUid));const v=my.exists()&&my.data().best?my.data().best[bKind]:null;
       if(v!=null){const n=await fs.getCountFromServer(fs.query(col,fs.where(field,desc?'>':'<',v)));M.textContent=t('rankW',{n:n.data().count+1})}}
@@ -660,7 +662,7 @@ function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.curre
 function leaveRoom(){const left=room!=null?Math.max(0,onN()-1):0,lr=room;for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;if(rTick)clearInterval(rTick);rTick=null;
   if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{});if(left===0)rt.d.update(rt.d.ref(rt.db,'roomStats/'+lr),{on:0,n:rState.n||1,upd:Date.now()}).catch(()=>{})}room=null}
 function roomN(){return rState.n||1}
-window.VB={endInvite,_srcOf:srcOf,_pickRoom:pickRoom,_linkRoom:linkRoom,_setInvite:setInvite,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName};
+window.VB={endInvite,_srcOf:srcOf,_pickRoom:pickRoom,_linkRoom:linkRoom,_setInvite:setInvite,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName,_locName:locName};
 refreshHome();
 {const lr=linkRoom(location.search);if(lr){mode=3;const q=new URLSearchParams(location.search);q.delete('room');const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));openLobby().then(()=>{if(rt)joinRoom(lr)})}}
 setTimeout(()=>{countVisit();if(S.get('everIn',0))loadFB()},1200);

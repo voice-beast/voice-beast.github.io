@@ -25,6 +25,7 @@ Last updated: 2026-12-17 (game v14)
 
 ## Guides (one new bilingual article a day)
 - [Guides index 專注力小文章](https://voice-beast.github.io/learn/)
+- [Can you count backwards from 20 to 1 in 10 seconds? A focus challenge for kids and families (game guide, our reasoning)](https://voice-beast.github.io/learn/count-backwards-challenge.html)
 - [How long does it take to count to a million out loud? English vs Chinese (our syllable count + Guinness records)](https://voice-beast.github.io/learn/how-long-count-to-a-million.html)
 - [Does after-school exercise help kids focus? What 3 randomized trials found](https://voice-beast.github.io/learn/after-school-exercise-focus-kids.html)
 - [Social media, video games or TV: which is linked to kids losing focus? A 4-year study of 8,324 children](https://voice-beast.github.io/learn/social-media-focus-kids.html)
