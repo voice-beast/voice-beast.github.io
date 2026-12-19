@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 noon",
+ "updated": "2026-12-20",
  "version": "v16",
  "music_used": [
   "Blast Off To Glory",
@@ -863,6 +863,15 @@
    ],
    "failed": [],
    "note": "本趟 09:07 啟動。v16 上線並在真網站驗證（榜上 Kid #LZ33 在中文顯示為 小朋友 #LZ33）。Shorts ① rQZWOSLyvIY 約 09:18 公開＋Can't Stop What's Coming；② Xs15mjXjqQc 排程 10:30 公開＋Are You Ready To Go（晚上確認已公開、音軌在）。影片學到：12/18 單人挑戰 1,019 vs 中英賽跑 240，前三名全是『N 秒內做得到嗎』。等創辦人：內建瀏覽器遊戲 Google 登入（TEST 測試員）。文章是挑戰類短頁、沒有外部數字，未做三方辯論。最強模型：#DU52 擊碎 45.8 秒無法確認是真人 → 影片②片尾改掉；文章刪掉『超過 20 人公布平均』承諾。"
+  },
+  {
+   "d": "2026-12-19",
+   "slot": "night",
+   "done": [
+    "12b"
+   ],
+   "failed": [],
+   "note": "晚上那趟延遲到 12/20 約 07:05 台北才啟動；12/19 中午 failed 為空，只做 X 互動。回 2 則（Alice Keeler 數感分組、Privi 孩子不想運動，附 WHO 5–17 歲每天平均 60 分鐘）；4 組搜尋其餘是政治或數學教法爭論，跳過。沒人回我們、無限制提示；12/19 貼文 5 次瀏覽。"
   }
  ],
  "x": [
@@ -891,6 +900,18 @@
    "url": "https://x.com/ape20110425/status/2133947806763430339",
    "to": "https://x.com/IvanaDGreco/status/2133200133609468145",
    "text": "PJ math with Dad is the best kind. One tiny add-on that travels well: skip-count out loud together (2s, 5s, 10s) and take turns saying the next number. It keeps both voices in it and quietly builds toward times tables."
+  },
+  {
+   "d": "2026-12-19",
+   "url": "https://x.com/ape20110425/status/2134424746154758459",
+   "to": "https://x.com/alicekeeler/status/2134129242807959901",
+   "text": "Love \"10 groups of 9 and 2 more groups of 9.\" A spoken version that works well: put up 12×9, then each kid says out loud a different way they'd split it (10+2, 6+6, 3×4 groups). Hearing three routes to the same 108 makes the flexibility visible to everyone."
+  },
+  {
+   "d": "2026-12-19",
+   "url": "https://x.com/ape20110425/status/2134425047494496694",
+   "to": "https://x.com/imprivi/status/2133589752444326071",
+   "text": "For a kid who \"just isn't interested,\" try leading with the friend, not the sport: let him pick one activity, bring one buddy, keep it short at first. WHO's guideline for ages 5–17 is an average of 60 min a day of moderate-to-vigorous activity, and short bouts count toward it."
   }
  ]
 }
