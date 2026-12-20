@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-20",
- "version": "v16",
+ "version": "v17",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -12,7 +12,9 @@
   "Hot Heat",
   "Fire Breather",
   "Can't Stop What's Coming",
-  "Are You Ready To Go"
+  "Are You Ready To Go",
+  "Full Speed Ahead",
+  "Micro Fire"
  ],
  "shorts": [
   {
@@ -149,8 +151,8 @@
    "views_24h": 1019,
    "views_7d": null,
    "views_latest": {
-    "d": "2026-12-19 09:20",
-    "n": 1019
+    "d": "2026-12-20 12:10",
+    "n": 1208
    }
   },
   {
@@ -167,8 +169,8 @@
    "views_24h": 240,
    "views_7d": null,
    "views_latest": {
-    "d": "2026-12-19 09:20",
-    "n": 240
+    "d": "2026-12-20 12:10",
+    "n": 235
    },
    "publish_check": "已公開（publishDate 2026-12-18 13:30 台北）、非不公開；公開頁有 8 個音訊格式（有音軌，曲名公開頁讀不到）"
   },
@@ -183,7 +185,7 @@
    "article": "learn/count-backwards-challenge.html",
    "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
    "published": "2026-12-19 約 09:20 台北",
-   "views_24h": null,
+   "views_24h": 19,
    "views_7d": null
   },
   {
@@ -197,6 +199,34 @@
    "article": "learn/count-backwards-challenge.html",
    "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
    "publish_at": "2026-12-19 10:30 台北（YouTube 排程）",
+   "views_24h": 991,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-20",
+   "id": "_EuMD6W1WJo",
+   "topic": "Stroop: say the COLOR, not the word (14 words, faster and faster)",
+   "title": "Say the COLOR, not the word. Out loud. It gets faster! #shorts #challenge",
+   "style_note": "沿用昨天 991 次的『看到什麼念什麼、越來越快』：第 0 秒大字問句＋3-2-1，字的顏色和字不一樣、間隔 1.1→0.55 秒、10 秒計時條；片尾『How many did you get right? Comment』＋『Tap our profile → ▶ Play free』；來源小字 Stroop 1935",
+   "music": "Full Speed Ahead",
+   "made_for_kids": false,
+   "article": "learn/stroop-color-word-challenge.html",
+   "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
+   "published": "2026-12-20 約 12:19 台北",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-20",
+   "id": "6O2JCx2nOBA",
+   "topic": "Count by 2s to 40 in 10 seconds (skip counting)",
+   "title": "Can you count by 2s to 40 in 10 seconds? Out loud, no skipping #shorts #challenge",
+   "style_note": "沿用『N 秒內做得到嗎』單人挑戰（10 秒數到 30 的 1,208）：20 格數字磚 2…40 每 0.5 秒亮一格、計時；片尾『Made it in 10? Comment your time』＋『Next: by 5s to 100』＋profile CTA",
+   "music": "Micro Fire",
+   "made_for_kids": false,
+   "article": "learn/",
+   "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
+   "publish_at": "2026-12-20 13:30 台北（YouTube 排程）",
    "views_24h": null,
    "views_7d": null
   }
@@ -271,6 +301,12 @@
    "date": "2026-12-19",
    "id": "HpVGe9EE9-0",
    "title": "Giving $300,000 to Students"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "O6wTcrhkw4o",
+   "title": "Rescuing Child Slaves in Africa",
+   "status": "unconfirmed: 按送出後一直轉圈，重新整理看不到留言；不重留"
   }
  ],
  "weekly_email": [
@@ -278,6 +314,11 @@
    "date": "2026-12-13",
    "sent_by": "user",
    "note": "first pitch, bilingual, v4 link"
+  },
+  {
+   "date": "2026-12-20",
+   "sent_by": "draft only (founder sends)",
+   "note": "week-1 update + one question (what to change when views don't convert), reply in 12/13 thread, v4 link"
   }
  ],
  "seo_pages_done": [
@@ -332,6 +373,15 @@
    "impr": null,
    "clicks": null,
    "debate": "skipped (challenge page with no external numbers)"
+  },
+  {
+   "date": "2026-12-20",
+   "path": "learn/stroop-color-word-challenge.html",
+   "theme": "game & challenge + classic research (Stroop 1935, MacLeod 1991, Diamond 2013)",
+   "title": "念顏色、不念字：Stroop 色字挑戰是什麼？在家 1 分鐘玩法",
+   "impr": null,
+   "clicks": null,
+   "debate": "skipped (time; 3 citations checked against original papers: Stroop 1935 Exp.2 63.3 s → 110.3 s, +74%, n=100)"
   }
  ],
  "numbers": [
@@ -529,6 +579,44 @@
     "views": 14,
     "replies": 0
    }
+  },
+  {
+   "date": "2026-12-20",
+   "visitors_today": 1,
+   "visitors_7d_avg": 2,
+   "from_youtube_7d": 2,
+   "from_invite_7d": 0,
+   "light": "green",
+   "yt_subs": 2,
+   "views": {
+    "Xs15mjXjqQc": 991,
+    "rQZWOSLyvIY": 19,
+    "mlqXdrbz1UU": 1208,
+    "rmguXERDxfM": 235,
+    "r8J1SddB9DU": 1237,
+    "CokNTxpbPg8": 1235,
+    "yNEmmbawHj0": 1191,
+    "J6ktsqOcRqI": 314
+   },
+   "firestore_reads_24h": null,
+   "firestore_note": "內建瀏覽器 Firebase 主控台顯示『建立資料庫』畫面，沒讀到用量",
+   "rtdb_peak_connections": null,
+   "form_responses_total": 3,
+   "form_new": 0,
+   "form_note": "新增 1 則是我們的 [TEST] 每週測試",
+   "board_players": 7,
+   "board_note": "新真實玩家 小朋友 #Q7G2（擊碎 22.3 秒）",
+   "threads_followers": 0,
+   "threads_yesterday": {
+    "views": 0,
+    "likes": 0,
+    "replies": 0
+   },
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": 8,
+    "replies": 0
+   }
   }
  ],
  "search_checks": [
@@ -590,6 +678,16 @@
   {
    "date": "2026-12-19",
    "q": "screens video games kids focus study 8,324 children social media",
+   "found": false
+  },
+  {
+   "date": "2026-12-20",
+   "q": "voice-beast.github.io count to a million kids focus",
+   "found": false
+  },
+  {
+   "date": "2026-12-20",
+   "q": "倒著數 20 到 1 10 秒 親子專注挑戰",
    "found": false
   }
  ],
@@ -679,6 +777,19 @@
    "deep_test": "7b 手機一個畫面不捲動：iPhone SE 568/568、iPhone 13 664/664、Pixel 7 839/839 OK",
    "form_test": "not sent (weekly; Sunday)",
    "issue": "無新 bug。測試方法注意：多人房要先按開始鍵（begin），直接設 running 會讓結束畫面時間從 0 算起（不是遊戲 bug）"
+  },
+  {
+   "date": "2026-12-20",
+   "site": "v16 → v17 上線後在真站再驗",
+   "mode1_kid_builtin": "38 → world #1 OK（內建瀏覽器大人 Google 登入仍失效）",
+   "mode1_adult_signed": "沒做：等創辦人在內建瀏覽器重新登入",
+   "smash_kid_anon": "16.2 s, 9 correct → smash board #3 OK (Chrome)",
+   "world_board_read": "OK 7 rows",
+   "room7_two_browsers": "?room=7 兩個瀏覽器在線 2 OK；9 → 2/2 同時、前進到 10；離開後在線 1",
+   "form_test": "[TEST] weekly form check 2026-12-20 v16 → 送出成功；表單回應頁 3 則，[TEST] 已收到",
+   "deep_test": "7b 世界排行榜：發現數最遠榜列出 0 分的玩家（只玩擊碎的人）、擊碎結束畫面沒有全世界名次 → v17 修",
+   "issue": "已修（v17）",
+   "v17_live": "SHA-256 與本機一致；擊碎 13.1 秒結束畫面顯示「全世界第 4 名」；數最遠榜 5 列、不再列出 0 分 OK"
   }
  ],
  "threads": [
@@ -712,6 +823,12 @@
    "id": "17891768169690570",
    "topic": "count backwards 20→1 in 10 s",
    "text": "倒著數：從 20 數回 1 … 留 1（做到了）或 2（差一點）"
+  },
+  {
+   "d": "2026-12-20",
+   "id": "18061082924584519",
+   "topic": "Stroop color-word (1935, +74%)",
+   "text": "念顏色、不念字… 1935 年…慢了 74%… 留 1（孩子）或 2（大人）"
   }
  ],
  "runs": [
@@ -872,6 +989,36 @@
    ],
    "failed": [],
    "note": "晚上那趟延遲到 12/20 約 07:05 台北才啟動；12/19 中午 failed 為空，只做 X 互動。回 2 則（Alice Keeler 數感分組、Privi 孩子不想運動，附 WHO 5–17 歲每天平均 60 分鐘）；4 組搜尋其餘是政治或數學教法爭論，跳過。沒人回我們、無限制提示；12/19 貼文 5 次瀏覽。"
+  },
+  {
+   "d": "2026-12-20",
+   "slot": "noon",
+   "done": [
+    "1",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "1b",
+    "12a",
+    "999"
+   ],
+   "failed": [
+    {
+     "step": "4",
+     "why": "Beast Philanthropy O6wTcrhkw4o 按送出後一直轉圈、重新整理看不到留言（可能沒送出或被保留），為免重複不重試；第 2 則沒留"
+    },
+    {
+     "step": "5",
+     "why": "Firebase 用量頁在內建瀏覽器顯示『建立資料庫』畫面，沒讀到讀寫量"
+    }
+   ],
+   "note": "本趟 12:02 啟動。v17 上線並真站驗證。Shorts ① _EuMD6W1WJo Stroop 12:19 公開＋Full Speed Ahead ② 6O2JCx2nOBA 排程 13:30＋Micro Fire（晚上確認已公開）。影片學到：12/19『看到什麼念什麼、越來越快』991 vs『倒著數』19。週報信草稿已存（回在 12/13 同一串，未寄）。手機尺寸一局截圖已附。X 打字時焦點不在框內觸發快捷鍵（開了空白新貼文與轉推選單），已關掉、確認 0 轉推 0 讚。最強模型：無必修；『by a kid』只是裝置選小孩模式；明天補讀 Firebase 用量。"
   }
  ],
  "x": [
@@ -886,6 +1033,13 @@
    "text": "Focus challenge: count BACKWARDS from 20 to 1, out loud, in 10 seconds. No skipping. …",
    "url": "https://x.com/ape20110425/status/2134097013394505769",
    "self_reply": "game URL"
+  },
+  {
+   "d": "2026-12-20",
+   "text": "Week 1 on the Voice Beast world board (anonymous codes only): Farthest count by a real player: 30 / Longest Smash run by a kid: 22.3 seconds …",
+   "url": "https://x.com/ape20110425/status/2134506068193755394",
+   "self_reply": "game URL",
+   "note": "週日里程碑；排除我們自己的測試代碼（OKZ2、LZ33、CJA3、TEST 測試員）與無法確認的 DU52"
   }
  ],
  "x_replies": [
