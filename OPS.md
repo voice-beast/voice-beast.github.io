@@ -63,7 +63,8 @@
 - **MrBeast 留言送出轉圈**（12/20）：Beast Philanthropy「Rescuing Child Slaves in Africa」按送出後一直轉圈、重新整理看不到；晚上用「最新」排序確認，有就記 confirmed，沒有也不要在同一支重留。Chrome 的 YouTube 身分會被別的排程切成 OpsProof，留言前一定看留言框頭像是 VB。
 - **X 打字前先點進輸入框**（12/20）：焦點不在框內時打字會觸發 X 快捷鍵（n 開新貼文、t 轉推選單）；打字前用 activeElement 確認是 textarea。
 - **影片學到**（12/20）：12/19「看到什麼念什麼、越來越快」991 vs「倒著數 20→1」19 → 『越來越快、跟得上嗎』與『N 秒內做得到嗎（往上數）』最強；倒著數不再做。
-- **Firebase 用量頁**（12/20）：內建瀏覽器打開 Firestore 用量顯示「建立資料庫」畫面，可能是帳號不同；改用 Chrome（bin@flowchaintech.com）試。
+- **Firebase 用量頁**（12/20 晚確認）：內建瀏覽器會顯示「建立資料庫」；改用 Chrome 開 console.firebase.google.com/project/voice-beast/firestore/databases/-default-/usage 與 /database/usage 就讀得到。
+- **YouTube 留言身分**（12/20 晚）：Chrome 的 YouTube 可能停在「台灣電夠嗎 Power Go」；留言前先看留言框頭像 alt，不是 Voice Beast 專注聲 就到 youtube.com/channel_switcher 切換。
 - **試玩員方法**（12/19）：多人房測試要先按開始鍵再 feed；直接設 running=true 會讓結束畫面時間從 0 算起（測試假象，不是 bug）。
 - **影片 V7**（12/19 起）：每天 2 支不同主題、各自音樂、隔 1 小時；長片暫停。12/18 對照：單人挑戰「10 秒數到 30」1,019 vs 中英賽跑 240 → 單人「N 秒內做得到嗎」挑戰最強。
 - **內建瀏覽器的遊戲大人登入失效**（12/18）：內建瀏覽器打開遊戲顯示「Google 登入」，TEST 測試員那一局做不了，要創辦人在內建瀏覽器重新登入（Google 授權留給創辦人）。
