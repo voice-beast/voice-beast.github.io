@@ -492,6 +492,15 @@ def T17(b):
     rec('T17 anonymous names follow the viewer language (v16)', ok, f"{en} {zh}")
     c.close()
 
+def T18(b):
+    # v17 擊碎結束畫面有「全世界第幾名」的位置（離線時顯示連不上）
+    c = Ctx(b, 390, 844, label='T18'); p = c.page
+    c.start('zh', 'kid', 2)
+    wait_end(p, timeout=12000)
+    has = p.evaluate("()=>!!document.querySelector('#m1res .rank')")
+    rec('T18 smash end screen has a world-rank slot (v17)', has and not c.perrs, str(has))
+    c.close()
+
 def T12(b):
     # v7 模式三：開啟即時大廳 #soon、100 個房間按鈕、390 寬不橫向溢出、沒有 pageerror
     c = Ctx(b, 390, 844, label='T12'); p = c.page
@@ -516,7 +525,7 @@ def T12(b):
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]:
             try:
                 fn(b)
             except Exception as e:
