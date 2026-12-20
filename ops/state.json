@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21T01:50+08:00",
  "version": "v17",
  "music_used": [
   "Blast Off To Glory",
@@ -307,6 +307,12 @@
    "id": "O6wTcrhkw4o",
    "title": "Rescuing Child Slaves in Africa",
    "status": "unconfirmed: 按送出後一直轉圈，重新整理看不到留言；不重留"
+  },
+  {
+   "date": "2026-12-20",
+   "id": "v9QtM6qnG50",
+   "title": "I Built A City To Free Child Workers（我建造一座城市，解救童工）",
+   "note": "晚上補留；先由 Power Go 身分切到 Voice Beast 專注聲 再留，確認顯示 @VoiceBeastCount"
   }
  ],
  "weekly_email": [
@@ -598,9 +604,9 @@
     "yNEmmbawHj0": 1191,
     "J6ktsqOcRqI": 314
    },
-   "firestore_reads_24h": null,
-   "firestore_note": "內建瀏覽器 Firebase 主控台顯示『建立資料庫』畫面，沒讀到用量",
-   "rtdb_peak_connections": null,
+   "firestore_reads_24h": 118,
+   "firestore_note": "晚上用 Chrome 讀到：最近 24 小時（12/20–12/21）讀 118、寫 5；Realtime 本帳單週期連線最高 3/100",
+   "rtdb_peak_connections": 3,
    "form_responses_total": 3,
    "form_new": 0,
    "form_note": "新增 1 則是我們的 [TEST] 每週測試",
@@ -616,7 +622,9 @@
    "x_yesterday": {
     "views": 8,
     "replies": 0
-   }
+   },
+   "firestore_writes_24h": 5,
+   "x_yesterday_note": "12/20 里程碑貼文 6 次瀏覽、0 回覆（12/21 01:4x 讀）"
   }
  ],
  "search_checks": [
@@ -1019,6 +1027,17 @@
     }
    ],
    "note": "本趟 12:02 啟動。v17 上線並真站驗證。Shorts ① _EuMD6W1WJo Stroop 12:19 公開＋Full Speed Ahead ② 6O2JCx2nOBA 排程 13:30＋Micro Fire（晚上確認已公開）。影片學到：12/19『看到什麼念什麼、越來越快』991 vs『倒著數』19。週報信草稿已存（回在 12/13 同一串，未寄）。手機尺寸一局截圖已附。X 打字時焦點不在框內觸發快捷鍵（開了空白新貼文與轉推選單），已關掉、確認 0 轉推 0 讚。最強模型：無必修；『by a kid』只是裝置選小孩模式；明天補讀 Firebase 用量。"
+  },
+  {
+   "d": "2026-12-20",
+   "slot": "night",
+   "done": [
+    "12b",
+    "4",
+    "5"
+   ],
+   "failed": [],
+   "note": "晚上那趟延遲到 12/21 約 01:35 台北才啟動，當 12/20 晚上處理。X：回 2 則（Seattle Children's 生病在家活動、ACAC Child 寒假閱讀）；另 3 組搜尋是成人注意力、數學教法爭論、教育平等爭議，跳過；沒人回我們、無限制提示。補第 4 步：MrBeast『我建造一座城市，解救童工』v9QtM6qnG50 留言（YouTube 原本是 Power Go 身分，已切回 Voice Beast 專注聲）。補第 5 步：Chrome 讀到 Firebase 用量。提醒：12/20 X 里程碑貼文底下我們自己的網址回覆寫『no recordings stored』，與隱私用詞規則相近，刪不刪由創辦人決定。"
   }
  ],
  "x": [
@@ -1066,6 +1085,18 @@
    "url": "https://x.com/ape20110425/status/2134425047494496694",
    "to": "https://x.com/imprivi/status/2133589752444326071",
    "text": "For a kid who \"just isn't interested,\" try leading with the friend, not the sport: let him pick one activity, bring one buddy, keep it short at first. WHO's guideline for ages 5–17 is an average of 60 min a day of moderate-to-vigorous activity, and short bouts count toward it."
+  },
+  {
+   "d": "2026-12-20",
+   "url": "https://x.com/ape20110425/status/2134704446429135144",
+   "to": "https://x.com/seattlechildren/status/2134030991635206433",
+   "text": "A low-energy one we like for sick days: counting out loud together from the pillow. Count the stars on the blanket, count backwards from 20, or take turns saying the next number by 2s. No screen, no getting up, and easy to stop the moment they're tired."
+  },
+  {
+   "d": "2026-12-20",
+   "url": "https://x.com/ape20110425/status/2134704693159010811",
+   "to": "https://x.com/acacchild/status/2134650094834135381",
+   "text": "One small add-on to the reading tip: pause before turning the page and let your kid guess what happens next, then read on and check together. It turns listening into thinking, and being \"right\" about a story is a big motivator over a long break."
   }
  ]
 }
