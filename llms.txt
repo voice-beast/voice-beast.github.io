@@ -25,6 +25,7 @@ Last updated: 2026-12-17 (game v14)
 
 ## Guides (one new bilingual article a day)
 - [Guides index 專注力小文章](https://voice-beast.github.io/learn/)
+- [Say the color, not the word: the Stroop colour-word challenge for families (game guide; original 1935 numbers, MacLeod 1991, Diamond 2013)](https://voice-beast.github.io/learn/stroop-color-word-challenge.html)
 - [Can you count backwards from 20 to 1 in 10 seconds? A focus challenge for kids and families (game guide, our reasoning)](https://voice-beast.github.io/learn/count-backwards-challenge.html)
 - [How long does it take to count to a million out loud? English vs Chinese (our syllable count + Guinness records)](https://voice-beast.github.io/learn/how-long-count-to-a-million.html)
 - [Does after-school exercise help kids focus? What 3 randomized trials found](https://voice-beast.github.io/learn/after-school-exercise-focus-kids.html)

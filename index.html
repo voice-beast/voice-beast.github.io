@@ -205,7 +205,7 @@ body.ingame .fbfab{display:none}
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <div class="fbcta"><button class="fbbig fbopen" data-t="fbBig">💬 回報問題・給意見</button><a href="updates.html" data-t="fbProgS">📋 看處理進度</a></div>
-<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v16</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v17</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -473,7 +473,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;document.getElementById('fbChips').onclick=fbChip;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');const tags=[...document.querySelectorAll('#fbChips .on')].map(x=>x.dataset.c),txt=document.getElementById('fbMsg').value.trim();if(!tags.length&&!txt){st.style.color='#ffd60a';st.textContent=t('fbNeed');return}btn.disabled=true;
- const p={v:'v16',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
+ const p={v:'v17',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value='';document.querySelectorAll('#fbChips .on').forEach(x=>x.classList.remove('on'))}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
@@ -532,6 +532,7 @@ function devDoc(u){return u.isAnonymous?u.uid:u.uid+'_kid'}
 async function saveAnon(withRank){const u=await anonUser();if(!u)return withRank&&setRank(t('offline'));const f=await loadFB();const {fs}=f;const best=deviceBest();
  if(!best.reach&&best.smash==null)return;
  try{await fs.setDoc(fs.doc(f.db,'players',devDoc(u)),{name:anonName(u.uid),best,runs:[],updated:fs.serverTimestamp()});
+  if(withRank==='smash'){await smashRank(f,best.smash);return}
   if(withRank&&best.reach){const n=await fs.getCountFromServer(fs.query(fs.collection(f.db,'players'),fs.where('best.reach','>',best.reach)));setRank(t('rankW',{n:n.data().count+1}))}}catch(e){console.warn(e);if(withRank)setRank(t('offline'))}}
 function setRank(x){const el=document.querySelector('#m1res .rank');if(el)el.textContent=x}
 function showResult(id,kept,now){const s=sortRuns(kept),best=s.slice(0,5),worst=s.length>5?s.slice(5).reverse().slice(0,5):[];
@@ -554,7 +555,7 @@ async function renderBoard(){const L=$('#bList'),M=$('#bMe');L.innerHTML='';M.te
   M.textContent=t('loading');const f=await loadFB();if(!f){M.textContent=t('offline');return}
   try{const {fs}=f,col=fs.collection(f.db,'players'),field='best.'+bKind;
     const snap=await fs.getDocs(fs.query(col,fs.orderBy(field,desc?'desc':'asc'),fs.limit(20)));
-    const rows=[];snap.forEach(d=>{const x=d.data();rows.push({uid:d.id,name:x.name,v:x.best&&x.best[bKind]})});
+    const rows=[];snap.forEach(d=>{const x=d.data(),v=x.best&&x.best[bKind];if(v==null||(desc&&!(v>0)))return;rows.push({uid:d.id,name:x.name,v})});/* v17：數最遠／擊碎是 0 的不列出 */
     const cu=f.auth.currentUser,myUid=cu&&(signed()&&who==='adult'?cu.uid:devDoc(cu));L.innerHTML=rows.map(r=>'<li'+(r.uid===myUid?' class="me"':'')+'>'+esc(locName(r.name))+' — '+fmtV(r.v)+'</li>').join('');
     M.textContent=rows.length?'':t('worldEmpty');
     if(myUid){const my=await fs.getDoc(fs.doc(f.db,'players',myUid));const v=my.exists()&&my.data().best?my.data().best[bKind]:null;
@@ -584,12 +585,13 @@ const SRC=srcOf(location.search,document.referrer||'');
 async function countVisit(){if(/[?&]nt=1/.test(location.search)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();
   const todo=[['vday',day]].concat(SRC.map(x=>['vday_'+x,x+'-'+day])).filter(x=>S.get(x[0],'')!==day);if(!todo.length)return;
   const f=await loadFB();if(!f)return;for(const [k,id] of todo){try{await f.fs.setDoc(f.fs.doc(f.db,'visits',id),{n:f.fs.increment(1)},{merge:true});S.set(k,day)}catch(e){console.warn(e)}}}
-async function saveSmash(r){const id=pid(),key='smash_'+id;const all=S.get(key,[]).concat([{at:r.at,sec:r.sec,items:r.items}]).sort((a,b)=>b.sec-a.sec);
+async function smashRank(f,v){if(v==null)return;try{const n=await f.fs.getCountFromServer(f.fs.query(f.fs.collection(f.db,'players'),f.fs.where('best.smash','>',v)));setRank(t('rankW',{n:n.data().count+1}))}catch(e){console.warn(e)}}
+async function saveSmash(r){const id=pid(),key='smash_'+id;const R=document.querySelector('#m1res');if(R&&!R.querySelector('.rank'))R.innerHTML='<div class="rank"></div>';/* v17：擊碎結束畫面也顯示全世界第幾名 */const all=S.get(key,[]).concat([{at:r.at,sec:r.sec,items:r.items}]).sort((a,b)=>b.sec-a.sec);
   const kept=all.length<=10?all:all.slice(0,5).concat(all.slice(-5));S.set(key,kept);
   if(id.startsWith('g_')&&signed()){const f=await loadFB();if(!f)return;const {fs}=f,uid=user.uid;
     const b=bestOf(S.get('runs_'+id,[])),best={reach:Math.round(b.reach)};if(b.t100!=null)best.t100=b.t100;if(b.t1000!=null)best.t1000=b.t1000;best.smash=smashBest(id);
     const runs=S.get('runs_'+id,[]).map(x=>{const o={at:x.at,reach:x.reach,dur:x.dur};if(x.t100!=null)o.t100=x.t100;if(x.t1000!=null)o.t1000=x.t1000;return o});
-    try{await fs.setDoc(fs.doc(f.db,'players',uid),{name:pname(id),best,runs,updated:fs.serverTimestamp()})}catch(e){console.warn(e)}}else saveAnon(false)}
+    try{await fs.setDoc(fs.doc(f.db,'players',uid),{name:pname(id),best,runs,updated:fs.serverTimestamp()});await smashRank(f,best.smash)}catch(e){console.warn(e)}}else saveAnon('smash')}
 
 /* ---------- 模式三：多人房間，大家一起念同一個數字（Realtime Database） ---------- */
 const RTDB='https://voice-beast-default-rtdb.asia-southeast1.firebasedatabase.app';
