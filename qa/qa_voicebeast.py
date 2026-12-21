@@ -228,13 +228,13 @@ def T5(b):
         c.page.locator('#home2').evaluate('el => el.click()')
         wait_home(c.page)
         c.page.click('#boardBtn:visible, #boardBtn2:visible')
-        c.page.click('#bKind button[data-k="smash"]')
+        c.page.click('#bMode button[data-g="smash"]'); c.page.click('#bKind button[data-k="smash"]')
         c.page.wait_for_timeout(300)
-        tabs = c.page.evaluate("()=>[...document.querySelectorAll('#bScope button')].map(b=>b.dataset.s)")
+        tabs = c.page.evaluate("()=>[...document.querySelectorAll('#bMode button')].map(b=>b.dataset.g)")
         me = c.page.inner_text('#bMe').strip()
-        rec('T5e v11 board is world-only (no family tab) and smash tab opens', tabs == ['world'] and len(me) > 0, f"tabs={tabs} bMe='{me[:60]}'")
+        rec('T5e v20 board has three mode tabs and smash tab opens', tabs == ['count','sprint','smash'] and len(me) > 0, f"tabs={tabs} bMe='{me[:60]}'")
     except Exception as e:
-        rec('T5e v11 board is world-only (no family tab) and smash tab opens', False, f"error: {e}")
+        rec('T5e v20 board has three mode tabs and smash tab opens', False, f"error: {e}")
     c.close()
     # 5f 麥克風被拒絕：擊碎不開鍵盤，改顯示「要用麥克風」的提示
     c = Ctx(b, label='T5f'); c.start('en', 'adult', 2)
