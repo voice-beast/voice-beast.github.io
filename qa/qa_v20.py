@@ -74,4 +74,22 @@ with sync_playwright() as pw:
     ok('too fast not stored',p.evaluate("()=>!localStorage.getItem('vb_x_p1')") and '沒有算進' in p.inner_text('#m1res'),p.inner_text('#m1res'))
     p=new();p.click('.chip[data-s="sp20"]');p.click('#startBtn');p.wait_for_timeout(100);p.evaluate("()=>window.__recs.at(-1).onspeechstart()");p.wait_for_timeout(2300);feed(p,' '.join(str(i) for i in range(1,21)));p.wait_for_timeout(600)
     ok('timed from voice start',p.evaluate("()=>{const x=JSON.parse(localStorage.getItem('vb_x_p1'));return x&&x.sp20>=2.2&&x.sp20<3}"),p.inner_text('#endScore'))
+    # v21 念顏色不念字
+    WD={'zh':{'red':'紅','blue':'藍','green':'綠','yellow':'黃'},'en':{'red':'red','blue':'blue','green':'green','yellow':'yellow'}}
+    HX={'red':'rgb(255, 90, 82)','blue':'rgb(88, 166, 255)','green':'rgb(53, 224, 127)','yellow':'rgb(255, 225, 77)'}
+    for lang in ['zh','en']:
+        p=new(lang=lang);p.goto(URL+'?l=st');p.wait_for_timeout(300);hint=p.inner_text('#hint');p.click('#startBtn');p.wait_for_timeout(100);good=0
+        for i in range(12):
+            st=p.evaluate("()=>({e:__vb.state().exp,w:document.querySelector('#bn').textContent.toLowerCase(),c:getComputedStyle(document.querySelector('#bn')).color,n:__vb.state().count})")
+            if i%2==0: feed(p,st['w']);p.wait_for_timeout(40);wrongok=p.evaluate("()=>__vb.state().count")==st['n']
+            good+=st['c']==HX[st['e']] and st['w']!=WD[lang][st['e']] and wrongok
+            feed(p,WD[lang][st['e']]);p.wait_for_timeout(40)
+        ok('stroop '+lang,good==12 and p.evaluate("()=>__vb.state().count")==12,hint);p.screenshot(path='/tmp/v20_st_'+lang+'.png')
+        p.evaluate("()=>{__vb.state().deadline=Date.now()-1}");p.wait_for_timeout(700)
+        ok('stroop end '+lang,p.evaluate("()=>JSON.parse(localStorage.getItem('vb_x_p1')).st>0"),p.inner_text('#eHeard'));p.click('#again');ok('again keeps stroop',p.evaluate("()=>document.querySelector('#brick').classList.contains('st')"))
+        p.click('#quit');p.click('.chip[data-s="sm"]');ok('plain smash resets look',p.evaluate("()=>!document.querySelector('#brick').classList.contains('st')&&document.querySelector('#bn').style.color===''"));ok('no errors',not p.errs,str(p.errs))
+    # 首頁在各尺寸一個畫面
+    for w,h in [(390,700),(360,640),(390,844),(627,560),(800,600),(1024,768),(1280,720),(1366,768),(1920,994),(844,390),(740,360)]:
+      for lang in ['zh','en']:
+        p=new(w,h,lang=lang);r=p.evaluate("()=>{const h=document.querySelector('#home');return [h.scrollHeight,h.clientHeight,[...h.querySelectorAll('.chip,.mode,h1')].every(e=>{const r=e.getBoundingClientRect();return r.bottom<=innerHeight+1&&r.right<=innerWidth+1&&r.top>=-1})]}");ok(f'home fit {w}x{h} {lang}',r[0]<=r[1]+1 and r[2],str(r));p.context.close()
     b.close()
