@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:45+08:00",
+ "updated": "2026-12-22",
  "version": "v18",
  "music_used": [
   "Blast Off To Glory",
@@ -1248,6 +1248,15 @@
     }
    ],
    "note": "v18 上線（首頁頁尾連 8 篇、文章互連、QA 66 項）。SEO 救援：8 篇全未編入，送索引 7 篇（配額滿，exercise-focus-kids 明天），sitemap 重送，改 2 篇標題，IndexNow 10 網址。v19 隱私版單機預覽 artifact https://claude.ai/artifact/MbV2sfuk5eiZVyYqgU1Dd8 等創辦人確認。Shorts ① Ao1g03Xx3RY 背景 E ＋Spider Juice ② Q9fdhDeXoyc 背景 D 排程 13:30＋Engine Fire。YouTube 說明欄可點連結需一次性驗證（等創辦人）。"
+  },
+  {
+   "d": "2026-12-21",
+   "slot": "night",
+   "done": [
+    "12b"
+   ],
+   "failed": [],
+   "note": "晚上那趟延遲到 12/22 約 05:50 台北才啟動，當 12/21 晚上處理（12/22 中午那趟照常全跑）。12/21 中午 failed 只有『不硬寫文章』與『直播主信等創辦人』，皆不需補。X：回 2 則（Homeschooldad 心算找零往上數、NPSC Jamaica 寒假螢幕時間）；第 1 組另一則是州議會螢幕法案（政策議題）跳過。沒人回我們、無限制提示；12/21 貼文 2 次瀏覽、追蹤者 1。"
   }
  ],
  "x": [
@@ -1313,6 +1322,18 @@
    "url": "https://x.com/ape20110425/status/2134704693159010811",
    "to": "https://x.com/acacchild/status/2134650094834135381",
    "text": "One small add-on to the reading tip: pause before turning the page and let your kid guess what happens next, then read on and check together. It turns listening into thinking, and being \"right\" about a story is a big motivator over a long break."
+  },
+  {
+   "d": "2026-12-21",
+   "url": "https://x.com/ape20110425/status/2135131068449902846",
+   "to": "https://x.com/Homeschooldad/status/2134706753975808124",
+   "text": "A warm-up that builds the same skill before money: have them count up out loud from any number to the next ten, then the next hundred (47, 50, 100). Once \"how far to the round number\" is automatic, counting change back feels easy."
+  },
+  {
+   "d": "2026-12-21",
+   "url": "https://x.com/ape20110425/status/2135131386986234034",
+   "to": "https://x.com/NPSCJamaica/status/2135091668198055995",
+   "text": "One thing that makes the agreed stop time stick: let your child set the timer themselves, then plan a 2-minute \"landing\" activity for right after, like counting out loud while they put the tablet away or a quick stretch. Stopping is easier when there's something to go to."
   }
  ],
  "bgtest": [
