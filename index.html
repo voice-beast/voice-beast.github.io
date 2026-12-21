@@ -73,6 +73,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .foot{margin-top:auto;font-size:11.5px;color:var(--dim);text-align:center;line-height:1.5;max-width:560px}
 .foot a{color:var(--dim)}
 .foot .ver{opacity:.5;margin-left:8px}
+.foot details.arts{display:inline}.foot details.arts summary{display:inline;cursor:pointer;list-style:none}.foot details.arts summary::-webkit-details-marker{display:none}.foot .artlist{position:fixed;left:50%;bottom:44px;transform:translateX(-50%);width:min(92vw,520px);max-height:60vh;overflow:auto;background:#111;border:1px solid #333;border-radius:12px;padding:10px 14px;text-align:left;z-index:50}.foot .artlist a{display:block;padding:6px 0;color:#ddd;text-decoration:none;border-bottom:1px solid #222}
 /* 遊戲 */
 .bar{width:min(640px,100%);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
 .x{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.3);font-size:18px}
@@ -205,7 +206,7 @@ body.ingame .fbfab{display:none}
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <div class="fbcta"><button class="fbbig fbopen" data-t="fbBig">💬 回報問題・給意見</button><a href="updates.html" data-t="fbProgS">📋 看處理進度</a></div>
-<div class="foot"><span data-t="noRec">不存任何錄音</span>・<a href="learn/" data-t="learnL">專注力小文章</a>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v17</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<details class="arts"><summary><a href="learn/" data-t="learnL">專注力小文章</a> ▾</summary><nav class="artlist"><a href="learn/stroop-color-word-challenge.html" title="Say the color, not the word: the Stroop challenge, with the original 1935 numbers">念顏色、不念字：Stroop 色字挑戰是什麼？在家 1 分鐘玩法</a><a href="learn/count-backwards-challenge.html" title="Can you count backwards from 20 to 1 in 10 seconds? A focus challenge">倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰</a><a href="learn/how-long-count-to-a-million.html" title="How long does it take to count to a million out loud? English vs Chinese">數到 100 萬要多久？中文和英文誰比較快</a><a href="learn/after-school-exercise-focus-kids.html" title="Does after-school exercise help kids focus? What 3 randomized trials found">放學後讓孩子運動，真的會更專心嗎？3 個隨機實驗的數據</a><a href="learn/social-media-focus-kids.html" title="Social media, video games or TV: which is linked to kids losing focus? A 4-year study of 8,324 children">滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究</a><a href="learn/active-breaks-focus-kids.html" title="Do active breaks help kids focus in class? 3 reviews and 1 classroom experiment">上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗</a><a href="learn/screens-focus-kids.html" title="Do screens and video games hurt kids' attention? What 5 studies say about games, social media and TV">打電動會影響小孩專注力嗎？5 份研究看電玩、社群、電視的差別</a><a href="learn/exercise-focus-kids.html" title="Does exercise improve children's attention? What 3 meta-analyses found">兒童運動能提升專注力嗎？3 份整合分析的答案與數據</a></nav></details>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v18</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -473,7 +474,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;document.getElementById('fbChips').onclick=fbChip;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');const tags=[...document.querySelectorAll('#fbChips .on')].map(x=>x.dataset.c),txt=document.getElementById('fbMsg').value.trim();if(!tags.length&&!txt){st.style.color='#ffd60a';st.textContent=t('fbNeed');return}btn.disabled=true;
- const p={v:'v17',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
+ const p={v:'v18',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value='';document.querySelectorAll('#fbChips .on').forEach(x=>x.classList.remove('on'))}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
