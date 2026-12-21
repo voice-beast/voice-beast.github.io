@@ -184,6 +184,30 @@ body.ingame .fbfab{display:none}
 .fbbig{padding:12px 22px;border-radius:99px;background:#ff3d5a;color:#fff;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(255,61,90,.4)}
 .fbcta a{font-size:13px;color:#9fe8ff;font-weight:700;text-decoration:none}
 @media(max-width:560px){.foot{padding:0!important;text-align:center!important}.fbbig{padding:11px 20px;font-size:14px}}
+.modes .chip.livec{border-color:#ff3d5a;color:#ffd3da}
+.lgsteps{display:flex;gap:10px;list-style:none;padding:0}.lgsteps li{flex:1;min-width:92px;padding:12px 8px;border-radius:14px;background:rgba(0,0,0,.28)}.lgsteps i{display:block;font-style:normal;font-size:30px}.lgsteps b{font-size:14px}
+.lgform{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.lgform input{width:128px;font:900 28px Inter;text-align:center;letter-spacing:.12em;padding:7px;border-radius:12px;border:2px solid var(--ok);background:#0d2a2e;color:#fff}
+.lbar{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center;justify-content:center;font-weight:800;font-size:14px}.lbar .lv{color:#ff6b81}.lbar em{font-style:normal;color:#ffd60a}.lbar p{flex-basis:100%;text-align:center;font-size:15px;color:#7be0b5}
+#lhost.screen{overflow:hidden;padding:max(10px,env(safe-area-inset-top)) 14px 10px;gap:8px;background:radial-gradient(circle at 35% 45%,rgba(255,61,90,.16),transparent 55%)}
+.lhtop{display:flex;align-items:center;gap:clamp(8px,1.6vw,20px);width:100%;font-size:clamp(15px,2.4vmin + 4px,30px);white-space:nowrap}
+.lhlive{display:flex;align-items:center;gap:6px;background:#e0183a;color:#fff;border-radius:8px;padding:3px 10px;font-family:Inter;font-weight:900}.lhlive i{width:9px;height:9px;border-radius:9px;background:#fff;animation:lhb 1.2s infinite}@keyframes lhb{50%{opacity:.25}}
+.lhprog{position:relative;flex:1;height:12px;border-radius:99px;background:rgba(0,0,0,.4)}.lhprog i{position:absolute;inset:0 auto 0 0;width:0;border-radius:99px;background:var(--hit);transition:width .3s}.lhprog u{position:absolute;top:50%;left:0;transform:translate(-50%,-62%) scaleX(-1);text-decoration:none;font-size:1.25em;transition:left .3s}
+.lhmain{flex:1;min-height:0;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(190px,25vw,400px);gap:14px}
+.lhstage{position:relative;min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.6vh,18px)}
+.lhcap{font-weight:900;font-size:clamp(15px,3vmin,32px);text-align:center;min-height:1.3em}
+.lhbrick{width:min(100%,1400px);flex:0 1 46vh;min-height:90px;display:grid;place-items:center;border-radius:26px;background:var(--hit);color:#1b1a12;box-shadow:inset 0 -14px 0 rgba(0,0,0,.2),0 0 80px rgba(255,214,10,.35)}.lhbrick.hit{animation:lhh .28s}@keyframes lhh{40%{transform:scale(.94)}}
+.lhbrick div{font-size:min(36vh,24vw);line-height:.95}.lhbrick.t div{font-size:min(24vh,14vw)}
+.lhmeter{position:relative;width:min(100%,1400px);height:clamp(30px,6vh,54px);border-radius:14px;background:rgba(0,0,0,.4);overflow:hidden;display:grid;place-items:center;flex:none}.lhmeter i{position:absolute;inset:0 auto 0 0;width:0;background:#1f9d6b;transition:width .25s}.lhmeter b{position:relative;font-size:clamp(16px,3.2vh,30px)}
+.lhtop3{list-style:none;display:flex;gap:10px;justify-content:center;padding:0;min-height:clamp(30px,5.4vh,50px);flex:none}.lhtop3 li{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border-radius:99px;padding:3px 14px;font:900 clamp(14px,2.6vh,26px) Inter,"Noto Sans TC",sans-serif}
+.lhjoin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:0;background:rgba(0,0,0,.3);border-radius:22px;padding:12px}.lhjoin #lhQr{background:#fff;border-radius:14px;padding:4%;width:min(100%,46vh);aspect-ratio:1}.lhjoin svg{width:100%;height:100%;display:block}.lhjoin b{display:block;font-size:clamp(38px,6.4vw,96px);line-height:1;color:var(--hit);letter-spacing:.05em}.lhjoin span{display:block;font:800 clamp(12px,1.35vw,20px) Inter;margin-top:4px}.lhjoin small{font-size:clamp(12px,1.3vw,18px);font-weight:700;color:var(--dim)}
+.lhctl{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%}.lhctl .big{padding:9px 24px}.lhctl .ghost{padding:7px 12px;font-size:13px}.lhctl .on{background:var(--ok);color:#0b2f34}.lhctl .seg .on{background:var(--ink)}
+#lhost.view .lhctl{display:none}#lhost.go #lhSeg{display:none}#lhost:not(.go) #lhSkip{display:none}
+.lhpop{position:absolute;bottom:22%;font-size:clamp(30px,8vmin,80px);pointer-events:none;animation:lhp 1.5s ease-out forwards}@keyframes lhp{0%{opacity:0;transform:translateY(20px) scale(.4)}18%{opacity:1;transform:translateY(-10px) scale(1.15)}100%{opacity:0;transform:translateY(-46vh) rotate(var(--r))}}
+@media(orientation:portrait){.lhmain{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.lhjoin{flex-direction:row;gap:16px;padding:10px}.lhjoin #lhQr{width:clamp(104px,19vh,230px);padding:7px;flex:none}.lhjoin b{font-size:clamp(40px,13vw,110px)}.lhjoin span{font-size:clamp(12px,3.2vw,22px)}.lhjoin small{font-size:clamp(12px,3.2vw,20px)}.lhbrick div{font-size:min(26vh,34vw)}.lhbrick.t div{font-size:min(18vh,24vw)}.lhbrick{flex-basis:34vh}}
+@media(orientation:landscape) and (max-height:480px){.lhctl .ghost,.lhctl .big{padding:4px 11px;font-size:12px}.lhjoin{padding:6px;gap:4px}.lhjoin #lhQr{width:min(74%,40vh)}.lhjoin b{font-size:34px}.lhjoin small{display:none}.lhmain{gap:10px}.lhbrick{min-height:60px;border-radius:16px}.lhcap{font-size:13px}.lgate{margin-top:0;gap:8px}.lgsteps i{font-size:20px}.lgsteps li{padding:6px}}
+@media(max-width:560px){.lhtop3 li{padding:3px 9px}.lhctl{gap:5px}.lhctl .ghost{padding:6px 9px;font-size:12px}}
+#game:has(.pad.on) .brick{padding:12px 24px}#game:has(.pad.on) .brick .n{font-size:clamp(48px,14vw,92px)}#game:has(.pad.on) .queue{display:none}
+@media(prefers-reduced-motion:reduce){.lhpop,.lhbrick.hit,.lhlive i{animation:none}.lhpop{display:none}}
 </style>
 </head>
 <body>
@@ -201,7 +225,7 @@ body.ingame .fbfab{display:none}
   <div class="urow"><div class="acct" id="acct"></div><div class="seg" id="langSeg"><button data-l="zh" class="on">中文</button><button data-l="en">English</button></div><button class="trophy" id="boardBtn2" aria-label="排行榜">🏆</button></div>
   <div class="modes">
    <div class="mcard"><button class="mode" data-m="1"><span class="ic">1M</span><span><b data-t="g1">數數</b><small data-t="g1s">一個一個念，比誰數最遠</small></span><em id="m1info"></em></button>
-    <div class="chips"><button class="chip" data-s="c1" data-t="cM">100 萬</button><button class="chip mode" data-m="3" data-t="cW">🌍 全世界一起數</button><em id="m3info" hidden></em></div></div>
+    <div class="chips"><button class="chip" data-s="c1" data-t="cM">100 萬</button><button class="chip mode" data-m="3" data-t="cW">🌍 全世界一起數</button><button class="chip livec" id="liveChip" data-t="cL">🔴 直播</button><em id="m3info" hidden></em></div></div>
    <div class="mcard"><button class="mode" data-m="4"><span class="ic">⏱</span><span><b data-t="g4">衝刺</b><small data-t="g4s">限時念完，比誰最快</small></span><em id="spinfo"></em></button>
     <div class="chips"><button class="chip" data-s="sp20" data-t="sp20">8 秒 1→20</button><button class="chip" data-s="sp30" data-t="sp30">10 秒 1→30</button><button class="chip" data-s="sp40" data-t="sp40">10 秒 2,4…40</button></div></div>
    <div class="mcard"><button class="mode" data-m="2"><span class="ic">⚡</span><span><b data-t="m2">擊碎</b><small data-t="m2s">念對加時間，念錯不會輸，比誰撐最久</small></span><em id="m2info"></em></button>
@@ -209,7 +233,7 @@ body.ingame .fbfab{display:none}
   </div>
   <button class="ghost boardbtn" id="boardBtn" data-t="boardBtn">🏆 排行榜</button>
   <div class="fbcta"><button class="fbbig fbopen" data-t="fbBig">💬 回報問題・給意見</button><a href="updates.html" data-t="fbProgS">📋 看處理進度</a></div>
-<div class="foot"><span data-t="noRec">不存任何錄音</span>・<details class="arts"><summary><a href="learn/" data-t="learnL">專注力小文章</a> ▾</summary><nav class="artlist"><a href="learn/stroop-color-word-challenge.html" title="Say the color, not the word: the Stroop challenge, with the original 1935 numbers">念顏色、不念字：Stroop 色字挑戰是什麼？在家 1 分鐘玩法</a><a href="learn/count-backwards-challenge.html" title="Can you count backwards from 20 to 1 in 10 seconds? A focus challenge">倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰</a><a href="learn/how-long-count-to-a-million.html" title="How long does it take to count to a million out loud? English vs Chinese">數到 100 萬要多久？中文和英文誰比較快</a><a href="learn/after-school-exercise-focus-kids.html" title="Does after-school exercise help kids focus? What 3 randomized trials found">放學後讓孩子運動，真的會更專心嗎？3 個隨機實驗的數據</a><a href="learn/social-media-focus-kids.html" title="Social media, video games or TV: which is linked to kids losing focus? A 4-year study of 8,324 children">滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究</a><a href="learn/active-breaks-focus-kids.html" title="Do active breaks help kids focus in class? 3 reviews and 1 classroom experiment">上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗</a><a href="learn/screens-focus-kids.html" title="Do screens and video games hurt kids' attention? What 5 studies say about games, social media and TV">打電動會影響小孩專注力嗎？5 份研究看電玩、社群、電視的差別</a><a href="learn/exercise-focus-kids.html" title="Does exercise improve children's attention? What 3 meta-analyses found">兒童運動能提升專注力嗎？3 份整合分析的答案與數據</a><a href="learn/en-active-breaks-focus-kids.html" hreflang="en">Do active breaks help kids focus in class? 3 reviews and 1 classroom experiment</a><a href="learn/en-after-school-exercise-focus-kids.html" hreflang="en">Does after-school exercise help kids focus? What 3 randomized trials found</a><a href="learn/en-count-backwards-challenge.html" hreflang="en">Can you count backwards from 20 to 1 in 10 seconds? A family countdown challenge</a><a href="learn/en-exercise-focus-kids.html" hreflang="en">Does exercise improve children’s attention? What 3 meta-analyses found</a><a href="learn/en-how-long-count-to-a-million.html" hreflang="en">How long does it take to count to a million? English vs Chinese</a><a href="learn/en-screens-focus-kids.html" hreflang="en">Do screens and video games hurt kids’ attention? What 5 studies say about games, social media and TV</a><a href="learn/en-social-media-focus-kids.html" hreflang="en">Social media, video games or TV: which is linked to kids losing focus? A 4-year study of 8,324 children</a><a href="learn/en-stroop-color-word-challenge.html" hreflang="en">Say the colour, not the word: what is the Stroop challenge? A 1-minute home version</a></nav></details>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v21</span></div>
+<div class="foot"><span data-t="noRec">不存任何錄音</span>・<details class="arts"><summary><a href="learn/" data-t="learnL">專注力小文章</a> ▾</summary><nav class="artlist"><a href="learn/stroop-color-word-challenge.html" title="Say the color, not the word: the Stroop challenge, with the original 1935 numbers">念顏色、不念字：Stroop 色字挑戰是什麼？在家 1 分鐘玩法</a><a href="learn/count-backwards-challenge.html" title="Can you count backwards from 20 to 1 in 10 seconds? A focus challenge">倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰</a><a href="learn/how-long-count-to-a-million.html" title="How long does it take to count to a million out loud? English vs Chinese">數到 100 萬要多久？中文和英文誰比較快</a><a href="learn/after-school-exercise-focus-kids.html" title="Does after-school exercise help kids focus? What 3 randomized trials found">放學後讓孩子運動，真的會更專心嗎？3 個隨機實驗的數據</a><a href="learn/social-media-focus-kids.html" title="Social media, video games or TV: which is linked to kids losing focus? A 4-year study of 8,324 children">滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究</a><a href="learn/active-breaks-focus-kids.html" title="Do active breaks help kids focus in class? 3 reviews and 1 classroom experiment">上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗</a><a href="learn/screens-focus-kids.html" title="Do screens and video games hurt kids' attention? What 5 studies say about games, social media and TV">打電動會影響小孩專注力嗎？5 份研究看電玩、社群、電視的差別</a><a href="learn/exercise-focus-kids.html" title="Does exercise improve children's attention? What 3 meta-analyses found">兒童運動能提升專注力嗎？3 份整合分析的答案與數據</a><a href="learn/en-active-breaks-focus-kids.html" hreflang="en">Do active breaks help kids focus in class? 3 reviews and 1 classroom experiment</a><a href="learn/en-after-school-exercise-focus-kids.html" hreflang="en">Does after-school exercise help kids focus? What 3 randomized trials found</a><a href="learn/en-count-backwards-challenge.html" hreflang="en">Can you count backwards from 20 to 1 in 10 seconds? A family countdown challenge</a><a href="learn/en-exercise-focus-kids.html" hreflang="en">Does exercise improve children’s attention? What 3 meta-analyses found</a><a href="learn/en-how-long-count-to-a-million.html" hreflang="en">How long does it take to count to a million? English vs Chinese</a><a href="learn/en-screens-focus-kids.html" hreflang="en">Do screens and video games hurt kids’ attention? What 5 studies say about games, social media and TV</a><a href="learn/en-social-media-focus-kids.html" hreflang="en">Social media, video games or TV: which is linked to kids losing focus? A 4-year study of 8,324 children</a><a href="learn/en-stroop-color-word-challenge.html" hreflang="en">Say the colour, not the word: what is the Stroop challenge? A 1-minute home version</a></nav></details>・<a href="privacy.html" data-t="privL2">隱私與遊戲說明</a>・<span data-t="fan2">非官方粉絲作品，與 MrBeast 無關</span><span class="ver">v22</span></div>
 </section>
 
 <section class="screen" id="game">
@@ -271,6 +295,24 @@ body.ingame .fbfab{display:none}
     <button class="ghost" id="home4" data-t="home">回首頁</button>
   </div>
 </section>
+<section class="screen" id="lgate">
+  <div class="result lgate">
+    <h2>🔴 <span data-t="lvT">直播一起數</span></h2>
+    <ol class="lgsteps"><li><i>🎥</i><b data-t="lv1">開房</b></li><li><i>📱</i><b data-t="lv2">觀眾掃 QR</b></li><li><i>🎤</i><b data-t="lv3">一起念</b></li></ol>
+    <button class="big" id="lgHost" data-t="lvHost">🎥 我要開直播</button>
+    <form class="lgform" id="lgForm"><input id="lgCode" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="0000" aria-label="code"><button class="ghost invite" data-t="lvJoin">📱 輸入代號加入</button></form>
+    <div class="lobnow" id="lgMsg" aria-live="polite"></div>
+    <button class="ghost" id="lgHome" data-t="home">回首頁</button>
+  </div>
+</section>
+<section class="screen" id="lhost">
+  <div class="lhtop"><b class="lhlive"><i></i>LIVE</b><b class="num" id="lhOn">👥 0</b><div class="lhprog"><i id="lhFill"></i><u id="lhRun">🏃</u></div><b class="num" id="lhGoal">🏁 30</b><b class="num" id="lhTime">0:00</b></div>
+  <div class="lhmain">
+    <div class="lhstage" id="lhStage"><div class="lhcap" id="lhCap"></div><div class="lhbrick" id="lhBrick"><div class="num" id="lhN">1</div></div><div class="lhmeter"><i id="lhMF"></i><b class="num" id="lhM">🎤 0</b></div><ol class="lhtop3" id="lhTop"></ol></div>
+    <aside class="lhjoin"><div id="lhQr"></div><div><b class="num" id="lhCode">····</b><span>voice-beast.github.io</span><small data-t="lvScan">📱 掃 QR 一起念</small></div></aside>
+  </div>
+  <div class="lhctl"><button class="big" id="lhGo" data-t="lvGo">▶ 開始</button><div class="seg sm" id="lhSeg"><button data-g="30" class="on">30</button><button data-g="50">50</button><button data-g="100">100</button></div><button class="ghost" id="lhMic" data-t="lvMic">🎤 我也念</button><button class="ghost" id="lhSkip" data-t="lvSkip">⏭ 跳過</button><button class="ghost" id="lhLink" data-t="lvLink">🔗 觀眾連結</button><button class="ghost" id="lhObs" data-t="lvObs">OBS 連結</button><button class="ghost" id="lhFull" aria-label="fullscreen">⛶</button><button class="ghost" id="lhX" aria-label="close">✕</button></div>
+</section>
 <section class="screen" id="soon">
   <div class="result lobby">
     <h2 data-t="m3">全世界一起數</h2>
@@ -293,7 +335,10 @@ const T={zh:{g1:'數數',g1s:'一個一個念，比誰數最遠',g4:'衝刺',g4s
  say:'念出來',listen:'我在聽…',unclear:'聽不清楚，再說一次',padOn:'改用鍵盤：找到數字按下去（打錯 2 次就結束）',padErr:'打錯了，再錯 1 次就結束',wrongK:'念成 {h} 了，這局結束',wrongA:'念成 {h}，挑戰結束',timeup:'時間到',cap:'這一局已經練了 15 分鐘，休息一下吧！',noSR:'這個瀏覽器不支援語音辨識，請改用 Chrome、Edge 或 Safari。先用鍵盤玩也可以。',denied:'麥克風被擋住了，請在網址列旁邊允許麥克風。',endK:'這局數到',endA:'你數到',cheerUp:'比昨天多數了 {n} 個！',cheerBest:'新紀錄！',cheerKeep:'每天多 1 個，就會愈來愈專注。',resume:'從 {n} 開始',best:'最佳 {n}',warm:'先念 1 到 10 暖身',stop:'■ 停止',boardBtn:'🏆 排行榜',boardT:'排行榜',bFam:'家庭',bWorld:'全世界',bReach:'數最遠',b100:'到 100 最快',b1000:'到 1,000 最快',who1:'誰在玩：',addP:'＋ 新增',addPh:'名字',ok:'好',gIn:'Google 登入',gOut:'登出',nick:'暱稱',saveNick:'存',signedAs:'已登入',worldNeed:'玩完一局就會用匿名代碼上全世界排行榜；大人登入 Google 可以改用暱稱。',player:'玩家',famEmpty:'這台裝置還沒有紀錄，先玩一局吧！',worldEmpty:'還沒有人上榜，你可以當第一個！',loading:'讀取中…',offline:'排行榜暫時連不上，紀錄已先存在這台裝置。',m1best:'最好 5 局',m1worst:'最差 5 局',m1t100:'到 100',m1t1000:'到 1,000',m1reach:'數到',rankW:'全世界第 {n} 名',rankF:'家庭第 {n} 名',sec:'{n} 秒',capHint:'已經練了 15 分鐘，可以休息一下喔！要停就按「停止」。',padErr1:'打錯了，再找一次',updL:'回報處理進度',noRec:'不存任何錄音',fbBtn2:'回報問題',fan2:'非官方粉絲作品，與 MrBeast 無關',whyA:'練專注・全世界孩子都能玩',whyAs:'數字是全世界共通的語言，一個一個念出來，專注力就一天天長大。',whyB:'台灣出生率全球最低',sub2:'數字是全世界共通的語言，一個一個念，愈數愈專注。2025 年台灣只出生 107,812 個寶寶，希望讓全世界看見台灣的孩子。',whyBs:'2025 年台灣只出生 107,812 個寶寶。希望讓全世界看見台灣的孩子。',rbBest:'最多人同時念',rbFar:'數最遠',rbPm:'人數×分鐘',rbBestRow:'{c} 人同時（數字 {n}）',rbFarRow:'數到 {n}',winOn:'⏱ 3 秒內一起念 {n}：剩 {s} 秒',winOff:'第一個人念出 {n}，就開始 3 秒計時',needMic:'這個玩法要用麥克風念，鍵盤不能玩。請用 Chrome、Edge 或 Safari 並允許麥克風，或按 ✕ 回去玩「數到 100 萬」。',updL2:'看每則回報的處理進度 →',lobbyP:'選一間房，大家一起念同一個數字。第一個人念出來就開始 3 秒計時，3 秒內念到的都算「同時」，然後一起往下一個。不會失敗，想停就停。',inv:'📣 邀請朋友進房間 {r}',invOk:'✓ 連結已複製，貼給朋友就能進同一間',invTxt:'來 Voice Beast 房間 {r}，和我一起大聲數數！',goRooms:'🌍 和全世界一起數',lobOn:'🌍 現在有 {n} 人正在一起數',lobZero:'現在房間沒有人，你可以當第一個，再找家人朋友進同一間！',joinHot:'▶ 加入最熱鬧的房間 {r}（{on} 人）',joinFar:'▶ 進房間 {r}，從 {n} 接著數',joinNew:'▶ 進房間 {r} 開始數',roomBoard:'房間排行榜',roomNo:'房間 {r}',roomLine:'房間 {r}・在線 {on} 人・這個數字 {c} 人念到',roomLog:'{n}：{tm}，{c}/{on} 人同時念到',pm:'{n} 人分鐘',kidAnon:'小朋友',guest:'訪客',endRoom:'這次一起念了',roomOff:'多人房間暫時連不上。',snapEnd:'時間到的時候：題目「{item}」，聽到「{h}」，第 {lv} 級',secBig:'{n} 秒',endSmash:'這局撐了',bSmash:'擊碎撐最久',smashItems:'念對 {n} 個',endStop:'這局數到',missH:'聽成「{h}」，再說一次',fbBtn:'回報問題／給意見',fbTitle:'回報問題・給意見',fbS1:'選一個或寫下哪裡不好玩',fbS2:'按送出（不含任何錄音）',fbS3:'到處理進度頁看我們怎麼改',fbC1:'聽錯數字',fbC2:'會卡住',fbC3:'太難',fbC4:'我有建議',fbProg:'📋 查看每則回報的處理進度 →',fbFab:'💬 回報問題',fbBig:'💬 回報問題・給意見',fbProgS:'📋 看處理進度',privL2:'隱私與遊戲說明',learnL:'專注力小文章',fbNeed:'先選一個或寫一句話喔',fbNote:'只會送出辨識到的文字和你寫的話，不含任何錄音。',fbPh:'例如：我念 10 它說我錯、會卡住、太難…',fbSend:'送出',fbClose:'關閉',fbThanks:'收到了，謝謝你！我們每天照回報修改，進度會寫在下面的處理進度頁。',fbFail:'沒送出去，請稍後再試。',heardEnd:'最後聽到：{h}'},
  en:{g1:'Count',g1s:'Say every number. Go the farthest',g4:'Sprint',g4s:'Beat the clock. Fastest wins',cM:'1,000,000',cW:'🌍 Count with the world',sp20:'1→20 in 8s',sp30:'1→30 in 10s',sp40:'2,4…40 in 10s',sSm:'Numbers + arrows',sFl:'Middle arrow',sSt:'Say the color',stHint:'Say the COLOR, not the word',bSt:'Say the color',spHint:'Reach {to} in {sec}s. The clock starts on your first number',flHint:'Say only the MIDDLE arrow',spDone:'You did it!',tooFast:'The mic sent the numbers all at once, so this time is not exact and not on the board. Try again',spBest:'Best {n}s',bSp20:'1→20',bSp30:'1→30',bSp40:'2,4…40',bFl:'Middle arrow',pAll:'All time',pDay:'Today',pWk:'This week',vP:'Players',vN:'Countries',beat:'You beat {p}% of the world · #{n}',rankOf:'#{n} of {m}',myCC:'My team',noCC:'Hidden',demo:'Sample data (preview only, not real players)',nPl:'{n} players',bEmptyP:'Nobody here yet — be the first',tag:'Count to 1,000,000 with your voice',sub:'Say every number out loud. Stay focused, go farther.',kid:'Kids: focus',kidS:'Say it again if unclear; keyboard rescue at the end',adult:'Adults: challenge',adultS:'Sign in with Google for the world board',m1:'Count to a million',m1s:'No fail. Press Stop when done. Farthest & fastest boards',m2:'Smash',m2s:'Say what you see. Mistakes don’t lose — only time does',m3:'The world counts together',m3s:'Pick a room and say each number together',m3soon:'Coming soon',priv:'Needs a microphone. Your voice is only used to recognise numbers by your browser\'s speech service. We store no recordings.',fan:'A fan-made tribute to MrBeast\'s counting challenge. Not affiliated with MrBeast.',privL:'Privacy',sCount:'This run',sTime:'Time',sBest:'Best',tap:'Tap to start talking',eTotal:'Total',again:'Play again',home:'Home',soonP:'The live lobby is being connected: soon you will see how many people are counting right now, how far each session got, and how many people got each number right. Numbers you count in modes 1 and 2 are kept on this device and will join the world counter at launch.',
  say:'Say it',listen:'Listening…',unclear:'Didn\'t catch that, say it again',padOn:'Keyboard rescue: find the digits (2 mistakes and it ends)',padErr:'Wrong — one more mistake ends the run',wrongK:'That was {h}. Run over',wrongA:'You said {h}. Challenge over',timeup:'Time\'s up',cap:'15 minutes in this run. Time for a break!',noSR:'This browser can\'t recognise speech. Please use Chrome, Edge or Safari. You can play with the keyboard for now.',denied:'The microphone is blocked. Allow it next to the address bar.',endK:'You counted to',endA:'You reached',cheerUp:'{n} more than yesterday!',cheerBest:'New record!',cheerKeep:'One more each day and your focus grows.',resume:'From {n}',best:'Best {n}',warm:'Warm up: say 1 to 10',stop:'■ Stop',boardBtn:'🏆 Leaderboard',boardT:'Leaderboard',bFam:'Family',bWorld:'World',bReach:'Farthest',b100:'Fastest to 100',b1000:'Fastest to 1,000',who1:'Who is playing: ',addP:'+ Add',addPh:'Name',ok:'OK',gIn:'Sign in with Google',gOut:'Sign out',nick:'Nickname',saveNick:'Save',signedAs:'Signed in',worldNeed:'Finish a run to join the world board with an anonymous code; adults can sign in with Google to use a nickname.',player:'Player',famEmpty:'No runs on this device yet — play one!',worldEmpty:'Nobody on the board yet. Be the first!',loading:'Loading…',offline:'Leaderboard is unreachable right now; your run is saved on this device.',m1best:'Best 5',m1worst:'Worst 5',m1t100:'To 100',m1t1000:'To 1,000',m1reach:'Reached',rankW:'World rank #{n}',rankF:'Family rank #{n}',sec:'{n}s',capHint:'15 minutes of practice — maybe take a break! Press Stop whenever you like.',padErr1:'Not that one — try again',updL:'Fix log',noRec:'No recordings stored',fbBtn2:'Report a problem',fan2:'Fan-made, not affiliated with MrBeast',whyA:'Focus for every kid',whyAs:'Numbers are a language every child shares. Say them one by one and focus grows a little each day.',whyB:'Taiwan · lowest birth rate',sub2:'Numbers are a language every child shares — say them one by one and focus grows. Only 107,812 babies were born in Taiwan in 2025; help the world see Taiwan\'s kids.',whyBs:'Only 107,812 babies were born in Taiwan in 2025. Help the world see Taiwan\'s kids.',rbBest:'Most together',rbFar:'Farthest',rbPm:'People × minutes',rbBestRow:'{c} together (number {n})',rbFarRow:'reached {n}',winOn:'⏱ Say {n} together within 3 s: {s} s left',winOff:'The first voice to say {n} starts a 3-second window',needMic:'This mode needs your voice — no keypad here. Use Chrome, Edge or Safari and allow the microphone, or tap ✕ to play Count to a million.',updL2:'See the status of every report →',lobbyP:'Pick a room and say the same number together. The first voice starts a 3-second window; everyone who says it inside the window counts as together, then the room moves on. No fail — stop any time.',inv:'📣 Invite friends to room {r}',invOk:'✓ Link copied — paste it to a friend',invTxt:'Join me in Voice Beast room {r} and count out loud together!',goRooms:'🌍 Count with the world',lobOn:'🌍 {n} counting together right now',lobZero:'Rooms are empty right now. Be the first, then invite family and friends to the same room!',joinHot:'▶ Join the busiest room {r} ({on} online)',joinFar:'▶ Enter room {r}, carry on from {n}',joinNew:'▶ Start in room {r}',roomBoard:'Room leaderboard',roomNo:'Room {r}',roomLine:'Room {r} · {on} online · {c} said this number',roomLog:'{n}: {tm}, {c} of {on} together',pm:'{n} people-minutes',kidAnon:'Kid',guest:'Guest',endRoom:'You said together',roomOff:'Rooms are unreachable right now.',snapEnd:'When time ran out: target "{item}", heard "{h}", level {lv}',secBig:'{n}s',endSmash:'You lasted',bSmash:'Smash: longest',smashItems:'{n} correct',endStop:'You counted to',missH:'Heard “{h}” — say it again',fbBtn:'Report a problem / feedback',fbTitle:'Report a problem / feedback',fbS1:'Pick one or write what felt wrong',fbS2:'Press Send (no recordings, ever)',fbS3:'Check the fix log to see what we changed',fbC1:'Misheard a number',fbC2:'It froze',fbC3:'Too hard',fbC4:'Suggestion',fbProg:'📋 See the status of every report →',fbFab:'💬 Report a problem',fbBig:'💬 Report a problem / feedback',fbProgS:'📋 See the fix log',privL2:'Privacy & about',learnL:'Guides',fbNeed:'Pick one or write a line first',fbNote:'We only send the recognised text and what you write. No recordings, ever.',fbPh:'e.g. I said 10 and it said I was wrong, it froze, too hard…',fbSend:'Send',fbClose:'Close',fbThanks:'Got it — thank you! We fix things every day; progress goes on the fix log below.',fbFail:'Could not send. Please try again later.',heardEnd:'Last heard: {h}'}};
+Object.assign(T.zh,{cL:'🔴 直播',lvT:'直播一起數',lv1:'開房',lv2:'觀眾掃 QR',lv3:'一起念',lvHost:'🎥 我要開直播',lvJoin:'📱 輸入代號加入',lvScan:'📱 掃 QR 一起念',lvGo:'▶ 開始',lvAgain:'▶ 再來一局',lvStop:'■ 結束',lvMic:'🎤 我也念',lvSkip:'⏭ 跳過',lvLink:'🔗 觀眾連結',lvObs:'OBS 連結',lvCopied:'✓ 已複製',lvWait:'拿手機掃 QR，看手機上的數字大聲念',lvSay:'大家一起念！',lvDone:'🏁 全場 {v} 聲・最多 {p} 人同時',lvConn:'連線中…',lvNo:'找不到這個代號，請看直播畫面再輸入一次',lvFull:'這個房間滿了（{n} 人），等等再試',lvOff:'主持人暫時離線，等一下就回來',lvReady:'先按「開始念」開麥克風，等主持人開始',lvW:'等主持人按開始…',lvYou:'你是 {t}',lvMine:'你念了 {n} 個',lvEnd:'🏁 全場完成 {tm}・你念了 {n} 個',lvClosed:'這場直播結束了，謝謝你一起念！',lvEar:'戴耳機最準'});
+Object.assign(T.en,{cL:'🔴 Live',lvT:'Count live',lv1:'Open a room',lv2:'Viewers scan',lv3:'Say it together',lvHost:'🎥 Host a live',lvJoin:'📱 Join with code',lvScan:'📱 Scan and say it',lvGo:'▶ Start',lvAgain:'▶ Play again',lvStop:'■ End',lvMic:'🎤 Me too',lvSkip:'⏭ Skip',lvLink:'🔗 Viewer link',lvObs:'OBS link',lvCopied:'✓ Copied',lvWait:'Scan the QR. Say the number on your phone',lvSay:'Everyone, say it!',lvDone:'🏁 {v} voices · {p} at the same time',lvConn:'Connecting…',lvNo:'No live with that code. Check the stream and try again',lvFull:'This room is full ({n}). Try again soon',lvOff:'The host is offline for a moment',lvReady:'Tap start to turn on your mic, then wait for the host',lvW:'Waiting for the host…',lvYou:'You are {t}',lvMine:'You said {n}',lvEnd:'🏁 Done in {tm} · you said {n}',lvClosed:'This live is over. Thanks for playing!',lvEar:'Headphones work best'});
 let lang='zh',who='kid',mode=1;
+const isLive=()=>mode===3&&!!(window.VB&&VB.live&&VB.live());
 const $=s=>document.querySelector(s);
 const t=(k,v)=>{let s=(T[lang][k]||k);if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
 function applyLang(){document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));refreshHome()}
@@ -375,15 +420,15 @@ function paint(){if(mode===2&&SM==='st')$('#bn').style.color=CX[G.exp];$('#bn').
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));document.body.classList.toggle('ingame',id==='game')}
 function begin(){if(G.running)return;G.running=true;G.t0=Date.now();$('#startBtn').hidden=true;$('#stopBtn').hidden=mode===2;
  if(mode===2)G.deadline=Date.now()+S_START;
- if(G.useKb){noVoice();if(mode!==1)return}else startRec();paint();tick()}
-function tick(){if(!G||!G.running)return;const el=Date.now()-G.t0;$('#sTime').textContent=fmt(el);
- if(who==='kid'&&el>KIDCAP){if(mode===1){if(!G.capShown){G.capShown=true;$('#hint').className='hint';$('#hint').textContent=t('capHint')}}else{finish('cap');return}}
+ if(G.useKb){noVoice();if(mode!==1&&!isLive())return}else startRec();paint();tick()}
+function tick(){if(!G||!G.running)return;const el=Date.now()-G.t0,lv=isLive();$('#sTime').textContent=fmt(lv?VB.liveT():el);
+ if(who==='kid'&&el>KIDCAP&&!lv){if(mode===1){if(!G.capShown){G.capShown=true;$('#hint').className='hint';$('#hint').textContent=t('capHint')}}else{finish('cap');return}}
  if(SP&&G.deadline){const left=G.deadline-Date.now();$('#tfill').style.width=Math.max(0,left/(SP.sec*1000)*100)+'%';if(left<=0){finish('time');return}}
  if(mode===2){const left=G.deadline-Date.now();$('#tfill').style.width=Math.max(0,left/S_MAX*100)+'%';if(left<=0){G.snap={item:label(G.exp),heard:G.last,level:Math.floor((Date.now()-G.t0)/10000)+1,sec:Math.round((Date.now()-G.t0)/100)/10};finish('time');return}}
  requestAnimationFrame(tick)}
 function fmt(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 /* ---------- 語音 ---------- */
-function noVoice(){if(mode===1){openPad(false);return}G.running=false;G.over=true;if(rec)stopRec();$('#stopBtn').hidden=true;$('#hint').textContent=t('needMic');$('#hint').className='hint warn'}
+function noVoice(){if(mode===1||isLive()){openPad(false);return}G.running=false;G.over=true;if(rec)stopRec();$('#stopBtn').hidden=true;$('#hint').textContent=t('needMic');$('#hint').className='hint warn'}
 function startRec(){try{rec=new SR()}catch(e){G.useKb=true;noVoice();return}
  rec.lang=lang==='zh'?'zh-TW':'en-US';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
  G.text='';G.pos=0;
@@ -426,7 +471,7 @@ function feed(text,isFinal,alts){
   if(NUMCH.test(rest)){G.pos=G.text.length;if(miss(rest))return;break}
   G.pos=G.text.length;if(!progressed)unclear();break}
 }
-function good(){if(mode===3){G.consumed=G.text.slice(0,G.pos);if(G.saidN===G.exp)return;G.saidN=G.exp;G.count++;burst();$('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';if(window.VB)VB.roomSaid(G.exp);return}
+function good(){if(mode===3){G.consumed=G.text.slice(0,G.pos);if(G.saidN===G.exp||(isLive()&&!VB.liveGo()))return;G.saidN=G.exp;G.count++;burst();$('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';if(window.VB)VB.roomSaid(G.exp);return}
  G.consumed=G.text.slice(0,G.pos);if(mode===1)G.ts.push(Date.now()-G.t0);G.count++;G.unclear=0;G.miss=0;burst();
  if(mode===1){if(SP&&!G.deadline){G.spT0=G.spVoice&&Date.now()-G.spVoice<3000?G.spVoice:Date.now();G.deadline=G.spT0+SP.sec*1000}G.exp+=SP?SP.step:1;}else{G.exp=rnd();G.deadline=Math.min(Date.now()+S_MAX,G.deadline+bonus())}
  $('#sCount').textContent=G.count;$('#hint').className='hint';$('#hint').textContent='';paint();
@@ -448,7 +493,7 @@ $('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
  if(d==='del'){G.typed=G.typed.slice(0,-1)}else if(d==='ok'){checkPad();return}else{G.typed+=d;if(G.shuffle){buildPad();return}}
  $('#typed').innerHTML=G.typed||'&nbsp;'});
 function checkPad(){if(+G.typed===G.exp){const kb=G.useKb;G.padOn=kb;if(!kb){$('#pad').classList.remove('on')}G.typed='';good();if(kb)buildPad();else if(G.running)startRec()}
- else{G.padErr++;G.typed='';buildPad();if(mode!==1&&(G.padErr>=2||!G.shuffle&&who==='adult')){wrong(G.typed||'?');return}$('#hint').className='hint warn';$('#hint').textContent=t(mode===1?'padErr1':'padErr')}}
+ else{G.padErr++;G.typed='';buildPad();if(mode!==1&&!isLive()&&(G.padErr>=2||!G.shuffle&&who==='adult')){wrong(G.typed||'?');return}$('#hint').className='hint warn';$('#hint').textContent=t(mode===1||isLive()?'padErr1':'padErr')}}
 /* ---------- 碎磚 ---------- */
 function burst(){const b=$('#brick').getBoundingClientRect(),st=$('.stage').getBoundingClientRect();if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  for(let i=0;i<10;i++){const s=document.createElement('div');s.className='shard';const w=20+Math.random()*50;s.style.width=w+'px';s.style.height=w*.6+'px';
@@ -482,7 +527,7 @@ window.vbRoomAdvance=n=>{if(!G||mode!==3)return;G.exp=n;G.saidN=null;G.consumed=
 $('#startBtn').onclick=begin;$('#stopBtn').onclick=()=>finish('stop');$('#boardBtn').onclick=()=>window.VB&&VB.openBoard();$('#boardBtn2').onclick=()=>window.VB&&VB.openBoard();$('#board2').onclick=()=>window.VB&&VB.openBoard();$('#home4').onclick=()=>{refreshHome();show('home')};
 $('#goRooms').onclick=()=>window.VB&&VB.openLobby();
 $('#quit').onclick=()=>{if(G&&G.running)finish('quit');else{if(mode===3&&window.VB)VB.leaveRoom();show('home')}};
-$('#again').onclick=newGame;$('#home2').onclick=()=>{refreshHome();show('home')};$('#home3').onclick=()=>show('home');
+$('#again').onclick=()=>{if(mode===3&&window.VB&&VB.rejoin())return;newGame()};$('#liveChip').onclick=()=>window.VB&&VB.liveGate();$('#home2').onclick=()=>{refreshHome();show('home')};$('#home3').onclick=()=>show('home');
 lang=S.get('lang',navigator.language&&navigator.language.startsWith('zh')?'zh':'en');document.querySelectorAll('#langSeg button').forEach(x=>x.classList.toggle('on',x.dataset.l===lang));applyLang();
 /* v20：?l=sp20|sp30|sp40|fl|st|sm|c1 直接開那一關（影片連結用） */
 {const m=/[?&]l=(sp20|sp30|sp40|fl|st|sm|c1)(?:&|$)/.exec(location.search);if(m){const k=m[1];if(k==='c1')go(1);else if(k==='sm')go(2);else if(k==='fl'||k==='st')go(2,k);else go(4,k)}}
@@ -498,7 +543,7 @@ document.querySelectorAll('.fbopen').forEach(b=>b.addEventListener('click',fbOpe
 document.getElementById('fbClose').onclick=fbClose;document.getElementById('fbChips').onclick=fbChip;
 document.getElementById('fbm').addEventListener('click',e=>{if(e.target.id==='fbm')fbClose()});
 document.getElementById('fbSend').onclick=async()=>{const st=document.getElementById('fbSt'),btn=document.getElementById('fbSend');const tags=[...document.querySelectorAll('#fbChips .on')].map(x=>x.dataset.c),txt=document.getElementById('fbMsg').value.trim();if(!tags.length&&!txt){st.style.color='#ffd60a';st.textContent=t('fbNeed');return}btn.disabled=true;
- const p={v:'v21',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
+ const p={v:'v22',lang,who,mode,ua:navigator.userAgent.slice(0,140),tags,msg:txt.slice(0,800),
   run:G?{mode,exp:G.exp,count:G.count,miss:G.miss,last:G.last,snap:G.snap,log:G.log.slice(-12)}:null,t:new Date().toISOString()};
  try{await fetch(FB_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1671590678':JSON.stringify(p)})});st.style.color='#7dff9b';st.textContent=t('fbThanks');document.getElementById('fbMsg').value='';document.querySelectorAll('#fbChips .on').forEach(x=>x.classList.remove('on'))}
  catch(e){st.style.color='#ff8a8a';st.textContent=t('fbFail')}btn.disabled=false};
@@ -644,7 +689,7 @@ function homeInfo2(){const v=smashBest(pid());return v!=null?t('best',{n:t('secB
 function homeInfo(){const b=bestOf(S.get('runs_'+pid(),[]));return b.reach?t('best',{n:b.reach.toLocaleString('en-US')}):''}
 /* 每日訪客：每台裝置每天算 1 次（台灣日期） */
 /* v14：另外各記一個「從 YouTube 來」「從邀請連結來」的台數（visits/yt-日期、visits/room-日期），只有數字 */
-function srcOf(q,ref){const a=[];if(/[?&]src=yt(?:&|$)/.test(q)||/^https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)(\/|$)/i.test(ref))a.push('yt');if(linkRoom(q))a.push('room');return a}
+function srcOf(q,ref){const a=[];if(/[?&]src=yt(?:&|$)/.test(q)||/^https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)(\/|$)/i.test(ref))a.push('yt');if(linkRoom(q)||/[?&]live=\d{4}(?:&|$)/.test(q))a.push('room');return a}
 const SRC=srcOf(location.search,document.referrer||'');
 /* v20：每日活躍（DAU）＝當天至少念對一個數字的裝置，每台每天算 1 次（台灣日期），寫 visits/dau-日期，只有數字 */
 async function dau(){if(S.get('nt',0))return;const day=twDay();if(S.get('dauday','')===day)return;const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits','dau-'+day),{n:f.fs.increment(1)},{merge:true});S.set('dauday',day)}catch(e){console.warn(e)}}
@@ -715,7 +760,7 @@ function pushStats(addPm){const r=rt;if(!r||room==null)return;const rm=room,on=o
   r.d.update(r.d.ref(r.db,'roomStats/'+rm),{on,n:rState.n,upd:Date.now()}).catch(()=>{});
   r.d.runTransaction(r.d.ref(r.db,'roomStats/'+rm+'/peak'),x=>Math.max(x||0,on)).catch(()=>{});
   if(addPm)r.d.runTransaction(r.d.ref(r.db,'roomStats/'+rm+'/pm'),x=>(x||0)+1).catch(()=>{})}
-async function joinRoom(r0){const r=await loadRT();if(!r){alertBox();return}leaveRoom();room=r0;rState={n:1};rOn={};rSaid={};
+async function joinRoom(r0){const r=await loadRT();if(!r){alertBox();return}leaveRoom();room=lastJoin=r0;lastLive=null;rState={n:1};rOn={};rSaid={};
   const uid=fb.auth.currentUser.uid,base='rooms/'+room+'/',d=r.d,ref=p=>d.ref(r.db,base+p);
   rOff.push(d.onValue(d.ref(r.db,'.info/serverTimeOffset'),s=>{srvOff=s.val()||0}));
   const me=ref('on/'+uid);d.onDisconnect(me).remove();d.onDisconnect(ref('said/'+uid)).remove();await d.set(me,{nm:roomName(),t:Date.now()});
@@ -726,13 +771,94 @@ async function joinRoom(r0){const r=await loadRT();if(!r){alertBox();return}leav
   rTimer=setInterval(()=>pushStats(!!(G&&G.running&&mode===3)),60000);
   rTick=setInterval(()=>{if(rState.w){drawRoom();tryAdvance()}},250);
   mode=3;SP=null;SM='';setInvite($('#invGame'),room);newGame();drawRoom()}
-function roomSaid(n){const r=rt;if(!r||room==null)return;const uid=fb.auth.currentUser.uid,x={n,t:now2()};rSaid[uid]=x;r.d.set(r.d.ref(r.db,'rooms/'+room+'/said/'+uid),x).catch(()=>{});drawRoom();tryAdvance()}
-function leaveRoom(){const left=room!=null?Math.max(0,onN()-1):0,lr=room;for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;if(rTick)clearInterval(rTick);rTick=null;
+function roomSaid(n){if(LV)return liveSaid(n);const r=rt;if(!r||room==null)return;const uid=fb.auth.currentUser.uid,x={n,t:now2()};rSaid[uid]=x;r.d.set(r.d.ref(r.db,'rooms/'+room+'/said/'+uid),x).catch(()=>{});drawRoom();tryAdvance()}
+function leaveRoom(){if(LV)leaveLive();const left=room!=null?Math.max(0,onN()-1):0,lr=room;for(const f of rOff)try{f()}catch(e){}rOff=[];if(rTimer)clearInterval(rTimer);rTimer=null;if(rTick)clearInterval(rTick);rTick=null;
   if(rt&&room!=null&&fb&&fb.auth.currentUser){const uid=fb.auth.currentUser.uid;rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/on/'+uid)).catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'rooms/'+room+'/said/'+uid)).catch(()=>{});if(left===0)rt.d.update(rt.d.ref(rt.db,'roomStats/'+lr),{on:0,n:rState.n||1,upd:Date.now()}).catch(()=>{})}room=null}
-function roomN(){return rState.n||1}
-window.VB={dau,saveX,xOf,_bump:bump,_extra:extra,_wk:wk,endInvite,_srcOf:srcOf,_pickRoom:pickRoom,_linkRoom:linkRoom,_setInvite:setInvite,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName,_locName:locName};
+function roomN(){return LV?(LV.st&&LV.st.n||1):rState.n||1}
+/* ---------- v22 直播模式：live/{4 位數代號}。主持人的畫面是唯一的裁判（只有他寫 state），觀眾只讀 state、只寫自己的 on／said ---------- */
+const LCAP=80,LWIN=2500,ANI=['🦊','🐼','🐯','🐸','🐵','🦁','🐨','🐷','🐰','🐻','🐙','🦄','🐲','🦖','🐝','🦉','🐧','🐳','🦀','🐞','🦋','🐢','🦈','🐔'];
+let LV=null,LH=null,lastLive=null,lastJoin=null,lBusy=false;
+const LAPI={};
+function tagOf(u){let h=7;for(const c of u)h=(h*31+c.charCodeAt(0))>>>0;return ANI[h%ANI.length]+(100+(h>>>5)%900)}
+const lref=(c,p)=>rt.d.ref(rt.db,'live/'+c+'/'+p);
+const lurl=(k,c)=>'https://voice-beast.github.io/?'+k+'='+c;
+function gate(msg){$('#lgMsg').textContent=msg||'';show('lgate')}
+function liveGate(){gate('');loadRT()}
+/* ---- 主持人裁判（純計算，QA 直接測） ---- */
+function hostNew(goal){return {ph:'wait',n:1,goal,t0:0,w:0,el:0,tot:0,pk:0,c:0,d:0,nt:0,lc:0,lo:0,sc:{},seen:{},got:{},pop:[]}}
+function hostSaid(h,uid,x,now){if(h.ph!=='go'||!x||x.n!==h.n||h.got[uid]||!(x.t>=h.nt-300))return false;h.got[uid]=1;h.c++;h.tot++;h.sc[uid]=(h.sc[uid]||0)+1;h.seen[uid]=h.n;if(!h.w)h.w=now;h.pop.push(tagOf(uid).replace(/\d+$/,''));return true}
+function hostDue(h,on,now){if(h.ph!=='go'||!h.c)return false;if(now>=h.w+LWIN||h.c>=Math.max(on,1))return true;if(h.n<3)return false;let act=0;for(const u in h.seen)if(h.seen[u]>=h.n-2)act++;return h.c>=act&&now>=h.w+900}
+function hostNext(h,on,now){h.d=h.n;h.nt=now;h.lc=h.c;h.lo=Math.max(on,h.c);h.pk=Math.max(h.pk,h.c);h.c=0;h.w=0;h.got={};h.pop=h.pop.slice(-8);h.last=h.pop;h.pop=[];if(h.n>=h.goal){h.ph='done';h.el=now-h.t0}else h.n++}
+function hostTop(h){return Object.entries(h.sc).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,c])=>({e:tagOf(u),c}))}
+Object.assign(LAPI,{hostNew,hostSaid,hostDue,hostNext,hostTop,tagOf,draw:s=>drawHost(s),openView:()=>{show('lhost')}});
+function hostState(){const h=LH.h;return {ph:h.ph,n:h.n,d:h.d,goal:h.goal,at:now2(),t0:h.t0,el:h.el,on:LH.on,c:h.c,lc:h.lc,lo:h.lo,tot:h.tot,pk:h.pk,pop:h.last||[],top:hostTop(h)}}
+function pub(now){if(!LH)return;drawHost(hostState());if(LH.pt&&!now)return;clearTimeout(LH.pt);LH.pt=null;const go=()=>{if(LH){LH.pt=null;rt.d.set(lref(LH.c,'state'),hostState()).catch(e=>console.warn(e))}};if(now)go();else LH.pt=setTimeout(go,500)}
+function hostTick(){if(!LH)return;const now=now2();if(hostDue(LH.h,LH.on,now)){hostNext(LH.h,LH.on,now);pub(true)}else if(LH.h.ph==='go')$('#lhTime').textContent=fmt(now-LH.h.t0)}
+async function openHost(){if(lBusy)return;lBusy=true;gate(t('lvConn'));try{const r=await loadRT();if(!r){gate(t('roomOff'));return}
+  const uid=fb.auth.currentUser.uid,d=r.d;let c=0,old=0;try{old=+sessionStorage.getItem('vb_live')||0}catch(e){}
+  for(let i=0;i<8&&!c;i++){const k=i===0&&old?old:1000+Math.floor(Math.random()*9000);try{await d.set(d.ref(r.db,'live/'+k+'/meta'),{h:uid,at:d.serverTimestamp()});c=k}catch(e){console.warn(e)}}
+  if(!c){gate(t('roomOff'));return}try{sessionStorage.setItem('vb_live',c)}catch(e){}
+  LH={c,h:hostNew(LH?LH.h.goal:30),on:0,off:[],pt:null,wl:null};
+  LH.off.push(d.onValue(d.ref(r.db,'.info/serverTimeOffset'),s=>{srvOff=s.val()||0}));
+  LH.off.push(d.onValue(d.ref(r.db,'.info/connected'),s=>{if(s.val()&&LH){d.onDisconnect(lref(c,'state/off')).set(true);pub(true)}}));
+  LH.off.push(d.onValue(lref(c,'on'),s=>{if(LH){LH.on=Object.keys(s.val()||{}).length;pub()}}));
+  LH.off.push(d.onValue(lref(c,'said'),s=>{if(!LH)return;const v=s.val()||{};let ch=false;for(const u in v)ch=hostSaid(LH.h,u,v[u],now2())||ch;if(ch){pub();hostTick()}}));
+  LH.iv=setInterval(hostTick,150);
+  $('#lhost').classList.remove('view');$('#lhMic').hidden=!SR;$('#lhCode').textContent=c;show('lhost');drawQr(lurl('live',c));lockOn();pub(true)}finally{lBusy=false}}
+async function lockOn(){try{if(LH&&navigator.wakeLock)LH.wl=await navigator.wakeLock.request('screen')}catch(e){}}
+function drawQr(u){const go=()=>{const q=qrcode(0,'M');q.addData(u);q.make();$('#lhQr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})};if(window.qrcode)return go();const x=document.createElement('script');x.src='qr.js';x.onload=go;document.head.appendChild(x)}
+function hostStart(){if(!LH)return;const g=LH.h.goal;if(LH.h.ph==='go'){LH.h.ph='done';LH.h.el=now2()-LH.h.t0}else{LH.h=hostNew(g);LH.h.ph='go';LH.h.t0=LH.h.nt=now2();rt.d.update(lref(LH.c,'meta'),{at:rt.d.serverTimestamp()}).catch(()=>{})}pub(true)}
+function closeHost(){if(!LH)return;const c=LH.c;micOff();for(const f of LH.off)try{f()}catch(e){}clearInterval(LH.iv);clearTimeout(LH.pt);try{LH.wl&&LH.wl.release()}catch(e){}LH=null;try{sessionStorage.removeItem('vb_live')}catch(e){}
+  rt.d.onDisconnect(lref(c,'state/off')).cancel().catch(()=>{});rt.d.remove(rt.d.ref(rt.db,'live/'+c)).catch(()=>{});if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});refreshHome();show('home')}
+/* 主持人自己也念：和觀眾走同一條路 */
+function micOff(){if(LV){if(G){G.running=false;G.over=true}stopRec();leaveLive()}$('#lhMic').classList.remove('on')}
+async function micToggle(){if(!LH)return;if(LV){micOff();return}await enterLive(LH.c,true);if(!LV)return;newGame();show('lhost');LV.off.push(rt.d.onValue(lref(LH.c,'state'),x=>liveState(x.val())));begin();$('#lhMic').classList.add('on')}
+/* ---- 大畫面（主持人與 OBS 共用，只靠 state 畫） ---- */
+let dh={n:0,ph:''};
+function drawHost(s){const L=$('#lhost'),go=s.ph==='go',dn=s.ph==='done';L.classList.toggle('go',go);const pc=Math.max(0,Math.min(100,(s.d||0)/s.goal*100));
+  $('#lhOn').textContent='👥 '+(s.on||0);$('#lhGoal').textContent='🏁 '+s.goal;$('#lhFill').style.width=pc+'%';$('#lhRun').style.left=pc+'%';
+  $('#lhTime').textContent=fmt(dn?s.el:go?Math.max(0,now2()-s.t0):0);
+  $('#lhCap').textContent=s.off?t('lvOff'):dn?t('lvDone',{v:(s.tot||0).toLocaleString('en-US'),p:s.pk||0}):go?t('lvSay'):t('lvWait');
+  $('#lhBrick').classList.toggle('t',dn);$('#lhN').textContent=dn?fmt(s.el):s.n;
+  const c=go?(s.c||s.lc||0):0,o=go?(s.c?Math.max(s.on||0,s.c):Math.max(s.lo||0,1)):1;$('#lhM').textContent='🎤 '+(go?c+' / '+Math.max(s.on||0,c):s.tot||0);$('#lhMF').style.width=(dn?100:Math.min(100,c/o*100))+'%';
+  $('#lhTop').innerHTML=(s.top||[]).map((x,i)=>'<li>'+['🥇','🥈','🥉'][i]+' '+esc(String(x.e))+' <b>× '+(+x.c||0)+'</b></li>').join('');
+  $('#lhGo').textContent=t(go?'lvStop':dn?'lvAgain':'lvGo');
+  if((dh.n!==s.n||dh.ph!==s.ph)&&(go||dn)&&dh.ph){const b=$('#lhBrick');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');(dn?['🎉','🎉','🎊','⭐','🎉','🎊'].concat(s.pop||[]):s.pop||[]).slice(0,12).forEach((e,i)=>setTimeout(()=>{const p=document.createElement('div');p.className='lhpop';p.textContent=e;p.style.left=(6+Math.random()*82)+'%';p.style.setProperty('--r',(Math.random()*60-30)+'deg');$('#lhStage').appendChild(p);setTimeout(()=>p.remove(),1500)},i*70))}
+  dh={n:s.n,ph:s.ph}}
+/* ---- OBS 純畫面 ---- */
+async function openView(c){show('lhost');$('#lhost').classList.add('view');$('#lhCode').textContent=c;drawQr(lurl('live',c));const r=await loadRT();if(!r)return;let st=null;r.d.onValue(r.d.ref(r.db,'.info/serverTimeOffset'),s=>{srvOff=s.val()||0});r.d.onValue(lref(c,'state'),s=>{st=s.val();drawHost(st||{ph:'wait',n:1,goal:30,off:true})});setInterval(()=>{if(st&&st.ph==='go')$('#lhTime').textContent=fmt(Math.max(0,now2()-st.t0))},250)}
+/* ---- 觀眾 ---- */
+function liveT(){const s=LV&&LV.st;return !s?0:s.ph==='go'?Math.max(0,now2()-s.t0):s.ph==='done'?s.el||0:0}
+const liveGo=()=>!!(LV&&LV.st&&LV.st.ph==='go'&&!LV.st.off);
+async function enterLive(c,host){const r=await loadRT();if(!r){gate(t('roomOff'));return false}const d=r.d,uid=fb.auth.currentUser.uid;let s;try{s=(await d.get(lref(c,'state'))).val()}catch(e){console.warn(e)}
+  if(!s){gate(t('lvNo'));return false}if(!host&&(s.on||0)>=LCAP){gate(t('lvFull',{n:s.on}));return false}
+  leaveRoom();lastLive=c;lastJoin=null;LV={c,uid,host,tag:tagOf(uid),st:s,mine:0,off:[]};mode=3;SP=null;SM='';const me=lref(c,'on/'+uid),sd=lref(c,'said/'+uid);
+  LV.off.push(d.onValue(d.ref(r.db,'.info/serverTimeOffset'),x=>{srvOff=x.val()||0}));
+  LV.off.push(d.onValue(d.ref(r.db,'.info/connected'),x=>{if(x.val()&&LV){d.onDisconnect(me).remove();d.onDisconnect(sd).remove();d.set(me,{t:d.serverTimestamp()}).catch(e=>console.warn(e))}}));
+  return true}
+function liveState(s){if(!LV)return;if(!s){const h=LV.host;if(!h){if(G){G.running=false;G.over=true}stopRec();leaveLive();gate(t('lvClosed'))}return}
+  const p=LV.st;LV.st=s;if(s.ph==='go'&&(p.ph!=='go'||p.t0!==s.t0)){LV.mine=0;if(G){G.count=0;$('#sCount').textContent=0}}
+  if(p.n!==s.n||p.ph!==s.ph||p.t0!==s.t0||(G&&G.exp!==s.n))vbRoomAdvance(s.n);drawLive()}
+function drawLive(){if(!LV||LV.host)return;const s=LV.st,i=(s.top||[]).findIndex(x=>x.e===LV.tag);
+  const msg=s.off?t('lvOff'):s.ph==='done'?t('lvEnd',{tm:fmt(s.el||0),n:LV.mine}):s.ph==='wait'?(G&&G.running?t('lvW'):t('lvReady')):'';
+  $('#roombar').innerHTML='<div class="lbar"><span class="lv">🔴 '+LV.c+'</span><span>👥 '+(s.on||0)+'</span><span>🏁 '+s.goal+'</span><span>🎤 '+(s.lc||0)+'/'+(s.lo||0)+'</span><em>'+(i>=0?['🥇','🥈','🥉'][i]+' ':'')+esc(t('lvYou',{t:LV.tag}))+'</em>'+(msg?'<p>'+esc(msg)+'</p>':'')+'</div>'}
+async function joinLive(c){if(lBusy)return;lBusy=true;try{gate(t('lvConn'));if(!await enterLive(c,false))return;newGame();$('#invGame').hidden=true;$('#hint').textContent=G.useKb?'':'🎧 '+t('lvEar');drawLive();LV.off.push(rt.d.onValue(lref(c,'state'),x=>liveState(x.val())))}finally{lBusy=false}}
+function liveSaid(n){if(!liveGo())return;LV.mine++;dau();rt.d.set(lref(LV.c,'said/'+LV.uid),{n,t:now2()}).catch(e=>console.warn(e));drawLive()}
+function leaveLive(){const v=LV;if(!v)return;LV=null;for(const f of v.off)try{f()}catch(e){}for(const k of ['on/','said/'])rt.d.remove(lref(v.c,k+v.uid)).catch(()=>{})}
+function rejoin(){if(lastLive){joinLive(lastLive);return true}if(lastJoin){joinRoom(lastJoin);return true}return false}
+$('#lgHost').onclick=openHost;$('#lgHome').onclick=()=>show('home');$('#lgForm').onsubmit=e=>{e.preventDefault();const c=$('#lgCode').value.trim();/^[1-9]\d{3}$/.test(c)?joinLive(+c):gate(t('lvNo'))};
+$('#lhGo').onclick=hostStart;$('#lhMic').onclick=micToggle;$('#lhX').onclick=closeHost;$('#lhSkip').onclick=()=>{if(LH&&LH.h.ph==='go'){hostNext(LH.h,LH.on,now2());pub(true)}};
+$('#lhSeg').onclick=e=>{const b=e.target.closest('button');if(!b||!LH||LH.h.ph==='go')return;$('#lhSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));LH.h=hostNew(+b.dataset.g);pub(true)};
+function copyBtn(b,k,u){navigator.clipboard.writeText(u).then(()=>{b.textContent=t('lvCopied')},()=>{b.textContent=u}).finally(()=>setTimeout(()=>{b.textContent=t(k)},4000))}
+$('#lhLink').onclick=e=>LH&&copyBtn(e.currentTarget,'lvLink',lurl('live',LH.c));$('#lhObs').onclick=e=>LH&&copyBtn(e.currentTarget,'lvObs',lurl('view',LH.c));
+$('#lhFull').onclick=()=>{document.fullscreenElement?document.exitFullscreen():$('#lhost').requestFullscreen&&$('#lhost').requestFullscreen().catch(()=>{})};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&LH)lockOn()});
+function liveLink(){const q=location.search,m=/[?&](live|view)=([1-9]\d{3})(?:&|$)/.exec(q);if(m)m[1]==='live'?joinLive(+m[2]):openView(+m[2]);else if(/[?&]l=live(?:&|$)/.test(q))liveGate()}
+
+window.VB={live:()=>LV||null,liveT,liveGo,liveGate,rejoin,_live:LAPI,dau,saveX,xOf,_bump:bump,_extra:extra,_wk:wk,endInvite,_srcOf:srcOf,_pickRoom:pickRoom,_linkRoom:linkRoom,_setInvite:setInvite,openLobby,joinRoom,roomSaid,leaveRoom,roomN,homeInfo2,saveSmash,saveRun,openBoard,renderAcct,homeInfo,_keep10:keep10,_famRows:famRows,_deviceBest:deviceBest,_anonName:anonName,_locName:locName};
 refreshHome();
 {const lr=linkRoom(location.search);if(lr){mode=3;const q=new URLSearchParams(location.search);q.delete('room');const qs=q.toString();history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));openLobby().then(()=>{if(rt)joinRoom(lr)})}}
+liveLink();
 setTimeout(()=>{countVisit();if(S.get('everIn',0))loadFB()},1200);
 </script>
 <script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script>
