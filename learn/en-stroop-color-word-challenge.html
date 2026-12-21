@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Say the colour, not the word: what is the Stroop challenge? A 1-minute home version | Voice Beast</title><meta content="If RED is printed in blue, you say “blue”. In the original 1935 study, 100 people took 110.3 seconds to name the ink of such words and 63.3 seconds for plain colour patches, 74% slower. This page has a 1-minute home version." name="description"/><link href="https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html" rel="canonical"/><link href="https://voice-beast.github.io/learn/stroop-color-word-challenge.html" hreflang="zh-Hant" rel="alternate"/><link href="https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html" hreflang="en" rel="alternate"/><link href="https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html" hreflang="x-default" rel="alternate"/><meta content="Say the colour, not the word: the Stroop challenge" property="og:title"/><meta content="If RED is printed in blue, you say “blue”. In the original 1935 study, 100 people took 110.3 seconds to name the ink of such words and 63.3 seconds for plain colour patches, 74% slower. This page has a 1-minute home version." property="og:description"/><meta content="https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html" property="og:url"/><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Say the colour, not the word: the Stroop challenge", "description": "If RED is printed in blue, you say “blue”. In the original 1935 study, 100 people took 110.3 seconds to name the ink of such words and 63.3 seconds for plain colour patches, 74% slower. This page has a 1-minute home version.", "datePublished": "2026-12-20", "dateModified": "2026-12-21", "inLanguage": "en", "mainEntityOfPage": "https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html", "author": {"@type": "Person", "name": "Bin Chang", "url": "https://voice-beast.github.io/author.html"}, "publisher": {"@type": "Organization", "name": "Voice Beast"}, "citation": [{"@type": "ScholarlyArticle", "name": "Studies of interference in serial verbal reactions", "author": "J. Ridley Stroop", "datePublished": "1935", "isPartOf": "Journal of Experimental Psychology 18(6):643–662", "sameAs": "https://doi.org/10.1037/h0054651"}, {"@type": "ScholarlyArticle", "name": "Half a century of research on the Stroop effect: an integrative review", "author": "Colin M. MacLeod", "datePublished": "1991", "isPartOf": "Psychological Bulletin 109(2):163–203", "sameAs": "https://doi.org/10.1037/0033-2909.109.2.163"}, {"@type": "ScholarlyArticle", "name": "Executive functions", "author": "Adele Diamond", "datePublished": "2013", "isPartOf": "Annual Review of Psychology 64:135–168", "sameAs": "https://doi.org/10.1146/annurev-psych-113011-143750"}]}]}</script>
+
+
+
+
+<meta content="https://voice-beast.github.io/og.png" property="og:image"/>
+
+<style>
+/* 挑戰類短頁：第一屏就有計時挑戰與「▶ 免費玩」；配色同遊戲（深青＋磚黃 #ffd60a＋紅 #ff3d5a） */
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:radial-gradient(ellipse at 50% 10%,#14535b,#06222a 75%);color:#f4f1e8;min-height:100vh}
+a{color:#9fe8ff}
+.wrap{max-width:980px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.back{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:99px;background:#ffd60a;color:#1b1a12;font-weight:900;text-decoration:none}
+.top small{color:#ffd60a;font-weight:800;font-size:12px;letter-spacing:.06em}
+h1{font:900 26px/1.3 "Noto Sans TC",sans-serif}
+h1 span{display:block;font:800 16px Inter;color:#ffd60a;margin-top:4px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:12px 0}
+.box{background:rgba(0,0,0,.26);border:1px solid #2c5a60;border-radius:16px;padding:14px 16px}
+.ans{background:#ffd60a;color:#1b1a12;border-radius:12px;padding:12px 14px;font-weight:800;line-height:1.6}
+.ans .en{color:#3a3300;font-weight:600;font-size:14px}
+.ans a{color:#1b1a12}
+#w{font:900 64px Inter,sans-serif;text-align:center;height:96px;line-height:96px;letter-spacing:1px}
+.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1;padding:10px;border:0;border-radius:10px;font:900 16px "Noto Sans TC",Inter;cursor:pointer}
+.grid b{display:grid;place-items:center;height:44px;border-radius:10px;background:#123f45;border:2px solid #2c5a60;font:900 20px Inter;color:#9fb6b4;transition:.15s}
+.grid b.on{background:#ffd60a;color:#1b1a12;border-color:#ffd60a}
+.timer{font:900 44px Inter;text-align:center}
+.bar{height:10px;border-radius:9px;background:#123f45;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;width:100%;background:#ff3d5a;transition:width .1s linear}
+button.go{width:100%;padding:12px;border:0;border-radius:12px;background:#21d07a;color:#06210f;font:900 18px "Noto Sans TC",Inter;cursor:pointer}
+.play{display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#ff3d5a;color:#fff;font:900 18px "Noto Sans TC",Inter;text-decoration:none}
+h2{font:900 20px/1.35 "Noto Sans TC",sans-serif;margin:18px 0 8px}
+h2 span{display:block;font:800 14px Inter;color:#ffd60a}
+p,li{font-size:15px;line-height:1.75}
+p.en,li .en{color:#bcd3d0;font-size:14px}
+ol,ul{padding-left:22px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+td,th{border-bottom:1px solid #2c5a60;padding:8px 6px;text-align:left;vertical-align:top}
+th{color:#ffd60a}
+.note{font-size:13px;color:#a9c3c0;line-height:1.6;margin-top:8px}
+.foot{margin-top:22px;font-size:12.5px;color:#a9c3c0;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}h1{font-size:22px}}
+
+.by{font-size:11.5px;color:#a9c3c0;line-height:1.4;margin-top:2px}.by a{color:inherit}
+.lang{margin-left:auto;flex:none;align-self:flex-start;border:1px solid #ffd60a;color:#ffd60a;border-radius:99px;padding:3px 10px;font:800 12px Inter,sans-serif;text-decoration:none}
+.end{border:2px solid #ffd60a;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14.5px;line-height:1.65}.end b{color:#ffd60a}</style>
+<!--byl-done--></head>
+<body><div class="wrap">
+<div class="top"><a aria-label="返回文章目錄 Back to guides" class="back" href="./">←</a><small>CHALLENGE</small><a class="lang" href="stroop-color-word-challenge.html" hreflang="zh-Hant">中文</a></div>
+<h1>Say the colour, not the word: the Stroop challenge</h1><p class="by">Published 2026-12-20 · Updated 2026-12-21 · Editor: <a href="../author.html" rel="author">Bin Chang</a></p>
+<div class="hero">
+<div class="box">
+<div class="ans">The answer: if RED is printed in blue, you say "blue". In Stroop's original 1935 study, 100 people took 110.3 s on average to name the ink of 100 such words, versus 63.3 s for 100 colour patches: 74% longer. Reading jumps in on its own, so you have to hold it back first.</div>
+<a class="play" href="../?src=learn">▶ Play free · join this week’s stats</a>
+</div>
+<div aria-label="Stroop 小挑戰 Mini Stroop challenge" class="box">
+<div class="timer" id="t">0.0</div>
+<div id="w">—</div>
+<button class="go" id="go">Start (say the colour)</button>
+<div class="row"><button id="ok" style="background:#21d07a;color:#06210f">✓ Right</button><button id="no" style="background:#ff3d5a;color:#fff">✗ Wrong</button></div>
+<p class="note" id="res">Say each ink colour out loud; a family member taps ✓ or ✗. 12 words. Nothing is recorded or saved.</p>
+</div>
+</div>
+<h2>How to play: say the colour, not the word</h2>
+<ol>
+<li>Press Start and say the ink colour, not the word.</li>
+<li>A family member judges with ✓ or ✗; mistakes just move on.</li>
+<li>After 12 words, check time and score. Play again tomorrow: steady beats fast.</li>
+</ol>
+<h2>Works before reading age too: pick a version</h2>
+<table>
+<tr><th>Level</th><th>Version</th></tr>
+<tr><td>Not reading yet</td><td>Name colour patches, or the day/night version: say "night" for a sun, "day" for a moon.</td></tr>
+<tr><td>Can read colour words</td><td>Use the 12 words on this page, untimed, accuracy first.</td></tr>
+<tr><td>Older kids, adults</td><td>Time it, then add a rule: if the word is boxed, read the word instead.</td></tr>
+</table>
+<h2>What research has established, and what is our own reasoning</h2>
+<table>
+<tr><th>Established</th><th>Our reasoning</th></tr>
+<tr><td>The slowdown is large (63.3 s → 110.3 s, +74%, n = 100) and has been replicated across hundreds of studies over 50 years (MacLeod 1991 review).</td><td>Saying it out loud makes slips audible, which is why it suits a parent-as-judge game. Our view; no study has compared these home versions.</td></tr>
+<tr><td>Holding back an automatic response is inhibitory control, one of three core executive functions; day/night versions are used with young children (Diamond 2013).</td><td>Voice Beast's Smash mode is also "say what you see, faster and faster". No study has tested the game; we make no claim that it improves attention, and it is not a treatment.</td></tr>
+</table>
+<p class="note">The task is a measure; measuring a skill is not the same as training it.</p>
+<h2>Numbers from the game</h2>
+<p>The world board shows anonymous codes only. Fewer than 20 players so far, so averages are still being collected.</p>
+<h2>Questions people ask</h2>
+<p>Name the ink, not the word; in 1935 it took 74% longer than naming patches.</p>
+<p>Reading is automatic; naming the ink needs inhibitory control.</p>
+<p>It reliably measures interference; home play has not been shown to improve focus, and our game has not been tested.</p>
+<h2>Sources</h2>
+<ul>
+<li>Stroop, J. R. (1935). Studies of interference in serial verbal reactions. <i>Journal of Experimental Psychology</i>, 18(6), 643–662. <a href="https://doi.org/10.1037/h0054651">doi:10.1037/h0054651</a></li>
+<li>MacLeod, C. M. (1991). Half a century of research on the Stroop effect: an integrative review. <i>Psychological Bulletin</i>, 109(2), 163–203. <a href="https://doi.org/10.1037/0033-2909.109.2.163">doi:10.1037/0033-2909.109.2.163</a></li>
+<li>Diamond, A. (2013). Executive functions. <i>Annual Review of Psychology</i>, 64, 135–168. <a href="https://doi.org/10.1146/annurev-psych-113011-143750">doi:10.1146/annurev-psych-113011-143750</a></li>
+</ul>
+<div class="end"><b>One thing to remember:</b> Naming the colour is slow because reading is automatic. The effect is very reliable, but measuring a skill is not training it. Treat this as a 1-minute game.</div><a class="play" href="../?src=learn">▶ Play free · join this week’s stats</a>
+<p class="foot"><span class="rel">Related: <a href="en-count-backwards-challenge.html" style="color:inherit;text-decoration:underline">Count backwards from 20</a> · <a href="en-how-long-count-to-a-million.html" style="color:inherit;text-decoration:underline">How long to count to a million</a> · <a href="en-active-breaks-focus-kids.html" style="color:inherit;text-decoration:underline">Active breaks in class</a></span><br/>Voice Beast · Fan-made, not affiliated with MrBeast · <a href="./">← Guides</a></p>
+</div>
+<script>
+(function(){var C={RED:'#ff4b40',BLUE:'#3d8bff',GREEN:'#34c759',YELLOW:'#ffd21f'},K=Object.keys(C),Z={RED:'紅',BLUE:'藍',GREEN:'綠',YELLOW:'黃'};
+var w=document.getElementById('w'),t=document.getElementById('t'),res=document.getElementById('res'),i=0,ok=0,t0=0,iv=null,cur=null,run=false;
+function next(){if(i>=12){run=false;clearInterval(iv);res.textContent=ok+'/12 right in '+((Date.now()-t0)/1000).toFixed(1)+' s. Try again tomorrow!';w.textContent='🎉';w.style.color='#fff';return}
+ var a=K[Math.floor(Math.random()*4)],b;do{b=K[Math.floor(Math.random()*4)]}while(b===a);w.textContent=a;w.style.color=C[b];i++}
+document.getElementById('go').onclick=function(){i=0;ok=0;t0=Date.now();run=true;clearInterval(iv);iv=setInterval(function(){t.textContent=((Date.now()-t0)/1000).toFixed(1)},100);next()};
+document.getElementById('ok').onclick=function(){if(run){ok++;next()}};document.getElementById('no').onclick=function(){if(run)next()};})();
+</script>
+<script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})}).catch(function(){});}catch(e){}})();</script></body></html>
