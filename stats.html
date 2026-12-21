@@ -31,10 +31,15 @@ a{color:#7fd3ff}
  <div><b id="today">—</b><span>今天訪客 Today</span></div>
  <div><b id="avg7">—</b><span>近 7 天平均 7-day avg</span></div>
  <div><b id="players">—</b><span>上榜玩家 Players on board</span></div>
+ <div><b id="dauT">—</b><span>今天有玩的人 DAU today</span></div>
+ <div><b id="dau7">—</b><span>DAU 近 7 天平均 7-day avg</span></div>
+ <div><b id="rate">—</b><span>進站後有玩 Played ÷ visited (7d)</span></div>
 </div>
 <p class="note" id="src">—</p>
 <div class="light" id="light">讀取中… Loading…</div>
 <div class="bars" id="bars"></div>
+<p class="note"><b>每天有玩的人 DAU</b>＝當天至少念對一個數字的裝置，每台每天算 1 次（2026-12 新版上線後開始記）。目標：每天 100 人。Daily active = devices that said at least one number right that day. Goal: 100 a day. <span id="dauGoal"></span></p>
+<div class="bars" id="barsD"></div>
 <table>
  <tr><th>燈號 Light</th><th>條件 When</th><th>怎麼做 What to do</th></tr>
  <tr><td>🟢 綠 Green</td><td>近 7 天平均每天 300 人以下<br>7-day avg under 300/day</td><td>維持每天中午一次的排程（Claude ＋小模型）。<br>Keep the one daily run (Claude + small models).</td></tr>
@@ -56,6 +61,9 @@ try{
  const today=days[29][1],avg7=Math.round(days.slice(-7).reduce((s,x)=>s+x[1],0)/7),max=Math.max(1,...days.map(x=>x[1]));
  $('#today').textContent=today.toLocaleString('en-US');$('#avg7').textContent=avg7.toLocaleString('en-US');
  $('#bars').innerHTML=days.map(([d,n],i)=>'<i style="height:'+Math.round(n/max*100)+'%" title="'+d+': '+n+'">'+(n?'<em>'+n+'</em>':'')+(i%5===4?'<span>'+d.slice(5)+'</span>':'')+'</i>').join('');
+ const dd=days.map(([d])=>[d,m['dau-'+d]||0]),dT=dd[29][1],d7=Math.round(dd.slice(-7).reduce((s,x)=>s+x[1],0)/7*10)/10,mx=Math.max(1,...dd.map(x=>x[1])),v7=days.slice(-7).reduce((s,x)=>s+x[1],0),p7=dd.slice(-7).reduce((s,x)=>s+x[1],0);
+ $('#dauT').textContent=dT.toLocaleString('en-US');$('#dau7').textContent=d7.toLocaleString('en-US');$('#rate').textContent=v7?Math.round(p7/v7*100)+'%':'—';$('#dauGoal').textContent='今天 '+dT+' / 100';
+ $('#barsD').innerHTML=dd.map(([d,n],i)=>'<i style="height:'+Math.round(n/mx*100)+'%;background:#ffd60a" title="'+d+': '+n+'">'+(n?'<em>'+n+'</em>':'')+(i%5===4?'<span>'+d.slice(5)+'</span>':'')+'</i>').join('');
  const week=days.slice(-7).map(x=>x[0]),sum=k=>week.reduce((a,d)=>a+(m[k+'-'+d]||0),0),td=days[29][0];
  $('#src').textContent='從 YouTube 來 From YouTube：今天 '+(m['yt-'+td]||0)+'・7 天 '+sum('yt')+'　｜　從邀請連結來 From invite links：今天 '+(m['room-'+td]||0)+'・7 天 '+sum('room');
  const c=await fs.getCountFromServer(fs.collection(db,'players'));$('#players').textContent=c.data().count.toLocaleString('en-US');

@@ -2,7 +2,7 @@
 
 > A free browser game that trains kids' focus: count to 1,000,000 with your voice. Numbers are universal, so any child can play. Three modes: count to a million (no fail, every number timed), Smash (keep saying the item before the time bar runs out), and the world counts together (100 live rooms counting one number at a time). Chinese (Taiwan) and English. Made in Taiwan, which has the world's lowest birth rate, to raise attention for its children. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
 
-Last updated: 2026-12-17 (game v14)
+Last updated: 2026-12-22 (game v20)
 
 ## Key facts
 - Price: free forever for kids. No download. Adults never pay; traffic from adult players is the long-term plan.
@@ -11,6 +11,10 @@ Last updated: 2026-12-17 (game v14)
 - Count to a million (mode 1): start at 1, no fail; the run ends when the player presses Stop. Every number is timed. Leaderboards: farthest count, fastest to 100, fastest to 1,000. Each player keeps their best 5 and worst 5 runs.
 - Chinese digit-by-digit readings count (saying 二二 for 22 is correct), and common homophones are accepted (since v9 also 時期/是吧 for 17/18 and "10 8" for 18).
 - Smash (mode 2): items are 0-9, up/down/left/right and north/south/east/west. A time bar starts at 6 seconds (max 8); every correct answer adds time, and the bonus shrinks every 10 seconds. Mistakes never lose; only running out of time ends the run, and the moment it ended is saved. Leaderboard: who lasts longest.
+- Sprint (since v20): say 1 to 20 in 8 seconds, 1 to 30 in 10 seconds, or 2, 4, 6 ... 40 in 10 seconds. The clock starts on the first number; the fastest finish ranks first.
+- Middle arrow (a Smash level, since v20): five arrows appear; say only the direction of the middle one.
+- Leaderboards since v20: every level has its own board for today, this week and all time, by player or by country. The flag is guessed from the browser language region and players can change or hide it.
+- Direct level links: add ?l=sp20, ?l=sp30, ?l=sp40, ?l=fl (middle arrow), ?l=sm (Smash) or ?l=c1 (count to a million).
 - The world counts together (mode 3): 100 rooms; everyone in a room says the same number. The first voice starts a 3-second window; everyone who says it inside the window counts as together (for example 6 of 10 online), then the room moves on. Each number's time and how many said it together are logged. Leaderboards: most people together on one number, farthest count, people x minutes. Kids appear as "Kid #xxxx", never by name. Since v12 the lobby shows how many people are counting right now and offers one button that joins the busiest room (or, when rooms are empty, the room that has counted farthest). Since v13 an "Invite friends" button shares a link such as https://voice-beast.github.io/?room=7 that opens the same room; the link holds only the room number. Since v14 the same button is on the end screen of every mode.
 - No account needed: after a run, the device's best result joins the world leaderboard under an anonymous code shown as "Kid #code" or "Player #code" (since v10); family names stay on the device. Since v11 there is only the world leaderboard (no family board). Adults can sign in with Google to show a nickname.
 - Taiwan's birth rate: only 107,812 babies were born in Taiwan in 2025, and the CIA World Factbook ranks Taiwan last of 227 for total fertility rate.
