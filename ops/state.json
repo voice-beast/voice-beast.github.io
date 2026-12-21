@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-21T01:50+08:00",
- "version": "v17",
+ "updated": "2026-12-21T12:45+08:00",
+ "version": "v18",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -14,7 +14,9 @@
   "Can't Stop What's Coming",
   "Are You Ready To Go",
   "Full Speed Ahead",
-  "Micro Fire"
+  "Micro Fire",
+  "Spider Juice",
+  "Engine Fire"
  ],
  "shorts": [
   {
@@ -213,7 +215,7 @@
    "article": "learn/stroop-color-word-challenge.html",
    "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
    "published": "2026-12-20 約 12:19 台北",
-   "views_24h": null,
+   "views_24h": 893,
    "views_7d": null
   },
   {
@@ -227,6 +229,38 @@
    "article": "learn/",
    "desc_first_line": "https://voice-beast.github.io/?room=7&src=yt",
    "publish_at": "2026-12-20 13:30 台北（YouTube 排程）",
+   "views_24h": 513,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-21",
+   "id": "Ao1g03Xx3RY",
+   "topic": "Say the ARROW out loud, faster (Smash directions)",
+   "title": "Say the ARROW out loud. It gets faster! Can you keep up? #shorts #challenge",
+   "bg": "E",
+   "style_note": "E 微距軟糖背景＋大箭頭圓框、間隔 1.0→0.42 秒、時間條；真實元素：世界榜小孩模式擊碎最久 22.3 秒；片尾『Same level, free on our homepage. Tap our profile → ▶ Play free』",
+   "level": "smash",
+   "music": "Spider Juice",
+   "made_for_kids": false,
+   "article": "learn/stroop-color-word-challenge.html",
+   "desc_first_line": "https://voice-beast.github.io/learn/stroop-color-word-challenge.html",
+   "published": "2026-12-21 約 12:24 台北",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-21",
+   "id": "Q9fdhDeXoyc",
+   "topic": "Count to 100 out loud — nobody on our world board has yet",
+   "title": "Count to 100 out loud. Nobody on our world board has done it yet #shorts #challenge",
+   "bg": "D",
+   "style_note": "D 麥克風 App 畫面：計數器 1→30 快轉、旗子 best so far 30、31→100 nobody yet；真實元素：世界榜沒有人有到 100 的紀錄、真實玩家最遠 30（不含我們的測試裝置）",
+   "level": "count",
+   "music": "Engine Fire",
+   "made_for_kids": false,
+   "article": "learn/how-long-count-to-a-million.html",
+   "desc_first_line": "https://voice-beast.github.io/learn/how-long-count-to-a-million.html",
+   "published": "排程 2026-12-21 13:30 台北",
    "views_24h": null,
    "views_7d": null
   }
@@ -313,6 +347,18 @@
    "id": "v9QtM6qnG50",
    "title": "I Built A City To Free Child Workers（我建造一座城市，解救童工）",
    "note": "晚上補留；先由 Power Go 身分切到 Voice Beast 專注聲 再留，確認顯示 @VoiceBeastCount"
+  },
+  {
+   "date": "2026-12-21",
+   "id": "wOGD9zfqEkk",
+   "title": "送给10个孩子超级跑车（Beast Philanthropy, Dream Ride）",
+   "status": "confirmed @VoiceBeastCount"
+  },
+  {
+   "date": "2026-12-21",
+   "id": "oBXSvS2QKxU",
+   "title": "世界最強壯男人 VS 100個孩子！（MrBeast）",
+   "status": "confirmed @VoiceBeastCount"
   }
  ],
  "weekly_email": [
@@ -332,19 +378,46 @@
    "date": "2026-12-13",
    "path": "learn/exercise-focus-kids.html",
    "theme": "research: exercise",
-   "title": "運動能提升孩子專注力嗎？3 份整合分析的實驗與數據"
+   "title": "兒童運動能提升專注力嗎？3 份整合分析的答案與數據",
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": false,
+    "title_old": "運動能提升孩子專注力嗎？3 份整合分析的實驗與數據",
+    "title_new": "兒童運動能提升專注力嗎？3 份整合分析的答案與數據"
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-14",
    "path": "learn/screens-focus-kids.html",
    "theme": "research: screens & games",
-   "title": "打電動、看螢幕會讓孩子不專心嗎？5 份研究看電玩、社群、電視的差別"
+   "title": "打電動會影響小孩專注力嗎？5 份研究看電玩、社群、電視的差別",
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": "打電動、看螢幕會讓孩子不專心嗎？5 份研究看電玩、社群、電視的差別",
+    "title_new": "打電動會影響小孩專注力嗎？5 份研究看電玩、社群、電視的差別"
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-15",
    "path": "learn/active-breaks-focus-kids.html",
    "theme": "research: exercise (active breaks)",
-   "title": "上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗"
+   "title": "上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗",
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": null,
+    "title_new": null
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-16",
@@ -352,7 +425,16 @@
    "theme": "research: screens (social media vs games vs TV)",
    "title": "滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究",
    "impr": null,
-   "clicks": null
+   "clicks": null,
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": null,
+    "title_new": null
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-17",
@@ -360,7 +442,16 @@
    "theme": "research: exercise (after-school programmes)",
    "title": "放學後讓孩子運動，真的會更專心嗎？3 個隨機實驗的數據",
    "impr": null,
-   "clicks": null
+   "clicks": null,
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": null,
+    "title_new": null
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-18",
@@ -369,7 +460,16 @@
    "title": "數到 100 萬要多久？中文和英文誰比較快",
    "impr": null,
    "clicks": null,
-   "debate": "skipped (time)"
+   "debate": "skipped (time)",
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": null,
+    "title_new": null
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-19",
@@ -378,7 +478,16 @@
    "title": "倒著數 20 到 1，10 秒做得到嗎？親子倒數專注挑戰",
    "impr": null,
    "clicks": null,
-   "debate": "skipped (challenge page with no external numbers)"
+   "debate": "skipped (challenge page with no external numbers)",
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": null,
+    "title_new": null
+   },
+   "indexnow": "2026-12-21"
   },
   {
    "date": "2026-12-20",
@@ -387,7 +496,16 @@
    "title": "念顏色、不念字：Stroop 色字挑戰是什麼？在家 1 分鐘玩法",
    "impr": null,
    "clicks": null,
-   "debate": "skipped (time; 3 citations checked against original papers: Stroop 1935 Exp.2 63.3 s → 110.3 s, +74%, n=100)"
+   "debate": "skipped (time; 3 citations checked against original papers: Stroop 1935 Exp.2 63.3 s → 110.3 s, +74%, n=100)",
+   "rescue": {
+    "d": "2026-12-21",
+    "index": "未編入",
+    "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
+    "req": true,
+    "title_old": null,
+    "title_new": null
+   },
+   "indexnow": "2026-12-21"
   }
  ],
  "numbers": [
@@ -625,6 +743,43 @@
    },
    "firestore_writes_24h": 5,
    "x_yesterday_note": "12/20 里程碑貼文 6 次瀏覽、0 回覆（12/21 01:4x 讀）"
+  },
+  {
+   "date": "2026-12-21",
+   "visitors_today": 0,
+   "visitors_7d_avg": 2,
+   "from_youtube_7d": 2,
+   "from_invite_7d": 0,
+   "light": "green",
+   "yt_subs": 2,
+   "views": {
+    "Xs15mjXjqQc": 999,
+    "_EuMD6W1WJo": 893,
+    "6O2JCx2nOBA": 513,
+    "mlqXdrbz1UU": 1208,
+    "rmguXERDxfM": 235,
+    "r8J1SddB9DU": 1237,
+    "CokNTxpbPg8": 1235,
+    "yNEmmbawHj0": 1194,
+    "rQZWOSLyvIY": 20
+   },
+   "firestore_reads_24h": 68,
+   "firestore_writes_24h": 3,
+   "rtdb_peak_connections": null,
+   "form_responses_total": 3,
+   "form_new": 0,
+   "board_players": 7,
+   "threads_followers": 0,
+   "threads_yesterday": {
+    "views": 8,
+    "likes": 0,
+    "replies": 0
+   },
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": 8,
+    "replies": 0
+   }
   }
  ],
  "search_checks": [
@@ -696,6 +851,16 @@
   {
    "date": "2026-12-20",
    "q": "倒著數 20 到 1 10 秒 親子專注挑戰",
+   "found": false
+  },
+  {
+   "date": "2026-12-21",
+   "q": "count to 100 out loud challenge kids voice game",
+   "found": false
+  },
+  {
+   "date": "2026-12-21",
+   "q": "兒童運動 專注力 整合分析",
    "found": false
   }
  ],
@@ -798,6 +963,15 @@
    "deep_test": "7b 世界排行榜：發現數最遠榜列出 0 分的玩家（只玩擊碎的人）、擊碎結束畫面沒有全世界名次 → v17 修",
    "issue": "已修（v17）",
    "v17_live": "SHA-256 與本機一致；擊碎 13.1 秒結束畫面顯示「全世界第 4 名」；數最遠榜 5 列、不再列出 0 分 OK"
+  },
+  {
+   "date": "2026-12-21",
+   "site": "v18 上線後真站驗證（SHA-256 一致）",
+   "mode1_kid_builtin": "40 → world #1（測試裝置）",
+   "mode1_adult_signed": "沒做：內建瀏覽器大人 Google 登入仍失效，等創辦人",
+   "deep_test": "7b 文章頁與 sitemap：首頁頁尾列出 8 篇、每篇延伸閱讀、QA T19",
+   "form_test": "not sent (weekly; Sunday)",
+   "issue": "無新 bug。注意：測試裝置 40 現在是世界榜第 1，對外文案『真實玩家最遠 30』要寫明不含測試"
   }
  ],
  "threads": [
@@ -837,6 +1011,12 @@
    "id": "18061082924584519",
    "topic": "Stroop color-word (1935, +74%)",
    "text": "念顏色、不念字… 1935 年…慢了 74%… 留 1（孩子）或 2（大人）"
+  },
+  {
+   "d": "2026-12-21",
+   "id": "17977898967240419",
+   "topic": "nobody on board counted to 100 yet; farthest real 30",
+   "text": "世界排行榜上，目前還沒有人用聲音一口氣數到 100…留 1/2/3"
   }
  ],
  "runs": [
@@ -1038,6 +1218,36 @@
    ],
    "failed": [],
    "note": "晚上那趟延遲到 12/21 約 01:35 台北才啟動，當 12/20 晚上處理。X：回 2 則（Seattle Children's 生病在家活動、ACAC Child 寒假閱讀）；另 3 組搜尋是成人注意力、數學教法爭論、教育平等爭議，跳過；沒人回我們、無限制提示。補第 4 步：MrBeast『我建造一座城市，解救童工』v9QtM6qnG50 留言（YouTube 原本是 Power Go 身分，已切回 Voice Beast 專注聲）。補第 5 步：Chrome 讀到 Firebase 用量。提醒：12/20 X 里程碑貼文底下我們自己的網址回覆寫『no recordings stored』，與隱私用詞規則相近，刪不刪由創辦人決定。"
+  },
+  {
+   "d": "2026-12-21",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "9",
+    "11",
+    "12a",
+    "rescue",
+    "999"
+   ],
+   "failed": [
+    {
+     "step": "10",
+     "why": "SEO 救援優先，今天沒有新觀點，不硬寫新文章（照規則不算缺）"
+    },
+    {
+     "step": "週一直播主邀請信",
+     "why": "等創辦人：直播模式（b）還沒做，邀請試用不存在的功能會誤導；直播模式單機版確認後再擬"
+    }
+   ],
+   "note": "v18 上線（首頁頁尾連 8 篇、文章互連、QA 66 項）。SEO 救援：8 篇全未編入，送索引 7 篇（配額滿，exercise-focus-kids 明天），sitemap 重送，改 2 篇標題，IndexNow 10 網址。v19 隱私版單機預覽 artifact https://claude.ai/artifact/MbV2sfuk5eiZVyYqgU1Dd8 等創辦人確認。Shorts ① Ao1g03Xx3RY 背景 E ＋Spider Juice ② Q9fdhDeXoyc 背景 D 排程 13:30＋Engine Fire。YouTube 說明欄可點連結需一次性驗證（等創辦人）。"
   }
  ],
  "x": [
@@ -1059,6 +1269,12 @@
    "url": "https://x.com/ape20110425/status/2134506068193755394",
    "self_reply": "game URL",
    "note": "週日里程碑；排除我們自己的測試代碼（OKZ2、LZ33、CJA3、TEST 測試員）與無法確認的 DU52"
+  },
+  {
+   "d": "2026-12-21",
+   "text": "Nobody on our world board has counted out loud to 100 yet. Farthest by a real player so far: 30. …",
+   "url": "https://x.com/ape20110425/status/2134869210182697225",
+   "self_reply": "game URL"
   }
  ],
  "x_replies": [
@@ -1097,6 +1313,28 @@
    "url": "https://x.com/ape20110425/status/2134704693159010811",
    "to": "https://x.com/acacchild/status/2134650094834135381",
    "text": "One small add-on to the reading tip: pause before turning the page and let your kid guess what happens next, then read on and check together. It turns listening into thinking, and being \"right\" about a story is a big motivator over a long break."
+  }
+ ],
+ "bgtest": [
+  {
+   "d": "2026-12-21",
+   "v": "Ao1g03Xx3RY",
+   "type": "E",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-24"
+  },
+  {
+   "d": "2026-12-21",
+   "v": "Q9fdhDeXoyc",
+   "type": "D",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-24"
   }
  ]
 }
