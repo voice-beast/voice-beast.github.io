@@ -36,3 +36,14 @@ Last updated: 2026-12-17 (game v14)
 
 ## Optional
 - Sister project for kids' maths: [竿趣學 Dare to Learn](https://binchang2026.github.io/ganquxue/), a battle-top maths game for Taiwan elementary students.
+
+
+## English versions of the guides
+- https://voice-beast.github.io/learn/en-active-breaks-focus-kids.html
+- https://voice-beast.github.io/learn/en-after-school-exercise-focus-kids.html
+- https://voice-beast.github.io/learn/en-count-backwards-challenge.html
+- https://voice-beast.github.io/learn/en-exercise-focus-kids.html
+- https://voice-beast.github.io/learn/en-how-long-count-to-a-million.html
+- https://voice-beast.github.io/learn/en-screens-focus-kids.html
+- https://voice-beast.github.io/learn/en-social-media-focus-kids.html
+- https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html
