@@ -522,10 +522,24 @@ def T12(b):
         f"soon shown={shown}; rgrid buttons={n}; docW={res[0]} bodyW={res[1]} vw={res[2]}; pageerrors={len(c.perrs)}; rboard='{board[:60]}'")
     c.close()
 
+def T19(b):
+    # v18 首頁頁尾連到 sitemap 裡每一篇 learn/ 文章（SEO 救援）；手機首頁仍一個畫面不捲動
+    import re as _re, os as _os
+    root = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    sm = open(_os.path.join(root, 'sitemap.xml'), encoding='utf-8').read()
+    arts = sorted(set(_re.findall(r'voice-beast\.github\.io/(learn/[a-z0-9-]+\.html)', sm)))
+    c = Ctx(b, 390, 844, label='T19'); p = c.page
+    hrefs = p.evaluate("()=>[...document.querySelectorAll('.foot .artlist a')].map(a=>a.getAttribute('href'))")
+    missing = [a for a in arts if a not in hrefs]
+    fit = p.evaluate("()=>document.documentElement.scrollHeight<=innerHeight+1")
+    rec('T19 home footer links every learn article in sitemap (v18), mobile still one screen', not missing and fit and len(arts) > 0,
+        f"articles={len(arts)} missing={missing} fit={fit}")
+    c.close()
+
 def main():
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True)
-        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18]:
+        for fn in [T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19]:
             try:
                 fn(b)
             except Exception as e:
