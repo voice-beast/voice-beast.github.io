@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-22",
- "version": "v18",
+ "version": "v23",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -16,7 +16,9 @@
   "Full Speed Ahead",
   "Micro Fire",
   "Spider Juice",
-  "Engine Fire"
+  "Engine Fire",
+  "Stardrive",
+  "Go Down Swinging (Instrumental)"
  ],
  "shorts": [
   {
@@ -245,7 +247,7 @@
    "article": "learn/stroop-color-word-challenge.html",
    "desc_first_line": "https://voice-beast.github.io/learn/stroop-color-word-challenge.html",
    "published": "2026-12-21 約 12:24 台北",
-   "views_24h": null,
+   "views_24h": 1071,
    "views_7d": null
   },
   {
@@ -261,6 +263,38 @@
    "article": "learn/how-long-count-to-a-million.html",
    "desc_first_line": "https://voice-beast.github.io/learn/how-long-count-to-a-million.html",
    "published": "排程 2026-12-21 13:30 台北",
+   "views_24h": 472,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-22",
+   "id": "3eo7UhNg-OU",
+   "topic": "Say ONLY the middle arrow (flanker, level fl)",
+   "title": "Say ONLY the middle arrow, out loud. It gets faster! #shorts #challenge",
+   "bg": "D",
+   "level": "fl",
+   "style_note": "D 手機遊戲畫面：五個箭頭只亮中間、時間條、12 回合越來越快；真實元素：Middle Arrow 世界榜 12/22 還沒有人；片尾 Same level, free on our homepage／Tap our profile → ▶ Play free",
+   "music": "Stardrive",
+   "made_for_kids": false,
+   "article": "learn/en-after-school-exercise-focus-kids.html",
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=fl",
+   "published": "2026-12-22 約 14:20 台北",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-22",
+   "id": "uf2YHQoTgPQ",
+   "topic": "Streamers: can your whole chat count to 100 out loud? (live mode)",
+   "title": "Streamers: can your whole chat count to 100 out loud, together? #shorts #challenge",
+   "bg": "D",
+   "level": "live",
+   "style_note": "D 直播大畫面＋數字往上跳＋聊天室（畫面標 DEMO · simulated chat）；真實元素：直播模式 12/22 上線；探路題",
+   "music": "Go Down Swinging (Instrumental)",
+   "made_for_kids": false,
+   "article": "learn/en-how-long-count-to-a-million.html",
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=live",
+   "publish_at": "2026-12-22 15:30 台北（YouTube 排程）",
    "views_24h": null,
    "views_7d": null
   }
@@ -380,10 +414,10 @@
    "theme": "research: exercise",
    "title": "兒童運動能提升專注力嗎？3 份整合分析的答案與數據",
    "rescue": {
-    "d": "2026-12-21",
-    "index": "未編入",
+    "d": "2026-12-22",
+    "index": "未編入（Google 無法辨識的網址、未偵測到 sitemap）",
     "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
-    "req": false,
+    "req": "12/22 配額已滿未送",
     "title_old": "運動能提升孩子專注力嗎？3 份整合分析的實驗與數據",
     "title_new": "兒童運動能提升專注力嗎？3 份整合分析的答案與數據"
    },
@@ -780,6 +814,39 @@
     "views": 8,
     "replies": 0
    }
+  },
+  {
+   "date": "2026-12-22",
+   "dau_today": 0,
+   "dau_7d_avg": 0,
+   "visitors_today": 2,
+   "visitors_7d_avg": 1,
+   "played_over_visited_7d": "0%",
+   "from_youtube_7d": 2,
+   "from_invite_7d": 0,
+   "light": "green",
+   "yt_subs": null,
+   "views": {
+    "Ao1g03Xx3RY": 1071,
+    "Q9fdhDeXoyc": 472,
+    "mlqXdrbz1UU": 1215,
+    "_EuMD6W1WJo": 1035,
+    "6O2JCx2nOBA": 515,
+    "Xs15mjXjqQc": 997
+   },
+   "firestore_reads_24h": null,
+   "firestore_note": "本趟沒讀（時間）",
+   "rtdb_peak_connections": null,
+   "form_responses_total": 3,
+   "form_new": 0,
+   "board_players": 7,
+   "board_note": "衝刺三款、中間的箭頭、念顏色世界榜都還是 0 人；數最遠 5 列（含我們的測試）",
+   "threads_followers": null,
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": 4,
+    "replies": 0
+   }
   }
  ],
  "search_checks": [
@@ -972,6 +1039,16 @@
    "deep_test": "7b 文章頁與 sitemap：首頁頁尾列出 8 篇、每篇延伸閱讀、QA T19",
    "form_test": "not sent (weekly; Sunday)",
    "issue": "無新 bug。注意：測試裝置 40 現在是世界榜第 1，對外文案『真實玩家最遠 30』要寫明不含測試"
+  },
+  {
+   "date": "2026-12-22",
+   "site": "v22（真站）→ v23 上線 SHA-256 一致",
+   "mode1_kid_anon": "25 → world #5 OK (Chrome)",
+   "live": "Chrome 主持 6130 ＋內建瀏覽器觀眾（鍵盤模式，因麥克風被擋）1→3 一起往下、主持畫面顯示 🐼511 ×2；按 ✕ 關房 OK",
+   "world_board_read": "OK：數最遠 5 列；衝刺／fl／st 榜 0 人",
+   "sprint_fl_st": "沒玩（避免佔榜；讓影片『世界榜還沒人』維持真實）",
+   "form_test": "not sent (weekly; Sunday)",
+   "issue": "無新 bug。發現 DAU 只在一局結束才記 → v23 修"
   }
  ],
  "threads": [
@@ -1017,6 +1094,12 @@
    "id": "17977898967240419",
    "topic": "nobody on board counted to 100 yet; farthest real 30",
    "text": "世界排行榜上，目前還沒有人用聲音一口氣數到 100…留 1/2/3"
+  },
+  {
+   "d": "2026-12-22",
+   "id": "18023693258949722",
+   "topic": "middle arrow ← ← → ← ←",
+   "text": "五個箭頭只念中間那一個…留 1（孩子）或 2（大人）"
   }
  ],
  "runs": [
@@ -1257,6 +1340,40 @@
    ],
    "failed": [],
    "note": "晚上那趟延遲到 12/22 約 05:50 台北才啟動，當 12/21 晚上處理（12/22 中午那趟照常全跑）。12/21 中午 failed 只有『不硬寫文章』與『直播主信等創辦人』，皆不需補。X：回 2 則（Homeschooldad 心算找零往上數、NPSC Jamaica 寒假螢幕時間）；第 1 組另一則是州議會螢幕法案（政策議題）跳過。沒人回我們、無限制提示；12/21 貼文 2 次瀏覽、追蹤者 1。"
+  },
+  {
+   "d": "2026-12-22",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "9",
+    "11",
+    "12a",
+    "12b",
+    "rescue",
+    "999"
+   ],
+   "failed": [
+    {
+     "step": "週一直播主邀請信",
+     "why": "公開資料 20 分鐘內找不到 5 位『小型、近 30 天有直播、有公開商務信箱』的遊戲／教育／親子／語言直播主；信件範本已寫進 OPS.md，第二趟補找名單並存草稿"
+    },
+    {
+     "step": "5",
+     "why": "Firebase 用量與脆數字本趟沒讀（時間）"
+    },
+    {
+     "step": "10",
+     "why": "SEO 救援優先、今天沒有新觀點，不硬寫"
+    }
+   ],
+   "note": "本趟 13:55 台北才啟動。v23 上線（DAU 改在念對第一個數字就記）。品牌文字單機版 https://claude.ai/artifact/BWLZuSBTvi6gHa1o4a6JK6 等創辦人確認。Shorts ① 3eo7UhNg-OU 中間的箭頭 D＋Stardrive 已公開 ② uf2YHQoTgPQ 直播一起數 D＋Go Down Swinging (Instrumental) 排程 15:30。SEO：sitemap 重送成功（狀態仍無法擷取）、exercise-focus-kids 要求索引遇配額已滿。X 貼文＋網址回覆；脆 1 則。"
   }
  ],
  "x": [
@@ -1284,6 +1401,12 @@
    "text": "Nobody on our world board has counted out loud to 100 yet. Farthest by a real player so far: 30. …",
    "url": "https://x.com/ape20110425/status/2134869210182697225",
    "self_reply": "game URL"
+  },
+  {
+   "d": "2026-12-22",
+   "text": "Say ONLY the middle arrow, out loud. ← ← → ← ← … Our Middle Arrow world board is still empty today. Be #1. 只念中間那個箭頭。",
+   "url": "https://x.com/ape20110425/status/2135258206742200471",
+   "self_reply": "https://x.com/ape20110425/status/2135258414985163247 (?src=x&l=fl)"
   }
  ],
  "x_replies": [
@@ -1356,6 +1479,120 @@
    "avgpct": null,
    "views": null,
    "read_after": "2026-12-24"
+  },
+  {
+   "d": "2026-12-22",
+   "v": "3eo7UhNg-OU",
+   "type": "D",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-25"
+  },
+  {
+   "d": "2026-12-22",
+   "v": "uf2YHQoTgPQ",
+   "type": "D",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-25"
+  }
+ ],
+ "dau_log": [
+  {
+   "d": "2026-12-22",
+   "dau": 0,
+   "avg7": 0,
+   "action": "v23：DAU 改在念對第一個數字就記（原本要一局結束／按停止才記，數數模式不會失敗，關掉分頁的人漏算）",
+   "baseline": {
+    "visitors_today": 2,
+    "dau": 0,
+    "played_over_visited_7d": "0%"
+   },
+   "note": "明天比 DAU 與『進站後有玩』比例；若仍 0，下一招：片尾與第一屏大字網址＋進站直接開那一關的『說出 1』提示"
+  }
+ ],
+ "feature_queue": [
+  {
+   "topic": "念出箭頭／方向、越來越快",
+   "video_ids": [
+    "Ao1g03Xx3RY",
+    "Xs15mjXjqQc"
+   ],
+   "views": [
+    1071,
+    997
+   ],
+   "status": "已做成小模式",
+   "note": "遊戲已有擊碎 數字＋方向 sm；1,071 在 72 小時內破 1,000"
+  },
+  {
+   "topic": "N 秒內數到 X（衝刺）",
+   "video_ids": [
+    "mlqXdrbz1UU",
+    "CokNTxpbPg8",
+    "6O2JCx2nOBA"
+   ],
+   "views": [
+    1215,
+    1237,
+    515
+   ],
+   "status": "已做成小模式",
+   "note": "sp20/sp30/sp40；世界榜 12/22 都 0 人"
+  },
+  {
+   "topic": "念顏色不念字",
+   "video_ids": [
+    "_EuMD6W1WJo"
+   ],
+   "views": [
+    1035
+   ],
+   "status": "已做成小模式",
+   "note": "v21 st；世界榜 0 人"
+  },
+  {
+   "topic": "中間的箭頭／魚（flanker）",
+   "video_ids": [
+    "r8J1SddB9DU",
+    "3eo7UhNg-OU"
+   ],
+   "views": [
+    1235,
+    null
+   ],
+   "status": "觀察中",
+   "note": "v20 fl 小模式從 12/22 看兩週"
+  },
+  {
+   "topic": "直播一起數",
+   "video_ids": [
+    "uf2YHQoTgPQ"
+   ],
+   "views": [
+    null
+   ],
+   "status": "觀察中",
+   "note": "v22 從 12/22 看兩週"
+  },
+  {
+   "topic": "倒著數／講研究數字",
+   "video_ids": [
+    "rQZWOSLyvIY",
+    "c8du4cCDMMA",
+    "sRCiew_2HVg"
+   ],
+   "views": [
+    22,
+    153,
+    124
+   ],
+   "status": "收起",
+   "note": "低於 300，不再拍、不做功能"
   }
  ]
 }
