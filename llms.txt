@@ -53,3 +53,8 @@ Last updated: 2026-12-22 (game v22)
 - https://voice-beast.github.io/learn/en-screens-focus-kids.html
 - https://voice-beast.github.io/learn/en-social-media-focus-kids.html
 - https://voice-beast.github.io/learn/en-stroop-color-word-challenge.html
+
+- [張原賓](https://voice-beast.github.io/author.html): Voice Beast 專注聲的內容負責人張原賓：製造業現場 10 年、待過 5 個國家。這一頁說明他是誰、本站內容怎麼整理、發現錯誤怎麼回報。
+
+## Related sites (same editor)
+- [TideSum](https://tidesum.github.io/): wordless math games, ages 0 to 12
