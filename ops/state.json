@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-22 night",
  "version": "v23",
  "music_used": [
   "Blast Off To Glory",
@@ -834,17 +834,22 @@
     "6O2JCx2nOBA": 515,
     "Xs15mjXjqQc": 997
    },
-   "firestore_reads_24h": null,
-   "firestore_note": "本趟沒讀（時間）",
-   "rtdb_peak_connections": null,
+   "firestore_reads_24h": 92,
+   "firestore_note": "12/22 晚讀：最近 24 小時（Firebase 控制台）",
+   "rtdb_peak_connections": 3,
    "form_responses_total": 3,
    "form_new": 0,
    "board_players": 7,
    "board_note": "衝刺三款、中間的箭頭、念顏色世界榜都還是 0 人；數最遠 5 列（含我們的測試）",
-   "threads_followers": null,
+   "threads_followers": 0,
    "x_followers": 1,
    "x_yesterday": {
     "views": 4,
+    "replies": 0
+   },
+   "firestore_writes_24h": 15,
+   "threads_yesterday": {
+    "views": 0,
     "replies": 0
    }
   }
@@ -1374,6 +1379,22 @@
     }
    ],
    "note": "本趟 13:55 台北才啟動。v23 上線（DAU 改在念對第一個數字就記）。品牌文字單機版 https://claude.ai/artifact/BWLZuSBTvi6gHa1o4a6JK6 等創辦人確認。Shorts ① 3eo7UhNg-OU 中間的箭頭 D＋Stardrive 已公開 ② uf2YHQoTgPQ 直播一起數 D＋Go Down Swinging (Instrumental) 排程 15:30。SEO：sitemap 重送成功（狀態仍無法擷取）、exercise-focus-kids 要求索引遇配額已滿。X 貼文＋網址回覆；脆 1 則。"
+  },
+  {
+   "d": "2026-12-22",
+   "slot": "night",
+   "done": [
+    "12b",
+    "週一直播主邀請信（2/5）",
+    "5"
+   ],
+   "failed": [
+    {
+     "step": "週一直播主邀請信",
+     "why": "只找到 2 位符合（小型、近期有直播、公開商務信箱）；看過但不符：AyyTrae 7 萬、Grxnt 9.3 萬追隨者（太大），eToThe2iPi、enstucky、physbuzz、KittiesPlease 沒公開信箱；剩 3 位下趟補"
+    }
+   ],
+   "note": "X：沒有人回我們（通知只有 12/10 一則追蹤），今天貼文底下 1 則是我們自己的網址回覆；無限制提示。Firestore 24h 讀 92／寫 15；Realtime 本月最高同時連線 3/100。脆粉絲 0、近 3 天貼文瀏覽 8／0／0、0 回覆。"
   }
  ],
  "x": [
@@ -1593,6 +1614,30 @@
    ],
    "status": "收起",
    "note": "低於 300，不再拍、不做功能"
+  }
+ ],
+ "streamers": [
+  {
+   "d": "2026-12-22",
+   "name": "DonFactorial",
+   "url": "https://www.twitch.tv/donfactorial",
+   "type": "數學教育",
+   "size": "約 1,600 追隨者、近 30 天平均約 14 人觀看",
+   "last_live": "2026-12-20",
+   "email": "donfactorial@gmail.com（Twitch 關於頁公開）",
+   "draft": "r-6050024101330912629",
+   "status": "草稿，等創辦人看過自己寄"
+  },
+  {
+   "d": "2026-12-22",
+   "name": "MetalGurl2K",
+   "url": "https://www.twitch.tv/metalgurl2k",
+   "type": "親子友善遊戲（Fortnite）",
+   "size": "約 1,700 追隨者",
+   "last_live": "近幾天（搜尋頁 2 天內更新）",
+   "email": "metalgurl2kttv@gmail.com（Twitch 關於頁 Business Inquiries）",
+   "draft": "r-1225512623071462872",
+   "status": "草稿，等創辦人看過自己寄"
   }
  ]
 }
