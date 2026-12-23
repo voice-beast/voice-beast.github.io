@@ -740,7 +740,7 @@ const SRC=srcOf(location.search,document.referrer||'');
 /* v20：每日活躍（DAU）＝當天至少念對一個數字的裝置，每台每天算 1 次（台灣日期），寫 visits/dau-日期，只有數字 */
 async function dau(){if(S.get('nt',0))return;const day=twDay();if(S.get('dauday','')===day)return;const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits','dau-'+day),{n:f.fs.increment(1)},{merge:true});S.set('dauday',day)}catch(e){console.warn(e)}}
 /* v25：進站漏斗，每台每天每一步算 1 次，只有數字：fun-tap 按開始、fun-mic 麥克風收得到、fun-kb 改用鍵盤、fun-lv 從關卡連結進站 */
-async function fun(k){if(S.get('nt',0))return;const day=twDay(),key='fun_'+k;if(S.get(key,'')===day)return;S.set(key,day);const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits','fun'+k+'-'+day),{n:f.fs.increment(1)},{merge:true})}catch(e){S.set(key,'');console.warn(e)}}
+async function fun(k){if(S.get('nt',0)||/[?&]nt=1(?:&|$)/.test(location.search))return;const day=twDay(),key='fun_'+k;if(S.get(key,'')===day)return;S.set(key,day);const f=await loadFB();if(!f)return;try{await f.fs.setDoc(f.fs.doc(f.db,'visits','fun'+k+'-'+day),{n:f.fs.increment(1)},{merge:true})}catch(e){S.set(key,'');console.warn(e)}}
 async function countVisit(){if(/[?&]nt=1/.test(location.search)){S.set('nt',1)}if(S.get('nt',0))return;const day=twDay();
   const todo=[['vday',day]].concat(SRC.map(x=>['vday_'+x,x+'-'+day])).filter(x=>S.get(x[0],'')!==day);if(!todo.length)return;
   const f=await loadFB();if(!f)return;for(const [k,id] of todo){try{await f.fs.setDoc(f.fs.doc(f.db,'visits',id),{n:f.fs.increment(1)},{merge:true});S.set(k,day)}catch(e){console.warn(e)}}}

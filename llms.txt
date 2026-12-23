@@ -2,7 +2,7 @@
 
 > A free browser game that trains kids' focus: count to 1,000,000 with your voice. Numbers are universal, so any child can play. Three modes: count to a million (no fail, every number timed), Smash (keep saying the item before the time bar runs out), and the world counts together (100 live rooms counting one number at a time). Chinese (Taiwan) and English. Made in Taiwan, which has the world's lowest birth rate, to raise attention for its children. A fan-made tribute to MrBeast's 2017 count to 100,000, not affiliated with MrBeast.
 
-Last updated: 2026-12-22 (game v22)
+Last updated: 2026-12-23 (game v25)
 
 ## Key facts
 - Price: free forever for kids. No download. Adults never pay; traffic from adult players is the long-term plan.
