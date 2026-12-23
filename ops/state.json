@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-22 night",
- "version": "v23",
+ "updated": "2026-12-23 noon",
+ "version": "v25",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -18,7 +18,9 @@
   "Spider Juice",
   "Engine Fire",
   "Stardrive",
-  "Go Down Swinging (Instrumental)"
+  "Go Down Swinging (Instrumental)",
+  "Every Step",
+  "March On"
  ],
  "shorts": [
   {
@@ -279,7 +281,7 @@
    "article": "learn/en-after-school-exercise-focus-kids.html",
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=fl",
    "published": "2026-12-22 約 14:20 台北",
-   "views_24h": null,
+   "views_24h": 92,
    "views_7d": null
   },
   {
@@ -295,6 +297,38 @@
    "article": "learn/en-how-long-count-to-a-million.html",
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=live",
    "publish_at": "2026-12-22 15:30 台北（YouTube 排程）",
+   "views_24h": 257,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-23",
+   "id": "88Cz7D4idRU",
+   "topic": "Say the COLOR, not the word — Chinese edition (only hard if you can read it)",
+   "title": "Say the COLOR, not the word. Chinese edition: only hard if you can read it #shorts #challenge",
+   "bg": "E",
+   "level": "st",
+   "style_note": "E 微距：軟糖特寫背景＋一個大中文色字（紅藍綠黃，字色不同）越來越快；真實元素：念顏色世界榜 1 人、最佳 48.4 秒（12/23 讀）；片尾大字網址 voice-beast.github.io",
+   "music": "Every Step",
+   "made_for_kids": false,
+   "article": "learn/en-stroop-color-word-challenge.html",
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=st",
+   "published": "2026-12-23 約 12:30 台北",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-23",
+   "id": "EzodgW0_6V8",
+   "topic": "Say 1 to 20 out loud in 8 seconds (Sprint sp20, clock starts on first word)",
+   "title": "Can you say 1 to 20 out loud in 8 seconds? The clock starts on your first word #shorts #challenge",
+   "bg": "E",
+   "level": "sp20",
+   "style_note": "E 微距：麥克風網罩特寫（程式畫的金屬網孔，慢慢放大旋轉）＋大數字 1→20、計時條 8 秒、TIME!；真實元素：衝刺世界榜 0 人（12/23）；片尾大字網址",
+   "music": "March On",
+   "made_for_kids": false,
+   "article": "learn/en-how-long-count-to-a-million.html",
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp20",
+   "published": "排程 2026-12-23 13:45 台北",
    "views_24h": null,
    "views_7d": null
   }
@@ -444,12 +478,13 @@
    "theme": "research: exercise (active breaks)",
    "title": "上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗",
    "rescue": {
-    "d": "2026-12-21",
+    "d": "2026-12-23",
     "index": "未編入",
     "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
     "req": true,
-    "title_old": null,
-    "title_new": null
+    "title_old": "上課中間起來動一動，孩子會更專心嗎？3 份研究整理和 1 個課堂實驗",
+    "title_new": "孩子上課不專心怎麼辦？上課中間動一動：3 份研究整理和 1 個課堂實驗",
+    "suggest": "孩子上課不專心怎麼辦"
    },
    "indexnow": "2026-12-21"
   },
@@ -461,12 +496,13 @@
    "impr": null,
    "clicks": null,
    "rescue": {
-    "d": "2026-12-21",
+    "d": "2026-12-23",
     "index": "未編入",
     "detail": "網址不在 Google 服務中（Google 無法辨識的網址、未偵測到 sitemap）",
     "req": true,
-    "title_old": null,
-    "title_new": null
+    "title_old": "滑社群、打電動、看電視，哪一種和孩子不專心最有關？追蹤 8,324 位孩子 4 年的研究",
+    "title_new": "孩子專注力不足和滑手機有關嗎？社群、電玩、電視：追蹤 8,324 位孩子 4 年的研究",
+    "suggest": "孩子專注力不足"
    },
    "indexnow": "2026-12-21"
   },
@@ -852,6 +888,50 @@
     "views": 0,
     "replies": 0
    }
+  },
+  {
+   "date": "2026-12-23",
+   "dau_today": 1,
+   "dau_yesterday": 3,
+   "dau_7d_avg": 0.6,
+   "visitors_today": 1,
+   "visitors_yesterday": 8,
+   "visitors_7d_avg": 2,
+   "played_over_visited_7d": "25%",
+   "from_youtube_7d": 5,
+   "from_invite_7d": 0,
+   "light": "green",
+   "yt_subs": null,
+   "views": {
+    "88Cz7D4idRU": 0,
+    "uf2YHQoTgPQ": 257,
+    "3eo7UhNg-OU": 92,
+    "Q9fdhDeXoyc": 521,
+    "Ao1g03Xx3RY": 1203,
+    "_EuMD6W1WJo": 1033,
+    "mlqXdrbz1UU": 1218,
+    "CokNTxpbPg8": 1237,
+    "r8J1SddB9DU": 1235
+   },
+   "firestore_reads_24h": 156,
+   "rtdb_peak_connections": null,
+   "form_new": 0,
+   "board_players": 10,
+   "board_note": "12/22 新真實玩家：Kid #JIX2（GB）數到 41＝世界榜最遠（超過我們測試裝置 40）、小朋友 #3PG1 念顏色 48.4 秒（st 榜第一位）、小朋友 #Z5D2 擊碎 24.5；衝刺三款、fl 仍 0 人",
+   "threads_followers": 0,
+   "threads_yesterday": {
+    "views": 0,
+    "replies": 0
+   },
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": null,
+    "replies": 0,
+    "note": "瀏覽數讀不到；唯一回覆是我們自己的網址回覆"
+   },
+   "firestore_writes_24h": 22,
+   "firestore_note": "12/23 中午 Chrome 讀：12/22 13:00–12/23 12:00",
+   "form_responses_total": 3
   }
  ],
  "search_checks": [
@@ -1054,6 +1134,13 @@
    "sprint_fl_st": "沒玩（避免佔榜；讓影片『世界榜還沒人』維持真實）",
    "form_test": "not sent (weekly; Sunday)",
    "issue": "無新 bug。發現 DAU 只在一局結束才記 → v23 修"
+  },
+  {
+   "date": "2026-12-23",
+   "site": "v25 上線 SHA-256 一致（index ef09f2…、stats 188998…）",
+   "mode1_kid_anon": "Chrome ?nt=1&l=c1 關卡連結直接開數數；12 → 結束畫面『全世界第 6 名』OK（裝置最好 25）",
+   "nt_funnel": "?nt=1 時 fun_* 沒寫（不算自己）OK",
+   "issue": "無新 bug。注意：擊碎類（mode 2）沒有麥克風時直接結束、不給鍵盤 → 可能漏 DAU，待漏斗數字確認"
   }
  ],
  "threads": [
@@ -1105,6 +1192,12 @@
    "id": "18023693258949722",
    "topic": "middle arrow ← ← → ← ←",
    "text": "五個箭頭只念中間那一個…留 1（孩子）或 2（大人）"
+  },
+  {
+   "d": "2026-12-23",
+   "id": "17902074477413529",
+   "topic": "world board farthest count now 41",
+   "text": "世界排行榜…最遠的紀錄昨天被刷新了：41…留 1（能）或 2（還差一點）"
   }
  ],
  "runs": [
@@ -1395,6 +1488,36 @@
     }
    ],
    "note": "X：沒有人回我們（通知只有 12/10 一則追蹤），今天貼文底下 1 則是我們自己的網址回覆；無限制提示。Firestore 24h 讀 92／寫 15；Realtime 本月最高同時連線 3/100。脆粉絲 0、近 3 天貼文瀏覽 8／0／0、0 回覆。"
+  },
+  {
+   "d": "2026-12-23",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "9",
+    "11",
+    "12a",
+    "12b",
+    "rescue",
+    "999"
+   ],
+   "failed": [
+    {
+     "step": "10",
+     "why": "沒有新觀點，SEO 救援優先，不硬寫"
+    },
+    {
+     "step": "rescue 要求建立索引",
+     "why": "第 1 篇就超過配額（同 Google 帳號各項目共用），明天中午一開始先送"
+    }
+   ],
+   "note": "v25 進站漏斗上線（SHA 一致），之後小修 ?nt=1 時 l=live 也不記。Shorts ① 88Cz7D4idRU 念顏色中文版 E＋Every Step 已公開（說明欄依最強模型改成『研究認為…我們的推測』）② EzodgW0_6V8 8 秒 1→20 E＋March On 排程 13:45。X 貼文＋網址回覆、脆 1 則。SEO：改 2 篇標題、sitemap 重送成功（狀態仍無法擷取）。旁觀者：先補沒麥克風也能玩、Shorts 直達關卡；最強模型：明天先讀漏斗，請創辦人做 YouTube 一次性驗證讓說明欄連結可點；為兒童打造由創辦人決定。"
   }
  ],
  "x": [
@@ -1428,6 +1551,12 @@
    "text": "Say ONLY the middle arrow, out loud. ← ← → ← ← … Our Middle Arrow world board is still empty today. Be #1. 只念中間那個箭頭。",
    "url": "https://x.com/ape20110425/status/2135258206742200471",
    "self_reply": "https://x.com/ape20110425/status/2135258414985163247 (?src=x&l=fl)"
+  },
+  {
+   "d": "2026-12-23",
+   "text": "Say 1 to 20 out loud in 8 seconds. The clock starts on your first word. No skipping. Our Sprint world board is still empty. First to finish is #1. 8 秒內大聲念完 1 到 20，你做得到嗎？",
+   "url": "https://x.com/ape20110425/status/2135594903313015075",
+   "self_reply": "game URL ?src=x&l=sp20"
   }
  ],
  "x_replies": [
@@ -1520,20 +1649,55 @@
    "avgpct": null,
    "views": null,
    "read_after": "2026-12-25"
+  },
+  {
+   "d": "2026-12-23",
+   "v": "88Cz7D4idRU",
+   "type": "E",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-26"
+  },
+  {
+   "d": "2026-12-23",
+   "v": "EzodgW0_6V8",
+   "type": "E",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-26"
   }
  ],
  "dau_log": [
   {
    "d": "2026-12-22",
-   "dau": 0,
-   "avg7": 0,
+   "dau": 3,
+   "avg7": 0.4,
    "action": "v23：DAU 改在念對第一個數字就記（原本要一局結束／按停止才記，數數模式不會失敗，關掉分頁的人漏算）",
    "baseline": {
     "visitors_today": 2,
     "dau": 0,
     "played_over_visited_7d": "0%"
    },
-   "note": "明天比 DAU 與『進站後有玩』比例；若仍 0，下一招：片尾與第一屏大字網址＋進站直接開那一關的『說出 1』提示"
+   "note": "明天比 DAU 與『進站後有玩』比例；若仍 0，下一招：片尾與第一屏大字網址＋進站直接開那一關的『說出 1』提示",
+   "result_next_day": "12/22 最後 DAU 3（訪客 8，進站有玩 3/8）；v23 改量法後第一天，部分是量測修正"
+  },
+  {
+   "d": "2026-12-23",
+   "dau": 1,
+   "avg7": 0.6,
+   "dau_yesterday": 3,
+   "action": "v25 進站漏斗：visits/funtap、funmic、funkb、funlv-日期（按開始、麥克風收得到、改用鍵盤、從關卡連結進站），stats.html 顯示 7 天漏斗；片尾加大字網址 voice-beast.github.io（兩支 Shorts）",
+   "baseline": {
+    "visitors_7d": 16,
+    "dau_7d_sum": 4,
+    "played_over_visited_7d": "25%",
+    "from_youtube_7d": 5
+   },
+   "note": "12/24 先看漏斗斷在哪一步：按開始少→改首頁／第一屏；麥克風少→權限提示或 App 內建瀏覽器；鍵盤多→強化鍵盤玩法也算數。比較 12/24 從 YouTube 來是否增加（片尾大字網址）；12/23 晚 v25 小修：?nt=1 開 ?l=live 也不記 funlv"
   }
  ],
  "feature_queue": [
@@ -1584,7 +1748,7 @@
    ],
    "views": [
     1235,
-    null
+    92
    ],
    "status": "觀察中",
    "note": "v20 fl 小模式從 12/22 看兩週"
@@ -1595,7 +1759,7 @@
     "uf2YHQoTgPQ"
    ],
    "views": [
-    null
+    257
    ],
    "status": "觀察中",
    "note": "v22 從 12/22 看兩週"
@@ -1638,6 +1802,16 @@
    "email": "metalgurl2kttv@gmail.com（Twitch 關於頁 Business Inquiries）",
    "draft": "r-1225512623071462872",
    "status": "草稿，等創辦人看過自己寄"
+  }
+ ],
+ "seo_rescue_log": [
+  {
+   "d": "2026-12-23",
+   "inspected": [
+    "learn/en-stroop-color-word-challenge.html：未編入（Google 無法辨識的網址、未偵測到 sitemap）"
+   ],
+   "req": 0,
+   "note": "要求建立索引第 1 篇就超過配額（同帳號各項目共用）；sitemap 狀態仍『無法擷取』（上次讀取 12/22）；改標題 2 篇；sitemap lastmod 改 12/23 後重送"
   }
  ]
 }
