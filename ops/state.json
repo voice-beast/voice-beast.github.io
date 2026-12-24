@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-23 noon",
- "version": "v25",
+ "updated": "2026-12-24 noon",
+ "version": "v28",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -20,7 +20,8 @@
   "Stardrive",
   "Go Down Swinging (Instrumental)",
   "Every Step",
-  "March On"
+  "March On",
+  "Kurt"
  ],
  "shorts": [
   {
@@ -313,7 +314,7 @@
    "article": "learn/en-stroop-color-word-challenge.html",
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=st",
    "published": "2026-12-23 約 12:30 台北",
-   "views_24h": null,
+   "views_24h": 68,
    "views_7d": null
   },
   {
@@ -329,6 +330,22 @@
    "article": "learn/en-how-long-count-to-a-million.html",
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp20",
    "published": "排程 2026-12-23 13:45 台北",
+   "views_24h": 356,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-24",
+   "id": "s2Mgl1UJp9Q",
+   "topic": "Say 1 to 30 out loud in 10 seconds, in one breath (Sprint sp30)",
+   "title": "Can you say 1 to 30 out loud in 10 seconds? In one breath? #shorts #challenge",
+   "bg": "D",
+   "level": "sp30",
+   "style_note": "D 真遊戲畫面（本機錄製，聲音以程式模擬並標示）＋紅色計時＋片尾大字網址；真實元素：12/24 世界榜 11 位玩家、衝刺 1→30 尚無人完成",
+   "music": "Kurt",
+   "made_for_kids": false,
+   "article": "learn/en-how-long-count-to-a-million.html",
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp30",
+   "published": "2026-12-24 約 12:35 台北",
    "views_24h": null,
    "views_7d": null
   }
@@ -932,6 +949,69 @@
    "firestore_writes_24h": 22,
    "firestore_note": "12/23 中午 Chrome 讀：12/22 13:00–12/23 12:00",
    "form_responses_total": 3
+  },
+  {
+   "date": "2026-12-24",
+   "dau_today": 0,
+   "dau_yesterday": 2,
+   "dau_7d_avg": 0.7,
+   "visitors_today": 0,
+   "visitors_yesterday": 6,
+   "visitors_7d_avg": 3,
+   "played_over_visited_7d": "26%",
+   "from_youtube_yesterday": 5,
+   "from_youtube_7d": 7,
+   "funnel_7d": {
+    "visitors": 19,
+    "level_link": 4,
+    "tap": 1,
+    "mic": 1,
+    "kb": 0,
+    "dau": 5
+   },
+   "funnel_yesterday": {
+    "lv": 4,
+    "tap": 1,
+    "mic": 1,
+    "kb": 0,
+    "dau": 2
+   },
+   "light": "green",
+   "yt_subs": 4,
+   "views": {
+    "EzodgW0_6V8": 356,
+    "88Cz7D4idRU": 68,
+    "uf2YHQoTgPQ": 262,
+    "3eo7UhNg-OU": 613,
+    "Q9fdhDeXoyc": 604,
+    "Ao1g03Xx3RY": 1205,
+    "CokNTxpbPg8": 1237,
+    "r8J1SddB9DU": 1235,
+    "mlqXdrbz1UU": 1219
+   },
+   "firestore_reads_24h": 40,
+   "firestore_writes_24h": 23,
+   "rtdb_peak_connections": null,
+   "form_responses_total": 3,
+   "form_new": 0,
+   "board_players": 11,
+   "board_note": "衝刺三款、fl 仍 0 人；st 1 人",
+   "threads_followers": 0,
+   "threads_yesterday": {
+    "views": 5,
+    "replies": 0
+   },
+   "x_followers": null,
+   "x_yesterday": {
+    "views": 6,
+    "replies": 0,
+    "note": "唯一回覆是我們自己的網址回覆"
+   },
+   "gsc": {
+    "indexed": 8,
+    "clicks_total": 1,
+    "req_today": 4
+   }
   }
  ],
  "search_checks": [
@@ -1141,6 +1221,14 @@
    "mode1_kid_anon": "Chrome ?nt=1&l=c1 關卡連結直接開數數；12 → 結束畫面『全世界第 6 名』OK（裝置最好 25）",
    "nt_funnel": "?nt=1 時 fun_* 沒寫（不算自己）OK",
    "issue": "無新 bug。注意：擊碎類（mode 2）沒有麥克風時直接結束、不給鍵盤 → 可能漏 DAU，待漏斗數字確認"
+  },
+  {
+   "date": "2026-12-24",
+   "site": "v28 上線 SHA-256 一致（index 59de9aad45e4…）",
+   "mode1_kid_anon": "Chrome ?nt=1&l=c1：點中間大磚塊就開始（v28）→ 數到 12 → 結束畫面『全世界第 6 名』OK",
+   "not_done": "大人登入局、直播、多人房今天沒測（時間）",
+   "deep_test": "7b 手機一個畫面不捲動：QA 四支全過（66/84/54/17）",
+   "issue": "無新 bug。QA 抓到：用 transform 縮放脈動會讓按鈕『不穩定』點不到 → 改成只有光暈脈動"
   }
  ],
  "threads": [
@@ -1198,6 +1286,12 @@
    "id": "17902074477413529",
    "topic": "world board farthest count now 41",
    "text": "世界排行榜…最遠的紀錄昨天被刷新了：41…留 1（能）或 2（還差一點）"
+  },
+  {
+   "d": "2026-12-24",
+   "id": "18105087614082051",
+   "topic": "1→30 in 10 s one breath; nobody finished sprint yet",
+   "text": "10 秒內，一口氣大聲念完 1 到 30…留 1（做得到）或 2（還差一點）"
   }
  ],
  "runs": [
@@ -1540,6 +1634,27 @@
     }
    ],
    "note": "X：通知只有 12/10 一則追蹤，今天貼文 4 次瀏覽、底下只有我們自己的網址回覆，沒有人留言給我們；追蹤者 1；無限制提示。"
+  },
+  {
+   "d": "2026-12-24",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "12a",
+    "12b",
+    "999"
+   ],
+   "failed": [],
+   "note": "v28 DAU 那一件（關卡頁開始鍵脈動＋點磚塊開始）。Short s2Mgl1UJp9Q sp30 一口氣 1→30（D＋Kurt）已公開。X 貼文＋網址回覆；脆 1 則；SEO 送索引 4 篇。試玩員只做匿名一局。 最強模型：11 位玩家含測試裝置 → YouTube 說明欄已改；X／脆無法改，記待辦。"
   }
  ],
  "x": [
@@ -1579,6 +1694,12 @@
    "text": "Say 1 to 20 out loud in 8 seconds. The clock starts on your first word. No skipping. Our Sprint world board is still empty. First to finish is #1. 8 秒內大聲念完 1 到 20，你做得到嗎？",
    "url": "https://x.com/ape20110425/status/2135594903313015075",
    "self_reply": "game URL ?src=x&l=sp20"
+  },
+  {
+   "d": "2026-12-24",
+   "text": "Say 1 to 30 out loud in 10 seconds. One breath, if you can. … Nobody on our world board has finished this sprint yet (11 players so far). First one is #1. 10 秒一口氣念完 1 到 30，你做得到嗎？",
+   "url": "https://x.com/ape20110425/status/2135955604225270011",
+   "self_reply": "?src=x&l=sp30"
   }
  ],
  "x_replies": [
@@ -1639,8 +1760,9 @@
    "shown": null,
    "chose": null,
    "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-24"
+   "views": 1205,
+   "read_after": "2026-12-24",
+   "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀"
   },
   {
    "d": "2026-12-21",
@@ -1649,8 +1771,9 @@
    "shown": null,
    "chose": null,
    "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-24"
+   "views": 604,
+   "read_after": "2026-12-24",
+   "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀"
   },
   {
    "d": "2026-12-22",
@@ -1691,6 +1814,16 @@
    "avgpct": null,
    "views": null,
    "read_after": "2026-12-26"
+  },
+  {
+   "d": "2026-12-24",
+   "v": "s2Mgl1UJp9Q",
+   "type": "D",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-27"
   }
  ],
  "dau_log": [
@@ -1720,6 +1853,20 @@
     "from_youtube_7d": 5
    },
    "note": "12/24 先看漏斗斷在哪一步：按開始少→改首頁／第一屏；麥克風少→權限提示或 App 內建瀏覽器；鍵盤多→強化鍵盤玩法也算數。比較 12/24 從 YouTube 來是否增加（片尾大字網址）；12/23 晚 v25 小修：?nt=1 開 ?l=live 也不記 funlv"
+  },
+  {
+   "d": "2026-12-24",
+   "dau": 0,
+   "avg7": 0.7,
+   "dau_yesterday": 2,
+   "action": "v28：關卡頁開始鍵改大、光暈脈動（🎤 點這裡開始，大聲念／Tap here, then say it out loud），點中間大磚塊也能開始",
+   "baseline": {
+    "funnel_yesterday": "關卡連結進站 4 → 按開始 1 → 麥克風 1 → DAU 2",
+    "tap_over_lv": "1/4"
+   },
+   "note": "12/25 比『按開始÷關卡連結進站』是否高於 1/4；沒變就換：偵測 App 內建瀏覽器提示用 Chrome／Safari 開，或 Shorts 置頂留言放關卡網址",
+   "result_next_day": null,
+   "fix_prev": "12/23 最後 DAU 2（中午讀到 1 時未滿一天）"
   }
  ],
  "feature_queue": [
@@ -1834,6 +1981,18 @@
    ],
    "req": 0,
    "note": "要求建立索引第 1 篇就超過配額（同帳號各項目共用）；sitemap 狀態仍『無法擷取』（上次讀取 12/22）；改標題 2 篇；sitemap lastmod 改 12/23 後重送"
+  },
+  {
+   "d": "2026-12-24",
+   "inspected": [
+    "learn/en-stroop-color-word-challenge.html：未編入",
+    "learn/en-how-long-count-to-a-million.html：未編入",
+    "learn/en-exercise-focus-kids.html：未編入",
+    "learn/en-screens-focus-kids.html：未編入"
+   ],
+   "req": 4,
+   "note": "4 篇都『已要求建立索引』（配額沒滿，停在 4 篇是時間）；總覽：已編入 8 頁、點擊 1；sitemap 沒改不重送"
   }
- ]
+ ],
+ "seo_edits": []
 }
