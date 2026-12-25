@@ -1788,6 +1788,25 @@
     }
    ],
    "note": "發現一支不在 state.json 的已排定 Short EZtTGkjA60I（12/25 20:00、sp20 重複、沒有真實元素）→ 改成私人，等創辦人決定。脆 1 則；SEO 送索引 3 篇；bgtest 讀了 12/21、12/22 四支的續看比率。"
+  },
+  {
+   "d": "2026-12-25",
+   "slot": "night",
+   "done": [
+    "12a",
+    "12b"
+   ],
+   "failed": [
+    {
+     "step": "3",
+     "why": "YouTube 每日上傳上限（中午約 12:30 觸發），24 小時內不重試；等創辦人做一次性驗證或明天中午再傳 vb_short_1225_smash.mp4"
+    },
+    {
+     "step": "DAU 一件",
+     "why": "隨 3（今天的 Short）一起延到明天"
+    }
+   ],
+   "note": "X 中午那則其實有發成功（12:31）；補網址回覆。通知 0 則別人回覆，沒有限制提示。"
   }
  ],
  "x": [
@@ -1833,6 +1852,13 @@
    "text": "Say 1 to 30 out loud in 10 seconds. One breath, if you can. … Nobody on our world board has finished this sprint yet (11 players so far). First one is #1. 10 秒一口氣念完 1 到 30，你做得到嗎？",
    "url": "https://x.com/ape20110425/status/2135955604225270011",
    "self_reply": "?src=x&l=sp30"
+  },
+  {
+   "d": "2026-12-25",
+   "text": "6 seconds on the clock. A number or an arrow pops up. Say it out loud. Every right answer buys a little more time. A kid on our world board lasted 24.5 seconds. Can you beat it? 數字或方向跳出來就大聲念，你能撐幾秒？",
+   "url": "https://x.com/ape20110425/status/2136318972660453594",
+   "self_reply": "https://x.com/ape20110425/status/2136357254366650522 (?src=x&l=sm)",
+   "note": "中午按發布後個人頁沒出現，15:00 看已公開（12:31，只有 1 則，沒重複）；網址回覆第二趟補"
   }
  ],
  "x_replies": [
