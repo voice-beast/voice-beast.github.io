@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 noon",
+ "updated": "2026-12-25 noon",
  "version": "v28",
  "music_used": [
   "Blast Off To Glory",
@@ -315,7 +315,8 @@
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=st",
    "published": "2026-12-23 約 12:30 台北",
    "views_24h": 68,
-   "views_7d": null
+   "views_7d": null,
+   "views_48h": 75
   },
   {
    "d": "2026-12-23",
@@ -331,7 +332,8 @@
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp20",
    "published": "排程 2026-12-23 13:45 台北",
    "views_24h": 356,
-   "views_7d": null
+   "views_7d": null,
+   "views_48h": 516
   },
   {
    "d": "2026-12-24",
@@ -346,8 +348,30 @@
    "article": "learn/en-how-long-count-to-a-million.html",
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp30",
    "published": "2026-12-24 約 12:35 台北",
+   "views_24h": 404,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-25",
+   "id": null,
+   "topic": "Smash sm: 6 seconds on the clock, every right answer buys time; a kid on our world board lasted 24.5 s",
+   "title": "6 seconds on the clock. Every right answer buys time. How long can you last? #shorts #challenge",
+   "bg": "E",
+   "level": "sm",
+   "style_note": "E 微距：程式畫的彩色數字珠子景深背景＋一顆金色大珠子（數字／箭頭越來越快）＋計時條加時；真實元素：世界榜擊碎 24.5 秒（UJ9hZ9，12/22，TW）；DAU 一件：整支影片底部常駐大字 play this level free: voice-beast.github.io",
+   "music": null,
+   "made_for_kids": false,
+   "file": "/home/claude/vb_short_1225_smash.mp4（工作階段內）",
+   "status": "未上傳：YouTube『已達每日上傳數量上限』（要一次性驗證或 24 小時後），上傳沒存成；下次可上傳時先發這支（奇數日 E）",
    "views_24h": null,
    "views_7d": null
+  },
+  {
+   "d": "2026-12-25",
+   "id": "EZtTGkjA60I",
+   "topic": "(不是本排程記錄的) 1→20 in 8 s, 'I will trick you'（黃磚吃掉 13）",
+   "status": "發現時是『已排定 12/25 晚上 8:00』，state.json 沒有紀錄、題目與 12/23 sp20 重複、沒有真實元素 → 依『沒有真實元素不上傳』改成『私人』（沒刪除，可隨時改回）；等創辦人決定",
+   "file_name": "voicebeast_ate13_1225.mp4"
   }
  ],
  "mrbeast_commented": [
@@ -1012,6 +1036,71 @@
     "clicks_total": 1,
     "req_today": 4
    }
+  },
+  {
+   "date": "2026-12-25",
+   "dau_today": 0,
+   "dau_yesterday": 0,
+   "dau_7d_avg": 0.7,
+   "visitors_today": 0,
+   "visitors_yesterday": 2,
+   "visitors_7d_avg": 3,
+   "played_over_visited_7d": "28%",
+   "from_youtube_yesterday": 2,
+   "from_youtube_7d": 9,
+   "funnel_7d": {
+    "visitors": 18,
+    "level_link": 6,
+    "tap": 1,
+    "mic": 1,
+    "kb": 0,
+    "dau": 5
+   },
+   "funnel_yesterday": {
+    "lv": 2,
+    "tap": 0,
+    "mic": 0,
+    "kb": 0,
+    "dau": 0
+   },
+   "light": "green",
+   "yt_subs": 4,
+   "views": {
+    "s2Mgl1UJp9Q": 404,
+    "EzodgW0_6V8": 516,
+    "88Cz7D4idRU": 75,
+    "uf2YHQoTgPQ": 267,
+    "3eo7UhNg-OU": 621,
+    "Q9fdhDeXoyc": 610,
+    "Ao1g03Xx3RY": 1212,
+    "mlqXdrbz1UU": 1219,
+    "CokNTxpbPg8": 1237,
+    "r8J1SddB9DU": 1235
+   },
+   "firestore_reads_24h": 50,
+   "firestore_writes_24h": 7,
+   "rtdb_peak_connections": null,
+   "form_responses_total": 3,
+   "form_new": 0,
+   "board_players": 11,
+   "board_note": "世界榜 11 筆（含我們測試裝置）；衝刺三款、fl 0 人；st 1 人；擊碎最長 45.8（不確定是不是測試）、真實孩子 24.5",
+   "threads_followers": 0,
+   "threads_yesterday": {
+    "views": 2,
+    "replies": 0
+   },
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": 7,
+    "replies": 0,
+    "note": "唯一回覆是我們自己的網址回覆"
+   },
+   "gsc": {
+    "indexed_overview": 8,
+    "learn_indexed": "0/16（今天檢查的 4 篇都未編入）",
+    "clicks_total": 1,
+    "req_today": 3
+   }
   }
  ],
  "search_checks": [
@@ -1229,6 +1318,14 @@
    "not_done": "大人登入局、直播、多人房今天沒測（時間）",
    "deep_test": "7b 手機一個畫面不捲動：QA 四支全過（66/84/54/17）",
    "issue": "無新 bug。QA 抓到：用 transform 縮放脈動會讓按鈕『不穩定』點不到 → 改成只有光暈脈動"
+  },
+  {
+   "date": "2026-12-25",
+   "site": "v28 真站",
+   "mode1": "內建瀏覽器 ?nt=1&l=c1：點『🎤 點這裡開始，大聲念』→ feed 1–15 → 停止 → 結束畫面『全世界第 2 名』OK",
+   "not_done": "直播、多人房、大人登入確認今天沒測（時間）",
+   "deep_test": "7b 手機一個畫面不捲動：QA 四支全過（66/84/54/17）＋本機 iPhone 13 尺寸截圖關卡頁 sp30／st 一個畫面",
+   "issue": "無新 bug"
   }
  ],
  "threads": [
@@ -1292,6 +1389,12 @@
    "id": "18105087614082051",
    "topic": "1→30 in 10 s one breath; nobody finished sprint yet",
    "text": "10 秒內，一口氣大聲念完 1 到 30…留 1（做得到）或 2（還差一點）"
+  },
+  {
+   "d": "2026-12-25",
+   "id": "17900585073432077",
+   "topic": "Smash: 6 seconds, every right answer buys time; a kid lasted 24.5 s",
+   "text": "數字或方向跳出來就大聲念…世界排行榜上有個孩子撐了 24.5 秒…留 1（能）或 2（還差一點）"
   }
  ],
  "runs": [
@@ -1655,6 +1758,36 @@
    ],
    "failed": [],
    "note": "v28 DAU 那一件（關卡頁開始鍵脈動＋點磚塊開始）。Short s2Mgl1UJp9Q sp30 一口氣 1→30（D＋Kurt）已公開。X 貼文＋網址回覆；脆 1 則；SEO 送索引 4 篇。試玩員只做匿名一局。 最強模型：11 位玩家含測試裝置 → YouTube 說明欄已改；X／脆無法改，記待辦。"
+  },
+  {
+   "d": "2026-12-25",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "5",
+    "6",
+    "7",
+    "9",
+    "10",
+    "11",
+    "999"
+   ],
+   "failed": [
+    {
+     "step": "3",
+     "why": "Short 做好了（擊碎 sm、E 背景、真實元素 24.5 秒），上傳時 YouTube 顯示『已達每日上傳數量上限』，照規則立刻停、不重試；要一次性驗證（等創辦人）或 24 小時後"
+    },
+    {
+     "step": "12a",
+     "why": "X 貼文按『發布』3 次：CreateTweet 回 200 但個人頁沒有出現（像是被靜默擋下），照規則停這一站；第二趟先看是否有限制，不重複發"
+    },
+    {
+     "step": "DAU 一件",
+     "why": "那一件是今天的 Short（整支常駐網址），隨 3 一起卡住"
+    }
+   ],
+   "note": "發現一支不在 state.json 的已排定 Short EZtTGkjA60I（12/25 20:00、sp20 重複、沒有真實元素）→ 改成私人，等創辦人決定。脆 1 則；SEO 送索引 3 篇；bgtest 讀了 12/21、12/22 四支的續看比率。"
   }
  ],
  "x": [
@@ -1757,43 +1890,47 @@
    "d": "2026-12-21",
    "v": "Ao1g03Xx3RY",
    "type": "E",
-   "shown": null,
-   "chose": null,
+   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
+   "chose": "17.8%",
    "avgpct": null,
-   "views": 1205,
+   "views": 1212,
    "read_after": "2026-12-24",
-   "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀"
+   "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀",
+   "read_d": "2026-12-25"
   },
   {
    "d": "2026-12-21",
    "v": "Q9fdhDeXoyc",
    "type": "D",
-   "shown": null,
-   "chose": null,
+   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
+   "chose": "28.1%",
    "avgpct": null,
-   "views": 604,
+   "views": 610,
    "read_after": "2026-12-24",
-   "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀"
+   "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀",
+   "read_d": "2026-12-25"
   },
   {
    "d": "2026-12-22",
    "v": "3eo7UhNg-OU",
    "type": "D",
-   "shown": null,
-   "chose": null,
+   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
+   "chose": "18.9%",
    "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-25"
+   "views": 621,
+   "read_after": "2026-12-25",
+   "read_d": "2026-12-25"
   },
   {
    "d": "2026-12-22",
    "v": "uf2YHQoTgPQ",
    "type": "D",
-   "shown": null,
-   "chose": null,
+   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
+   "chose": "17.4%",
    "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-25"
+   "views": 267,
+   "read_after": "2026-12-25",
+   "read_d": "2026-12-25"
   },
   {
    "d": "2026-12-23",
@@ -1865,8 +2002,22 @@
     "tap_over_lv": "1/4"
    },
    "note": "12/25 比『按開始÷關卡連結進站』是否高於 1/4；沒變就換：偵測 App 內建瀏覽器提示用 Chrome／Safari 開，或 Shorts 置頂留言放關卡網址",
-   "result_next_day": null,
+   "result_next_day": "12/24 最後 DAU 0、訪客 2、關卡連結進站 2 → 按開始 0。v28 沒看出效果（樣本只有 2）。從 YouTube 來 2＝funlv 2，可能有一部分是連結檢查程式而不是真人（無法分辨）",
    "fix_prev": "12/23 最後 DAU 2（中午讀到 1 時未滿一天）"
+  },
+  {
+   "d": "2026-12-25",
+   "dau": 0,
+   "avg7": 0.7,
+   "dau_yesterday": 0,
+   "action": "做了一支 Short（擊碎 sm，E 背景），整支影片底部常駐大字『play this level free: voice-beast.github.io』（原本只有片尾才有網址）＋片尾大字網址；但 YouTube 顯示『已達每日上傳數量上限』沒上傳成功",
+   "baseline": {
+    "from_youtube_7d": 9,
+    "from_youtube_yesterday": 2,
+    "funnel_yesterday": "lv 2 → tap 0"
+   },
+   "note": "影片能上傳的那天開始比『從 YouTube 來』與 funtap；同時請創辦人做 YouTube 一次性驗證（解除上傳上限＋說明欄連結可點）",
+   "result_next_day": null
   }
  ],
  "feature_queue": [
@@ -1881,7 +2032,7 @@
     997
    ],
    "status": "已做成小模式",
-   "note": "遊戲已有擊碎 數字＋方向 sm；1,071 在 72 小時內破 1,000"
+   "note": "遊戲已有擊碎 數字＋方向 sm；1,071 在 72 小時內破 1,000；12/25 讀 Ao1g03Xx3RY 1,212（續看 17.8%），12/25 做了第二支 sm 題型（未能上傳）"
   },
   {
    "topic": "N 秒內數到 X（衝刺）",
@@ -1896,7 +2047,7 @@
     515
    ],
    "status": "已做成小模式",
-   "note": "sp20/sp30/sp40；世界榜 12/22 都 0 人"
+   "note": "sp20/sp30/sp40；世界榜 12/22 都 0 人；12/25 讀 sp20 516、sp30 404（都低於 800）"
   },
   {
    "topic": "念顏色不念字",
@@ -1992,6 +2143,17 @@
    ],
    "req": 4,
    "note": "4 篇都『已要求建立索引』（配額沒滿，停在 4 篇是時間）；總覽：已編入 8 頁、點擊 1；sitemap 沒改不重送"
+  },
+  {
+   "d": "2026-12-25",
+   "inspected": [
+    "learn/en-active-breaks-focus-kids.html：未編入（Google 無法辨識的網址）",
+    "learn/en-after-school-exercise-focus-kids.html：未編入",
+    "learn/en-count-backwards-challenge.html：未編入",
+    "learn/en-social-media-focus-kids.html：未編入"
+   ],
+   "req": 3,
+   "note": "前 3 篇已要求建立索引，第 4 篇（en-social-media）超過配額，明天先送；總覽已編入 8 頁、點擊 1；sitemap 沒改不重送"
   }
  ],
  "seo_edits": []
