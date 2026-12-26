@@ -67,7 +67,7 @@ try{
  $('#barsD').innerHTML=dd.map(([d,n],i)=>'<i style="height:'+Math.round(n/mx*100)+'%;background:#ffd60a" title="'+d+': '+n+'">'+(n?'<em>'+n+'</em>':'')+(i%5===4?'<span>'+d.slice(5)+'</span>':'')+'</i>').join('');
  const week=days.slice(-7).map(x=>x[0]),sum=k=>week.reduce((a,d)=>a+(m[k+'-'+d]||0),0),td=days[29][0];
  $('#src').textContent='從 YouTube 來 From YouTube：今天 '+(m['yt-'+td]||0)+'・7 天 '+sum('yt')+'　｜　從邀請連結來 From invite links：今天 '+(m['room-'+td]||0)+'・7 天 '+sum('room');
- const F=$('#fun');if(F){const ft=k=>(m['fun'+k+'-'+td]||0),f7=k=>sum('fun'+k);F.textContent='進站漏斗 Funnel（7 天）：訪客 '+v7+' → 從關卡連結進站 '+f7('lv')+' → 按開始 '+f7('tap')+' → 麥克風收得到 '+f7('mic')+'／改用鍵盤 '+f7('kb')+' → 念對 1 個數字（DAU）'+p7+'　｜　今天：按開始 '+ft('tap')+'・麥克風 '+ft('mic')+'・鍵盤 '+ft('kb')+'・DAU '+dT+'（2026-12-23 v25 起記）'}
+ const F=$('#fun');if(F){const ft=k=>(m['fun'+k+'-'+td]||0),f7=k=>sum('fun'+k);F.textContent='進站漏斗 Funnel（7 天）：訪客 '+v7+' → 從關卡連結進站 '+f7('lv')+' → 按開始 '+f7('tap')+' → 麥克風收得到 '+f7('mic')+'／改用鍵盤 '+f7('kb')+' → 念對 1 個數字（DAU）'+p7+'・App 內建瀏覽器開的 '+f7('app')+'　｜　今天：按開始 '+ft('tap')+'・麥克風 '+ft('mic')+'・鍵盤 '+ft('kb')+'・DAU '+dT+'（2026-12-23 v25 起記）'}
  const c=await fs.getCountFromServer(fs.collection(db,'players'));$('#players').textContent=c.data().count.toLocaleString('en-US');
  const L=$('#light');
  if(avg7>1000){L.className='light r';L.textContent='🔴 紅燈：近 7 天平均 '+avg7+' 人／天，該請 IT 團隊進來了。Red: time to bring in the IT team.'}
