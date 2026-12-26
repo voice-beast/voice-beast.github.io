@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-26 night",
  "version": "v30",
  "music_used": [
   "Blast Off To Glory",
@@ -1130,21 +1130,22 @@
   },
   {
    "date": "2026-12-26",
-   "dau_today": 0,
+   "dau_today": 1,
    "dau_yesterday": 0,
-   "dau_7d_avg": 0.7,
-   "visitors_today": 1,
+   "dau_7d_avg": 0.9,
+   "visitors_today": 3,
    "visitors_yesterday": 0,
    "visitors_7d_avg": 3,
-   "played_over_visited_7d": "26%",
-   "from_youtube_7d": 9,
+   "played_over_visited_7d": "29%",
+   "from_youtube_7d": 11,
    "funnel_7d": {
-    "visitors": 19,
-    "level_link": 6,
-    "tap": 1,
-    "mic": 1,
+    "visitors": 21,
+    "level_link": 8,
+    "tap": 2,
+    "mic": 2,
     "kb": 0,
-    "dau": 5
+    "dau": 6,
+    "funapp": 0
    },
    "light": "green",
    "yt_subs": 4,
@@ -1159,12 +1160,12 @@
     "Ao1g03Xx3RY": 1205,
     "-p49RBa9TYQ": 8
    },
-   "board_players": 11,
+   "board_players": 12,
    "board_note": "11 筆含測試裝置；擊碎真實孩子 24.5；st 一筆 48.4（不確定是否測試）",
-   "firestore_reads_24h": null,
-   "rtdb_peak_connections": null,
-   "form_new": null,
-   "threads_followers": null,
+   "firestore_reads_24h": 96,
+   "rtdb_peak_connections": 3,
+   "form_new": 0,
+   "threads_followers": 0,
    "x_followers": 1,
    "x_yesterday": {
     "views": null,
@@ -1176,7 +1177,29 @@
     "learn_indexed": "0/16（今天查的 2 篇未編入）",
     "clicks_total": 1,
     "req_today": 2
-   }
+   },
+   "from_youtube_today": 2,
+   "firestore_writes_24h": 16,
+   "threads_posts": {
+    "12-24": {
+     "views": 3,
+     "replies": 0
+    },
+    "12-25": {
+     "views": 7,
+     "replies": 0
+    },
+    "12-26": {
+     "views": 7,
+     "replies": 0
+    }
+   },
+   "x_today_post": {
+    "views": 10,
+    "replies_from_others": 0
+   },
+   "yt_retention": "未讀到",
+   "night_update": "23:30 台北第二趟補"
   }
  ],
  "search_checks": [
@@ -1926,6 +1949,17 @@
     }
    ],
    "note": "v30＝耳朵 2（另一工作階段 v29）＋App 內建瀏覽器提示。Short tmM9zNYzDOw 擊碎 sm（D＋Blast Off To Glory）已公開。X＋網址回覆；脆 1 則；SEO 送索引 2。內建瀏覽器連不上，全用 Chrome。發現不明公開長片 -p49RBa9TYQ 與 EZtTGkjA60I 被改回公開。"
+  },
+  {
+   "d": "2026-12-26",
+   "slot": "night",
+   "done": [
+    "12b",
+    "1 回饋表單",
+    "5 部分數字"
+   ],
+   "failed": [],
+   "note": "表單 0 則新回應（只有 3 則舊的，含 2 則 TEST）；Firestore 24h 讀 96／寫 16；RTDB 本期最高同時 3/100；脆粉絲 0、12/25 貼文 7 瀏覽 0 回覆；X 今天貼文 10 瀏覽、0 則別人回覆；YouTube 看完比例未讀到（非必要）"
   }
  ],
  "x": [
@@ -2183,8 +2217,8 @@
   },
   {
    "d": "2026-12-26",
-   "dau": 0,
-   "avg7": 0.7,
+   "dau": 1,
+   "avg7": 0.9,
    "dau_yesterday": 0,
    "action": "v30：偵測 App 內建瀏覽器（Instagram／Threads／X／FB／LINE／Android WebView）頂端黃條提示『麥克風可能不能用 → ⋯ 用瀏覽器開啟／複製連結』，計數 visits/funapp-日期；另發 12/25 沒發成的擊碎 Short（整支常駐網址）",
    "baseline": {
@@ -2192,7 +2226,8 @@
     "from_youtube_7d": 9,
     "funapp_7d": 0
    },
-   "note": "12/27 看 funapp 有沒有數字：有→App 內開的人真的存在，再看他們有沒有變 DAU；同時比『從 YouTube 來』（今天 Short 有整支常駐網址）。另：另一個工作階段 12/26 上線耳朵 2（kw/），可能讓聽不到的人變少，比較時寫明"
+   "note": "12/27 看 funapp 有沒有數字：有→App 內開的人真的存在，再看他們有沒有變 DAU；同時比『從 YouTube 來』（今天 Short 有整支常駐網址）。另：另一個工作階段 12/26 上線耳朵 2（kw/），可能讓聽不到的人變少，比較時寫明",
+   "night_note": "23:30 DAU 1、從 YouTube 來今天 2（7 天 11，中午前是 9）、funapp 0；擊碎 Short 有整支常駐網址，當天就有 2 位從 YouTube 進站"
   }
  ],
  "feature_queue": [
