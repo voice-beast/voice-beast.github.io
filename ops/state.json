@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-25 noon",
- "version": "v28",
+ "updated": "2026-12-26",
+ "version": "v30",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -21,7 +21,8 @@
   "Go Down Swinging (Instrumental)",
   "Every Step",
   "March On",
-  "Kurt"
+  "Kurt",
+  "Blast Off To Glory"
  ],
  "shorts": [
   {
@@ -333,7 +334,8 @@
    "published": "排程 2026-12-23 13:45 台北",
    "views_24h": 356,
    "views_7d": null,
-   "views_48h": 516
+   "views_48h": 516,
+   "views_72h": 517
   },
   {
    "d": "2026-12-24",
@@ -349,7 +351,8 @@
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp30",
    "published": "2026-12-24 約 12:35 台北",
    "views_24h": 404,
-   "views_7d": null
+   "views_7d": null,
+   "views_48h": 407
   },
   {
    "d": "2026-12-25",
@@ -362,7 +365,7 @@
    "music": null,
    "made_for_kids": false,
    "file": "/home/claude/vb_short_1225_smash.mp4（工作階段內）",
-   "status": "未上傳：YouTube『已達每日上傳數量上限』（要一次性驗證或 24 小時後），上傳沒存成；下次可上傳時先發這支（奇數日 E）",
+   "status": "沒上傳。新工作階段裡檔案已不在，12/26 重做成 D 版（真遊戲畫面）tmM9zNYzDOw",
    "views_24h": null,
    "views_7d": null
   },
@@ -370,8 +373,31 @@
    "d": "2026-12-25",
    "id": "EZtTGkjA60I",
    "topic": "(不是本排程記錄的) 1→20 in 8 s, 'I will trick you'（黃磚吃掉 13）",
-   "status": "發現時是『已排定 12/25 晚上 8:00』，state.json 沒有紀錄、題目與 12/23 sp20 重複、沒有真實元素 → 依『沒有真實元素不上傳』改成『私人』（沒刪除，可隨時改回）；等創辦人決定",
-   "file_name": "voicebeast_ate13_1225.mp4"
+   "status": "發現時是『已排定 12/25 晚上 8:00』，state.json 沒有紀錄、題目與 12/23 sp20 重複、沒有真實元素 → 依『沒有真實元素不上傳』改成『私人』（沒刪除，可隨時改回）；等創辦人決定；12/26 看到已是『公開』、1,201 觀看（不是本排程改回的，可能是創辦人）",
+   "file_name": "voicebeast_ate13_1225.mp4",
+   "views_24h": 1201
+  },
+  {
+   "d": "2026-12-26",
+   "id": "tmM9zNYzDOw",
+   "topic": "Smash sm: 6 seconds on the clock, every right answer buys time; a kid on our world board lasted 24.5 s",
+   "title": "6 seconds on the clock. Every right answer buys time. How long can you last? #shorts #challenge",
+   "bg": "D",
+   "level": "sm",
+   "style_note": "D 真遊戲畫面（本機 Playwright 即時錄，聲音以程式模擬並標示），0 秒黃色大字鉤子、3 秒起紅字真實元素 24.5 秒、整支底部常駐大字網址、跳掉等時間到的空檔，片尾 YOUR TURN＋點頭像＋大字網址；14.9 秒",
+   "music": "Blast Off To Glory",
+   "made_for_kids": false,
+   "article": "learn/en-count-backwards-challenge.html",
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sm",
+   "published": "2026-12-26 約 13:20 台北",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-26",
+   "id": "-p49RBa9TYQ",
+   "topic": "(不是本排程上傳的) 長片 3:45『10-Level Focus Challenge: Say It Out Loud』",
+   "status": "12/26 發現已公開、8 觀看；長片暫停中，本排程沒有上傳也沒有改動，等創辦人說明"
   }
  ],
  "mrbeast_commented": [
@@ -1101,6 +1127,56 @@
     "clicks_total": 1,
     "req_today": 3
    }
+  },
+  {
+   "date": "2026-12-26",
+   "dau_today": 0,
+   "dau_yesterday": 0,
+   "dau_7d_avg": 0.7,
+   "visitors_today": 1,
+   "visitors_yesterday": 0,
+   "visitors_7d_avg": 3,
+   "played_over_visited_7d": "26%",
+   "from_youtube_7d": 9,
+   "funnel_7d": {
+    "visitors": 19,
+    "level_link": 6,
+    "tap": 1,
+    "mic": 1,
+    "kb": 0,
+    "dau": 5
+   },
+   "light": "green",
+   "yt_subs": 4,
+   "views": {
+    "EZtTGkjA60I": 1201,
+    "s2Mgl1UJp9Q": 407,
+    "EzodgW0_6V8": 517,
+    "88Cz7D4idRU": 74,
+    "uf2YHQoTgPQ": 262,
+    "3eo7UhNg-OU": 609,
+    "Q9fdhDeXoyc": 604,
+    "Ao1g03Xx3RY": 1205,
+    "-p49RBa9TYQ": 8
+   },
+   "board_players": 11,
+   "board_note": "11 筆含測試裝置；擊碎真實孩子 24.5；st 一筆 48.4（不確定是否測試）",
+   "firestore_reads_24h": null,
+   "rtdb_peak_connections": null,
+   "form_new": null,
+   "threads_followers": null,
+   "x_followers": 1,
+   "x_yesterday": {
+    "views": null,
+    "replies": 0,
+    "note": "通知『提及』空白，沒有人留言給我們"
+   },
+   "gsc": {
+    "indexed_overview": 8,
+    "learn_indexed": "0/16（今天查的 2 篇未編入）",
+    "clicks_total": 1,
+    "req_today": 2
+   }
   }
  ],
  "search_checks": [
@@ -1326,6 +1402,14 @@
    "not_done": "直播、多人房、大人登入確認今天沒測（時間）",
    "deep_test": "7b 手機一個畫面不捲動：QA 四支全過（66/84/54/17）＋本機 iPhone 13 尺寸截圖關卡頁 sp30／st 一個畫面",
    "issue": "無新 bug"
+  },
+  {
+   "date": "2026-12-26",
+   "site": "v30 上線 SHA-256 一致（index 2d958fe50358…）",
+   "mode1": "Chrome ?nt=1&l=c1&inapp=1：黃條出現、kw/lex.js 有載入；feed 1–12 → 停止 → 結束畫面『全世界第 6 名』OK",
+   "not_done": "直播、多人房、大人登入局沒測（內建瀏覽器連不上）",
+   "deep_test": "7b 手機一個畫面不捲動：本機 390×844／740×360 在 App 模式黃條為浮層、不影響捲動",
+   "issue": "自己造成的：v29 上傳時蓋掉另一個工作階段同時上線的耳朵 2（約 12 分鐘），已合併成 v30 修好。qa_ear 兩次各有 1 項偶發 FAIL（fl ef 8/12、count 1-20 zk 漏 4 和 9），exit 0"
   }
  ],
  "threads": [
@@ -1395,6 +1479,12 @@
    "id": "17900585073432077",
    "topic": "Smash: 6 seconds, every right answer buys time; a kid lasted 24.5 s",
    "text": "數字或方向跳出來就大聲念…世界排行榜上有個孩子撐了 24.5 秒…留 1（能）或 2（還差一點）"
+  },
+  {
+   "d": "2026-12-26",
+   "id": "18437430235151953",
+   "topic": "Smash 6 s, can your kid last 10 s",
+   "text": "時間條只有 6 秒…念對就多一點時間…你家孩子能撐過 10 秒嗎？留 1（能）或 2（還差一點）"
   }
  ],
  "runs": [
@@ -1807,6 +1897,35 @@
     }
    ],
    "note": "X 中午那則其實有發成功（12:31）；補網址回覆。通知 0 則別人回覆，沒有限制提示。"
+  },
+  {
+   "d": "2026-12-26",
+   "slot": "noon",
+   "done": [
+    "1",
+    "1b",
+    "2",
+    "3",
+    "5",
+    "6",
+    "7",
+    "10",
+    "11",
+    "12a",
+    "12b",
+    "999"
+   ],
+   "failed": [
+    {
+     "step": "1 回饋表單",
+     "why": "本趟沒讀 Google 表單回應（時間），第二趟補"
+    },
+    {
+     "step": "5 部分數字",
+     "why": "Firebase 用量、脆數字（Windsor）、YouTube 單支看完比例沒讀，第二趟補"
+    }
+   ],
+   "note": "v30＝耳朵 2（另一工作階段 v29）＋App 內建瀏覽器提示。Short tmM9zNYzDOw 擊碎 sm（D＋Blast Off To Glory）已公開。X＋網址回覆；脆 1 則；SEO 送索引 2。內建瀏覽器連不上，全用 Chrome。發現不明公開長片 -p49RBa9TYQ 與 EZtTGkjA60I 被改回公開。"
   }
  ],
  "x": [
@@ -1859,6 +1978,13 @@
    "url": "https://x.com/ape20110425/status/2136318972660453594",
    "self_reply": "https://x.com/ape20110425/status/2136357254366650522 (?src=x&l=sm)",
    "note": "中午按發布後個人頁沒出現，15:00 看已公開（12:31，只有 1 則，沒重複）；網址回覆第二趟補"
+  },
+  {
+   "d": "2026-12-26",
+   "text": "Say the COLOR, not the word. Out loud. Sounds easy? In J. R. Stroop's 1935 study, naming the ink colors of clashing color words took about 110 seconds, vs 63 for plain color patches. Your brain wants to read. How long can you last? 念顏色，不要念字。你能撐多久？",
+   "url": "https://x.com/ape20110425/status/2136694534180655193",
+   "self_reply": "?src=x&l=st + learn/en-stroop-color-word-challenge.html",
+   "note": "發布後約 1 分鐘才出現在個人頁"
   }
  ],
  "x_replies": [
@@ -1987,6 +2113,16 @@
    "avgpct": null,
    "views": null,
    "read_after": "2026-12-27"
+  },
+  {
+   "d": "2026-12-26",
+   "v": "tmM9zNYzDOw",
+   "type": "D",
+   "shown": null,
+   "chose": null,
+   "avgpct": null,
+   "views": null,
+   "read_after": "2026-12-29"
   }
  ],
  "dau_log": [
@@ -2043,7 +2179,20 @@
     "funnel_yesterday": "lv 2 → tap 0"
    },
    "note": "影片能上傳的那天開始比『從 YouTube 來』與 funtap；同時請創辦人做 YouTube 一次性驗證（解除上傳上限＋說明欄連結可點）",
-   "result_next_day": null
+   "result_next_day": "12/25 最後 DAU 0、訪客 0（影片沒上傳，無法比較）"
+  },
+  {
+   "d": "2026-12-26",
+   "dau": 0,
+   "avg7": 0.7,
+   "dau_yesterday": 0,
+   "action": "v30：偵測 App 內建瀏覽器（Instagram／Threads／X／FB／LINE／Android WebView）頂端黃條提示『麥克風可能不能用 → ⋯ 用瀏覽器開啟／複製連結』，計數 visits/funapp-日期；另發 12/25 沒發成的擊碎 Short（整支常駐網址）",
+   "baseline": {
+    "funnel_7d": "訪客 19 → 關卡連結 6 → 按開始 1 → 麥克風 1／鍵盤 0 → DAU 5",
+    "from_youtube_7d": 9,
+    "funapp_7d": 0
+   },
+   "note": "12/27 看 funapp 有沒有數字：有→App 內開的人真的存在，再看他們有沒有變 DAU；同時比『從 YouTube 來』（今天 Short 有整支常駐網址）。另：另一個工作階段 12/26 上線耳朵 2（kw/），可能讓聽不到的人變少，比較時寫明"
   }
  ],
  "feature_queue": [
@@ -2180,6 +2329,15 @@
    ],
    "req": 3,
    "note": "前 3 篇已要求建立索引，第 4 篇（en-social-media）超過配額，明天先送；總覽已編入 8 頁、點擊 1；sitemap 沒改不重送"
+  },
+  {
+   "d": "2026-12-26",
+   "inspected": [
+    "learn/en-social-media-focus-kids.html：未編入（Google 無法辨識的網址）",
+    "learn/exercise-focus-kids.html：未編入"
+   ],
+   "req": 2,
+   "note": "兩篇都『已要求建立索引』（exercise-focus-kids 第一次送成）；總覽已編入 8 頁、點擊 1；sitemap 沒改不重送；時間上限停在 2 篇"
   }
  ],
  "seo_edits": []
