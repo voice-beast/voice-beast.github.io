@@ -391,13 +391,38 @@
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sm",
    "published": "2026-12-26 約 13:20 台北",
    "views_24h": null,
-   "views_7d": null
+   "views_7d": null,
+   "status": "失敗品（遊戲只佔左上四分之一）。12/27 改成私人，67 觀看，不列入成效比較；由 dL01YwK2smw 取代"
   },
   {
    "d": "2026-12-26",
    "id": "-p49RBa9TYQ",
    "topic": "(不是本排程上傳的) 長片 3:45『10-Level Focus Challenge: Say It Out Loud』",
    "status": "12/26 發現已公開、8 觀看；長片暫停中，本排程沒有上傳也沒有改動，等創辦人說明"
+  },
+  {
+   "d": "2026-12-27",
+   "id": "dL01YwK2smw",
+   "topic": "Smash sm: right answer = more time; last one looks like 9 but the brick is upside down: 6",
+   "title": "Say it out loud before time runs out. Did the last one trick you? #shorts #challenge",
+   "bg": "動畫（固定 3D 磚塊主角＋磚牆）",
+   "level": "sm",
+   "s5": true,
+   "five": {
+    "hero": "固定磚塊",
+    "a1": "9",
+    "a2": "6（磚塊倒立）",
+    "end": "YOUR TURN＋點頭像",
+    "hook": "SAY IT OUT LOUD before time runs out!",
+    "music_stop": 9.25
+   },
+   "music": "自製節拍，不用再加音樂庫",
+   "made_for_kids": false,
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sm",
+   "published": "2026-12-27 台北",
+   "status": "12/27 當天的 Short 已上，中午排程不要再上傳第二支",
+   "views_24h": null,
+   "views_7d": null
   }
  ],
  "mrbeast_commented": [
