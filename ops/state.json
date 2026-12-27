@@ -376,7 +376,11 @@
    "topic": "(不是本排程記錄的) 1→20 in 8 s, 'I will trick you'（黃磚吃掉 13）",
    "status": "發現時是『已排定 12/25 晚上 8:00』，state.json 沒有紀錄、題目與 12/23 sp20 重複、沒有真實元素 → 依『沒有真實元素不上傳』改成『私人』（沒刪除，可隨時改回）；等創辦人決定；12/26 看到已是『公開』、1,201 觀看（不是本排程改回的，可能是創辦人）",
    "file_name": "voicebeast_ate13_1225.mp4",
-   "views_24h": 1201
+   "views_24h": 1201,
+   "stay_ratio": "26.6%",
+   "avg_view_pct": "99%",
+   "avg_view_sec": 14,
+   "likes": 6
   },
   {
    "d": "2026-12-26",
@@ -424,7 +428,12 @@
    "status": "12/27 當天的 Short 已上，中午排程不要再上傳第二支",
    "views_24h": null,
    "views_7d": null,
-   "views_12h": 922
+   "views_12h": 922,
+   "views_15h": 929,
+   "stay_ratio": "36.8%",
+   "avg_view_sec": 11,
+   "likes": 6,
+   "subs_gained": 1
   }
  ],
  "mrbeast_commented": [
@@ -1256,7 +1265,7 @@
    "light": "green",
    "yt_subs": 4,
    "views": {
-    "dL01YwK2smw": 922,
+    "dL01YwK2smw": 929,
     "EZtTGkjA60I": 1199,
     "s2Mgl1UJp9Q": 407,
     "EzodgW0_6V8": 519,
@@ -1298,9 +1307,54 @@
     "req_today": 0,
     "clicks_total": 1
    },
-   "firestore_reads_24h": null,
-   "rtdb_peak_connections": null,
-   "note": "中午讀；Firebase 用量本趟沒讀"
+   "firestore_reads_24h": 157,
+   "rtdb_peak_connections": 3,
+   "note": "中午讀；Firebase 用量與 YouTube 觀看比例由 15:00 第二趟補上",
+   "firestore_writes_24h": 4,
+   "rtdb_note": "本帳單週期最高 3/100，圖表資料到 12/22 左右",
+   "yt_retention": {
+    "Ao1g03Xx3RY": {
+     "stay": "17.9%",
+     "avg_pct": "74%"
+    },
+    "Q9fdhDeXoyc": {
+     "stay": "28.4%",
+     "avg_pct": "65%"
+    },
+    "3eo7UhNg-OU": {
+     "stay": "19.0%",
+     "avg_pct": "73%"
+    },
+    "uf2YHQoTgPQ": {
+     "stay": "17.4%",
+     "avg_pct": "80%"
+    },
+    "88Cz7D4idRU": {
+     "stay": "32.9%",
+     "avg_pct": "65%"
+    },
+    "EzodgW0_6V8": {
+     "stay": "19.6%",
+     "avg_pct": "64%"
+    },
+    "s2Mgl1UJp9Q": {
+     "stay": "18.8%",
+     "avg_pct": "59%"
+    },
+    "dL01YwK2smw": {
+     "stay": "36.8%",
+     "avg_pct": null
+    },
+    "EZtTGkjA60I": {
+     "stay": "26.6%",
+     "avg_pct": "99%"
+    }
+   },
+   "x_today_post": {
+    "views": 3,
+    "replies_from_others": 0
+   },
+   "night_update": "15:10 台北第二趟補"
   }
  ],
  "search_checks": [
@@ -1540,8 +1594,10 @@
    "site": "v31→v32 上線 SHA-256 一致（index a55483c0779f…）",
    "mode1": "內建瀏覽器 ?nt=1&l=c1：點開始 → feed 1–11 → 停止 → 結束畫面『全世界第 3 名』OK",
    "deep_test": "7b 手機一個畫面：本機 390×844 截 ?l=sm／sp30（中英）一個畫面，發現擊碎沒有規則說明 → v32 修",
-   "not_done": "直播、多人房、大人登入局、Chrome 未登入小孩局今天沒測（時間）；plays.html 要 bin@ Google 登入（OAuth 留給創辦人）沒讀",
-   "issue": "擊碎關卡頁沒有規則（已修 v32）"
+   "not_done": "大人登入局、Chrome 未登入小孩局上榜今天沒測；plays.html 要 bin@ Google 登入（OAuth 留給創辦人）沒讀",
+   "issue": "擊碎關卡頁沒有規則（已修 v32）",
+   "live": "OK：內建瀏覽器開直播房（代號、QR 正常），Chrome 當觀眾 → 在線 1 人 → 1 念到 9 兩邊同步、排名 ×8；按 ✕ 關房，觀眾看到「這場直播結束了」",
+   "room": "OK：房間 99 兩個瀏覽器同房在線 2 人、3→6 兩邊同步（1/2 人念到，3 秒後往下）、離開後在線變 1、結束畫面正常；麥克風被擋時有清楚說明"
   }
  ],
  "threads": [
@@ -2106,6 +2162,18 @@
    ],
    "fix": "陷阱結尾有效：dL01YwK2smw（最後一塊磚看起來 9 其實是倒過來的 6）12 小時 922，接近 EZtTGkjA60I（I will trick you）1,199，平常沒陷阱的 400–600；下一支照檢討：規則一聽就懂＋中間或最後藏一個陷阱＋標題問『有被騙到嗎』，題目換成衝刺或念顏色（遊戲裡已有、進站玩得到）",
    "note": "今天的 Short 00:12 由另一工作階段上傳，中午不再傳。v32 擊碎關卡頁加規則。X 週里程碑＋網址回覆；脆 1 則；週報草稿（第二封）。SEO 查 2 篇都已編入。"
+  },
+  {
+   "d": "2026-12-27",
+   "slot": "night",
+   "done": [
+    "12b",
+    "5 部分數字",
+    "1b 直播與多人房"
+   ],
+   "failed": [],
+   "fix": "有陷阱的兩支，滑到時留下來看的比率 36.8%（dL01YwK2smw）、26.6%（EZtTGkjA60I，平均看完 99%），沒陷阱的大多 17–20%、看完 59–80%（例外 Q9fdhDeXoyc 28.4%、88Cz7D4idRU 32.9% 但只有 74 觀看；陷阱只有 2 支，是推測）。下一支：題目換成念顏色或衝刺，保留最後一題的陷阱，長度 14 秒左右；929 觀看今天 0 人進站，片尾把「點頭像」和「同一關免費玩」提早到揭曉答案的那一刻",
+   "note": "X 0 則別人回覆、沒有限制提示。Firestore 24h 讀 157／寫 4。bgtest 7 支的留看比率與平均觀看比例補齊，12/28 可判定；E 平均約 23.5%、D 約 20.9%，差很小，影片手法（陷阱）比背景影響大。YouTube 頻道原本在別的頻道，已切到 VB 讀數字"
   }
  ],
  "x": [
@@ -2229,77 +2297,80 @@
    "d": "2026-12-21",
    "v": "Ao1g03Xx3RY",
    "type": "E",
-   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
-   "chose": "17.8%",
-   "avgpct": null,
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
+   "chose": "17.9%",
+   "avgpct": "74%",
    "views": 1212,
    "read_after": "2026-12-24",
    "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀",
-   "read_d": "2026-12-25"
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-21",
    "v": "Q9fdhDeXoyc",
    "type": "D",
-   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
-   "chose": "28.1%",
-   "avgpct": null,
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
+   "chose": "28.4%",
+   "avgpct": "65%",
    "views": 610,
    "read_after": "2026-12-24",
    "note": "12/24 中午：觀看已記；『在動態消息中顯示／選擇觀看比例』未讀到（時間），下趟讀",
-   "read_d": "2026-12-25"
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-22",
    "v": "3eo7UhNg-OU",
    "type": "D",
-   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
-   "chose": "18.9%",
-   "avgpct": null,
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
+   "chose": "19.0%",
+   "avgpct": "73%",
    "views": 621,
    "read_after": "2026-12-25",
-   "read_d": "2026-12-25"
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-22",
    "v": "uf2YHQoTgPQ",
    "type": "D",
-   "shown": "未讀到（Studio 總覽只有續看觀眾比率，沒有在動態消息中顯示）",
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
    "chose": "17.4%",
-   "avgpct": null,
+   "avgpct": "80%",
    "views": 267,
    "read_after": "2026-12-25",
-   "read_d": "2026-12-25"
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-23",
    "v": "88Cz7D4idRU",
    "type": "E",
-   "shown": null,
-   "chose": null,
-   "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-26"
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
+   "chose": "32.9%",
+   "avgpct": "65%",
+   "views": 74,
+   "read_after": "2026-12-26",
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-23",
    "v": "EzodgW0_6V8",
    "type": "E",
-   "shown": null,
-   "chose": null,
-   "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-26"
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
+   "chose": "19.6%",
+   "avgpct": "64%",
+   "views": 519,
+   "read_after": "2026-12-26",
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-24",
    "v": "s2Mgl1UJp9Q",
    "type": "D",
-   "shown": null,
-   "chose": null,
-   "avgpct": null,
-   "views": null,
-   "read_after": "2026-12-27"
+   "shown": "未讀到（Studio 沒有顯示次數，只有續看觀眾比率）",
+   "chose": "18.8%",
+   "avgpct": "59%",
+   "views": 407,
+   "read_after": "2026-12-27",
+   "read_d": "2026-12-27"
   },
   {
    "d": "2026-12-26",
@@ -2316,9 +2387,9 @@
    "v": "dL01YwK2smw",
    "type": "動畫（非 E／D）",
    "shown": null,
-   "chose": null,
-   "avgpct": null,
-   "views": 922,
+   "chose": "36.8%",
+   "avgpct": "未讀到（尚未就緒，續看率最多 2 天才有；平均觀看 11 秒／14 秒片）",
+   "views": 929,
    "read_after": "2026-12-30",
    "note": "12/27 單日應為 E，但這支由另一個工作階段做；12/28 判定時寫明"
   }
@@ -2404,7 +2475,8 @@
     "yesterday": "lv 2 → tap 1 → mic 1 → dau 1",
     "funapp_7d": 0
    },
-   "note": "12/28 比『按開始÷關卡連結進站』（今天前 2/8）與昨天 DAU；v30 App 內建瀏覽器提示 7 天 0 次 → 從 App 開的人目前不存在，不是斷點"
+   "note": "12/28 比『按開始÷關卡連結進站』（今天前 2/8）與昨天 DAU；v30 App 內建瀏覽器提示 7 天 0 次 → 從 App 開的人目前不存在，不是斷點",
+   "night_note": "15:10 DAU 0、訪客 0、從 YouTube 來今天 0（7 天 11）。今天 Short 929 觀看、留下來看 36.8% 是近期最高，但到現在沒有人進站：影片有人看完，斷在「看完→點頭像進站」"
   }
  ],
  "feature_queue": [
