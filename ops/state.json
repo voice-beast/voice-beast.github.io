@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 noon",
+ "updated": "2026-12-28 15:20",
  "version": "v32",
  "music_used": [
   "Blast Off To Glory",
@@ -433,7 +433,56 @@
    "stay_ratio": "36.8%",
    "avg_view_sec": 11,
    "likes": 6,
-   "subs_gained": 1
+   "subs_gained": 1,
+   "views_38h": 954,
+   "avg_view_pct": "80.8%"
+  },
+  {
+   "d": "2026-12-28",
+   "id": "rXf6UaT5W9c",
+   "topic": "Say the color, not the word; the last one (YELLOW in yellow) has no trick at all",
+   "title": "Say the COLOR, not the word. I will trick you on the last one #shorts #challenge",
+   "level": "st",
+   "bg": "動畫（固定 3D 磚塊＋藍色磚牆）",
+   "s5": true,
+   "five": {
+    "hero": "固定磚塊",
+    "a1": "12 OUT OF 12",
+    "a2": "YELLOW 就是黃色，沒有陷阱",
+    "end": "2.5 秒",
+    "hook": "SAY THE COLOR NOT THE WORD＋I WILL TRICK YOU",
+    "music_stop": 11.3
+   },
+   "music": "自製節拍",
+   "made_for_kids": false,
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=st",
+   "published": "排定 2026-12-28 17:00",
+   "real_element": "說明欄寫世界榜 12 個名字、含我們自己的測試裝置",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-29",
+   "id": "UXWMigOnsa4",
+   "topic": "Middle arrow; the last row has 6 arrows, so there is no middle",
+   "title": "Say ONLY the middle arrow. The last one will trick you #shorts #challenge",
+   "level": "fl",
+   "bg": "動畫（固定 3D 磚塊＋紫色磚牆）",
+   "s5": true,
+   "five": {
+    "hero": "固定磚塊",
+    "a1": "10 OUT OF 10",
+    "a2": "6 支箭頭沒有中間",
+    "end": "2.5 秒",
+    "hook": "ONLY THE MIDDLE＋LAST ONE TRICKS YOU",
+    "music_stop": 11.4
+   },
+   "music": "自製節拍",
+   "made_for_kids": false,
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=fl",
+   "published": "排定 2026-12-29 12:00（12/29 不要再做第二支）",
+   "views_24h": null,
+   "views_7d": null
   }
  ],
  "mrbeast_commented": [
@@ -1355,6 +1404,36 @@
     "replies_from_others": 0
    },
    "night_update": "15:10 台北第二趟補"
+  },
+  {
+   "date": "2026-12-28",
+   "dau_today": 1,
+   "dau_yesterday": 0,
+   "dau_7d_avg": 1,
+   "visitors_today": 1,
+   "visitors_7d_avg": 3,
+   "played_over_visited_7d": "35%",
+   "from_youtube_7d": 11,
+   "from_youtube_today": 0,
+   "funnel_7d": {
+    "visitors": 20,
+    "level_link": 8,
+    "tap": 3,
+    "mic": 3,
+    "kb": 0,
+    "dau": 7,
+    "funapp": 0
+   },
+   "light": "green",
+   "yt_subs": 4,
+   "views": {
+    "dL01YwK2smw": 950,
+    "EZtTGkjA60I": 1204,
+    "s2Mgl1UJp9Q": 407,
+    "EzodgW0_6V8": 519
+   },
+   "board_players": 12,
+   "note": "15:30 讀；Firestore 用量、表單、索引、粉絲數：未檢查"
   }
  ],
  "search_checks": [
@@ -1679,6 +1758,12 @@
    "id": "17871316650680430",
    "topic": "Smash trap: last one looks like 9 but upside-down 6",
    "text": "數字跳出來就大聲念…最後一題看起來像 9，其實是倒過來的 6…你家孩子會被騙到嗎？留 1 或 2"
+  },
+  {
+   "d": "2026-12-28",
+   "id": "18425551627087271",
+   "topic": "Stroop: last one is YELLOW in yellow, no trick",
+   "text": "念顏色，不要念字…最後一題根本沒有陷阱…留 1（有）或 2（沒有）"
   }
  ],
  "runs": [
@@ -2174,6 +2259,24 @@
    "failed": [],
    "fix": "有陷阱的兩支，滑到時留下來看的比率 36.8%（dL01YwK2smw）、26.6%（EZtTGkjA60I，平均看完 99%），沒陷阱的大多 17–20%、看完 59–80%（例外 Q9fdhDeXoyc 28.4%、88Cz7D4idRU 32.9% 但只有 74 觀看；陷阱只有 2 支，是推測）。下一支：題目換成念顏色或衝刺，保留最後一題的陷阱，長度 14 秒左右；929 觀看今天 0 人進站，片尾把「點頭像」和「同一關免費玩」提早到揭曉答案的那一刻",
    "note": "X 0 則別人回覆、沒有限制提示。Firestore 24h 讀 157／寫 4。bgtest 7 支的留看比率與平均觀看比例補齊，12/28 可判定；E 平均約 23.5%、D 約 20.9%，差很小，影片手法（陷阱）比背景影響大。YouTube 頻道原本在別的頻道，已切到 VB 讀數字"
+  },
+  {
+   "d": "2026-12-28",
+   "slot": "15:20 補漏",
+   "done": [
+    "Short 今天＋明天",
+    "X 1 則＋網址",
+    "脆 1 則",
+    "X 提及",
+    "DAU 一件",
+    "qa_voicebeast 全過（網站沒有改）"
+   ],
+   "failed": [
+    "真網站試玩、qa_v20、qa_live、表單、Firebase 用量：未檢查",
+    "每週一的 5 位直播主邀請草稿沒做"
+   ],
+   "fix": "最後一題陷阱連兩支都好：dL01 看完 80.8%。這次把陷阱反過來用（其實沒有陷阱），看留下來看的比率有沒有守住 30% 以上",
+   "note": "12:20 那趟沒有紀錄：電腦 11:10 起斷線"
   }
  ],
  "x": [
@@ -2240,6 +2343,13 @@
    "url": "https://x.com/ape20110425/status/2137039230539006115",
    "self_reply": "?src=x&l=sp30",
    "note": "週日里程碑；128 可能是創辦人自測（最強模型提醒），已無法改"
+  },
+  {
+   "d": "2026-12-28",
+   "text": "Say only the MIDDLE arrow, out loud … 第二排你念了什麼？",
+   "url": "https://x.com/ape20110425/status/2137455539131125795",
+   "self_reply": "https://x.com/ape20110425/status/2137455540611797018 (?src=x&l=fl)",
+   "note": "提及頁空白，沒有人留言給我們"
   }
  ],
  "x_replies": [
@@ -2477,6 +2587,18 @@
    },
    "note": "12/28 比『按開始÷關卡連結進站』（今天前 2/8）與昨天 DAU；v30 App 內建瀏覽器提示 7 天 0 次 → 從 App 開的人目前不存在，不是斷點",
    "night_note": "15:10 DAU 0、訪客 0、從 YouTube 來今天 0（7 天 11）。今天 Short 929 觀看、留下來看 36.8% 是近期最高，但到現在沒有人進站：影片有人看完，斷在「看完→點頭像進站」"
+  },
+  {
+   "d": "2026-12-28",
+   "dau": 1,
+   "avg7": 1,
+   "dau_yesterday": 0,
+   "action": "影片片尾把『點頭像→同一關免費玩』提早到揭曉後 0.7 秒就出現（原本等到最後），今天 st、明天 fl 兩支都這樣做",
+   "baseline": {
+    "funnel_7d": "訪客 20 → 關卡連結 8 → 按開始 3 → 麥克風 3 → DAU 7",
+    "from_youtube_7d": 11
+   },
+   "note": "12/29、12/30 比『從 YouTube 來』與 lv；dL01 38 小時 950 觀看但今天 0 人從 YouTube 進站"
   }
  ],
  "feature_queue": [
