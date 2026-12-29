@@ -1,4 +1,4 @@
-# Voice Beast 專注聲 — 交接文件（V1・2026-12-13）
+# Voice Crown 專注聲 — 交接文件（V1・2026-12-13）
 
 用聲音數到 100 萬的瀏覽器遊戲。台灣做的獨立遊戲。
 網站：https://voice-beast.github.io ｜ YouTube：@VoiceBeastCount

@@ -1,4 +1,4 @@
-# Voice Beast 專注聲
+# Voice Crown 專注聲
 
 > A free browser game that trains kids' focus: count to 1,000,000 with your voice. Numbers are universal, so any child can play. Three modes: count to a million (no fail, every number timed), Smash (keep saying the item before the time bar runs out), and the world counts together (100 live rooms counting one number at a time). Chinese (Taiwan) and English. Made in Taiwan, which has the world's lowest birth rate, to raise attention for its children. An independent game, made in Taiwan.
 
@@ -26,7 +26,7 @@ Last updated: 2026-12-26 (game v30)
 - [Play](https://voice-beast.github.io/): count to a million, Smash, the world counts together (100 live rooms)
 - [Privacy](https://voice-beast.github.io/privacy.html)
 - [Fix log 回報處理進度](https://voice-beast.github.io/updates.html): every player report and its status
-- [YouTube @VoiceBeastCount](https://www.youtube.com/@VoiceBeastCount)
+- [YouTube](https://www.youtube.com/@VoiceBeastCount)
 - [Flow Chain Tech 賦產科技](https://flowchaintech.com/) (Tainan, Taiwan), the developer
 
 ## Guides (one new bilingual article a day)

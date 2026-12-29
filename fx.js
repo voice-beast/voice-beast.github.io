@@ -1,5 +1,5 @@
 'use strict';
-/* Voice Beast 音效版（fx.js＋fx.css）
+/* Voice Crown 音效版（fx.js＋fx.css）
    全部聲音都是程式即時產生，沒有任何音檔。做法是包住 index.html 裡的 good()、show() 等函式，
    所以 index.html 只多兩行（引入 fx.css、fx.js），和線上每天更新的版本合併時不會打架。
    最重要的限制：玩的時候麥克風開著。音效要短、要小聲、不能像人聲，也不能放音樂，否則會被當成玩家在念。 */
@@ -81,7 +81,7 @@ const SB=[];function drawSnd(){for(const b of SB){b.classList.toggle('off',!on);
 function sndBtn(){const b=document.createElement('button');b.className='fxb';b.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="m" d="M16 9.500l5 5m0-5l-5 5"/></svg>';b.onclick=()=>{setOn(!on);if(on)play('tap')};SB.push(b);return b}
 $('#mic').before(sndBtn());$('.urow').appendChild(sndBtn());
 /* ---------- 怪獸 ---------- */
-function beast(cls){const h=document.createElement('div');h.innerHTML='<svg class="beast '+(cls||'')+'" viewBox="0 0 200 150" aria-hidden="true"><g class="all">'
+function critter(cls){const h=document.createElement('div');h.innerHTML='<svg class="critter '+(cls||'')+'" viewBox="0 0 200 150" aria-hidden="true"><g class="all">'
  +'<g class="t2"><path class="dk" d="M58 44l-9-25 24 13zM88 31L92 4l16 25zM125 32l24-14-8 26z"/></g>'
  +'<g class="t1"><path class="hn" d="M46 66C22 62 11 42 15 18c10 17 24 24 45 25zM154 66c24-4 35-24 31-48-10 17-24 24-45 25z"/></g>'
  +'<path class="bd" d="M28 150C22 78 52 30 100 30s78 48 72 120z"/><path class="dk" d="M36 118l15-7-14-6zM39 96l15-3-11-9zM164 118l-15-7 14-6zM161 96l-15-3 11-9z"/>'
@@ -92,10 +92,10 @@ function beast(cls){const h=document.createElement('div');h.innerHTML='<svg clas
  const s=h.firstChild,q=x=>s.querySelector(x);
  s.jaw=v=>{const o=4+v*42,y=96;q('.mo').setAttribute('d',`M58 ${y}Q100 ${y+8} 142 ${y}Q140 ${y+o+6} 100 ${y+o+8}Q60 ${y+o+6} 58 ${y}Z`);q('.tg').setAttribute('d',v>.15?`M78 ${y+o+1}Q100 ${y+o*.55} 122 ${y+o+1}Q100 ${y+o+8} 78 ${y+o+1}Z`:'');q('.tt').setAttribute('d',`M68 ${y+2}l6 ${6+v*8} 7-${5+v*7}zM119 ${y+3}l7 ${5+v*8} 6-${6+v*7}z`)};
  s.look=(x,y)=>q('.pu').setAttribute('transform',`translate(${x} ${y})`);s.lv=n=>{for(let i=0;i<4;i++)s.classList.toggle('l'+i,i===n)};s.jaw(.12);return s}
-const B=beast();$('#brick').appendChild(B);
+const B=critter();$('#brick').appendChild(B);
 const LV_=[10,20,40],lvOf=n=>LV_.filter(x=>n>=x).length;
 /* 首頁的怪獸：顯示玩過的最高等級，眼睛跟著手指或滑鼠 */
-const H=beast(),hw=document.createElement('div');hw.className='fxlogo';$('.logo').prepend(hw);hw.appendChild(H);H.lv(S.get('fxlv',0));
+const H=critter(),hw=document.createElement('div');hw.className='fxlogo';$('.logo').prepend(hw);hw.appendChild(H);H.lv(S.get('fxlv',0));
 addEventListener('pointermove',e=>{const r=H.getBoundingClientRect();if(r.width)H.look(Math.max(-6,Math.min(6,(e.clientX-r.x-r.width/2)/60)),Math.max(-5,Math.min(5,(e.clientY-r.y-r.height/2)/60)))},{passive:true});
 {const I={1:'<path d="M4 17V8l-2 1.500M8 7h4v5H8v5h4M16 7h4v10h-4m0-5h4"/>',4:'<circle cx="12" cy="13.500" r="7.500"/><path d="M12 9.500v4l3 2M9.500 2.500h5"/>',2:'<path d="M13 2L5 13.500h6L10 22l8.500-12H12z" fill="currentColor"/>'};
  for(const k in I){const e=document.querySelector('.mcard>.mode[data-m="'+k+'"] .ic');if(e)e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>'}}
@@ -108,7 +108,7 @@ function loop(){requestAnimationFrame(loop);if(document.hidden||!G||!$('#game').
  const left=G.running&&G.deadline?G.deadline-Date.now():1e9,low=left<2200&&left>0&&(SP||mode===2)&&(TAP||SP||G.earOn||rec);$('#tbar').classList.toggle('low',low);
  if(low&&Date.now()-lastTick>(left<1100?230:460)){lastTick=Date.now();play('tick',left<1100)}}
 requestAnimationFrame(loop);
-/* ---------- 闖關（Beast Run）：一局五關，邊玩邊學會所有玩法，最後一關全部混在一起。成績分開記，不進世界榜 ---------- */
+/* ---------- 闖關（Crown Run）：一局五關，邊玩邊學會所有玩法，最後一關全部混在一起。成績分開記，不進世界榜 ---------- */
 let fitT=0,Q=null;const STG=[['num',6],['arr',6],['fl',8],['st',8],['mix',10]],QB=[2500,2400,2300,2100,1700],QN=STG.reduce((a,x)=>a+x[1],0),GLOW=['#17606a','#1f5796','#6a379c','#98304f','#9a6512'];
 const QT=()=>zh()?['念出數字','念出箭頭方向','只念「中間」的箭頭','念「顏色」，不要念字','全部混在一起！']:['Say the number','Say the direction','Only the MIDDLE arrow','Say the COLOR, not the word','Everything at once!'];
 const say1=()=>TAP?QT()[Q.i].replace(/^Say/,'Tap').replace(/念/g,'點'):QT()[Q.i];
@@ -126,7 +126,7 @@ function rule(){$('#hint').className='hint';$('#hint').textContent=say1()}
 function card(){document.querySelectorAll('.fxcard,.fxpop').forEach(x=>x.remove());const e=document.createElement('div');e.className='fxcard';const b=document.createElement('b'),c=document.createElement('span');b.textContent=L('第 '+(Q.i+1)+' 關','STAGE '+(Q.i+1));c.textContent=say1();e.append(b,c);$('.stage').appendChild(e);setTimeout(()=>e.remove(),1900)}
 function glow(){document.documentElement.style.setProperty('--gl',GLOW[Q?Q.i:lvOf(G?G.count:0)+0])}
 /* 觀眾：打碎愈多磚，兩旁愈多小怪獸跑來看，每碎一塊就跳一下（電腦版才有空間） */
-const crowd=document.createElement('div');crowd.id='fxcrowd';for(let i=0;i<8;i++){const c=beast();c.lv(i%3===2?1:0);c.style.setProperty('--h',[150,40,220,90,280,20,190,60][i]+'deg');c.style.setProperty('--d',(i%4)*45+'ms');crowd.appendChild(c)}$('#game').appendChild(crowd);
+const crowd=document.createElement('div');crowd.id='fxcrowd';for(let i=0;i<8;i++){const c=critter();c.lv(i%3===2?1:0);c.style.setProperty('--h',[150,40,220,90,280,20,190,60][i]+'deg');c.style.setProperty('--d',(i%4)*45+'ms');crowd.appendChild(c)}$('#game').appendChild(crowd);
 function cheer(){const n=Math.min(8,Math.floor(G.count/3));[...crowd.children].forEach((c,i)=>{const o=[3,4,2,5,1,6,0,7].indexOf(i)<n;c.classList.toggle('in',o)});if(!calm)again(crowd,'hop')}
 /* ---------- 連擊與跳字 ---------- */
 let combo=0,top=0;const cb=document.createElement('div');cb.id='fxcombo';cb.hidden=true;$('#brick').appendChild(cb);
@@ -134,7 +134,7 @@ function pop(x,g){if(document.querySelector('.fxcard'))return;document.querySele
 const again=(e,c)=>{e.classList.remove(c);void e.getBoundingClientRect();e.classList.add(c)};
 function broke(){combo=0;cb.hidden=true}
 const CHEER=()=>zh()?['好耶！','厲害！','太強了！','停不下來！']:['NICE!','GREAT!','AWESOME!','UNSTOPPABLE!'];
-const LVN=()=>zh()?['','長角了！','長刺了！','怪獸王！']:['','HORNS!','SPIKES!','KING BEAST!'];
+const LVN=()=>zh()?['','長角了！','長刺了！','怪獸王！']:['','HORNS!','SPIKES!','CROWNED!'];
 const _good=good;good=function(){const g=G,n=g.count;let adv=false,won=false;if(Q&&++Q.k>=STG[Q.i][1]){if(Q.i===STG.length-1)won=true;else{Q.i++;Q.k=0;adv=true}}_good();if(g.count===n)return;combo++;top=Math.max(top,combo);want=1;if(!calm)again(B,'slam');
  play('hit',combo-1);cb.textContent='×'+combo;cb.hidden=combo<3;again(cb,'b');glow();cheer();if(Q){drawQ();if(won){Q.won=true;finish('done');return}rule();if(adv){card();play('level');g.deadline=Date.now()+S_MAX+1200;if(TAP)deal();const b=lvOf(g.count);B.lv(b);if(b>S.get('fxlv',0))S.set('fxlv',b);return}}
  const a=lvOf(n),b=lvOf(g.count);if(b>a){B.lv(b);pop(LVN()[b],1);play('level');if(b>S.get('fxlv',0))S.set('fxlv',b)}
@@ -196,7 +196,7 @@ const _ps=plSend;plSend=w=>{if(!TAP&&!Q)_ps(w)};
 /* 網頁裡的排行榜模組晚一點才載入，載入後把點按模式的成績擋在外面 */
 addEventListener('load',()=>{const V=window.VB;if(!V)return;for(const k of ['saveX','saveSmash','saveRun','dau']){const f=V[k];V[k]=(...a)=>{if(!TAP&&!(Q&&k!=='dau'))return f(...a)}}const x=V.xOf;V.xOf=k=>TAP?S.get('fxt_'+k,null):x(k)});
 /* ---------- 結束：星星、差多少、彩帶 ---------- */
-const E0=document.createElement('div');E0.className='fxend';const EB=beast(),SR_=document.createElement('div');SR_.className='fxstars';E0.append(EB,SR_);$('#endTitle').before(E0);
+const E0=document.createElement('div');E0.className='fxend';const EB=critter(),SR_=document.createElement('div');SR_.className='fxstars';E0.append(EB,SR_);$('#endTitle').before(E0);
 const EN=document.createElement('div');EN.className='fxnext';$('#cheer').before(EN);
 const ta=document.createElement('button');ta.id='tapEnd';ta.className='ghost';ta.hidden=true;ta.onclick=()=>{$('#again').click();if(!G.running)tapGo()};$('#again').after(ta);
 /* 結束畫面分兩塊：左邊成績、右邊下一步，「再來一局」一定在第一眼看得到的地方 */
@@ -213,7 +213,7 @@ const _fin=finish;finish=function(why){const g=G;if(!g||g.over)return;const el=D
 function confetti(){if(calm)return;for(let i=0;i<46;i++){const c=document.createElement('i');c.className='conf';c.style.cssText='left:'+Math.random()*100+'vw;background:'+['#ffd60a','#ff3d5a','#7be0b5','#a24bff','#fff'][i%5]+';animation-duration:'+(1.6+Math.random()*1.600)+'s;animation-delay:'+Math.random()*.5+'s;--x:'+(Math.random()*160-80)+'px;--r:'+(Math.random()*1400-700)+'deg';document.body.appendChild(c);setTimeout(()=>c.remove(),3900)}}
 const _show=show;show=function(id){_show(id);tm.forEach(clearTimeout);tm=[];if(id==='home')H.lv(S.get('fxlv',0));
  if(id==='end'&&R){ta.hidden=R.tap||R.m3||(R.q?R.q.won:R.s>1);ta.textContent=L('👆 改用點的玩','👆 Play by tapping');EB.lv(R.lv);EB.jaw(R.s?.75:.05);EB.classList.toggle('sad',!R.s);EN.textContent=R.next;SR_.innerHTML=STAR+STAR+STAR;
-  if(R.q){const q=R.q;$('#endTitle').textContent=q.won?L('怪獸王誕生！','YOU ARE THE KING BEAST!'):L('闖到第 '+(q.i+1)+' 關','You reached stage '+(q.i+1));$('#endScore').textContent=q.won?t('secBig',{n:q.sec.toFixed(1)}):q.n+' / '+QN;if(q.won)S.set('fxlv',3)}
+  if(R.q){const q=R.q;$('#endTitle').textContent=q.won?L('怪獸王誕生！','THE CROWN IS YOURS!'):L('闖到第 '+(q.i+1)+' 關','You reached stage '+(q.i+1));$('#endScore').textContent=q.won?t('secBig',{n:q.sec.toFixed(1)}):q.n+' / '+QN;if(q.won)S.set('fxlv',3)}
   if(R.tap||R.q){$('#eHeard').textContent='';if($('#m1res'))$('#m1res').innerHTML=''}
   const big=R.s>=2||(R.best&&R.s);play(big?'win':R.s?'go':'lose');
   [...SR_.children].slice(0,R.s).forEach((e,i)=>tm.push(setTimeout(()=>{e.classList.add('on');play('star',i)},(big?900:350)+i*260)));

@@ -1,4 +1,4 @@
-/* Voice Beast 耳朵 2：用真人語音訓練的公開模型（sherpa-onnx KWS zipformer zh-en 3M，k2-fsa，Apache-2.0），
+/* Voice Crown 耳朵 2：用真人語音訓練的公開模型（sherpa-onnx KWS zipformer zh-en 3M，k2-fsa，Apache-2.0），
    在瀏覽器裡用 onnxruntime-web（MIT）算。聲音不離開這台裝置。
    遊戲知道下一個該念什麼，所以不做「聽寫」，而是問：這段聲音比較像該念的，還是比較像別的數字？
    new KW({ort,files}) → .init() → .ctx({key,chain,rivals}) → .push(Float32Array 640 點, 16 kHz) → on({hit|end|heard}) */

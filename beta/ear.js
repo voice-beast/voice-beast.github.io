@@ -1,4 +1,4 @@
-/* Voice Beast「耳朵」：只聽數字、方向、顏色的小型辨識，整個在瀏覽器裡跑，聲音不送出去。
+/* Voice Crown「耳朵」：只聽數字、方向、顏色的小型辨識，整個在瀏覽器裡跑，聲音不送出去。
    模型用合成語音＋AudioMNIST（MIT, soerenab）訓練。EAR.load(url) → new EAR.Stream(cb).push(Float32Array 16k) */
 (function(g){
 const SR=16000,W=400,H=160,NF=512,NM=40;
