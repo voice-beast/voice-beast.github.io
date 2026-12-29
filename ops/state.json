@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-28 15:20",
- "version": "v32",
+ "updated": "2026-12-29 15:45",
+ "version": "v35",
  "music_used": [
   "Blast Off To Glory",
   "Twin Engines",
@@ -481,6 +481,30 @@
    "made_for_kids": false,
    "desc_first_line": "https://voice-beast.github.io/?src=yt&l=fl",
    "published": "排定 2026-12-29 12:00（12/29 不要再做第二支）",
+   "views_24h": null,
+   "views_7d": null
+  },
+  {
+   "d": "2026-12-30",
+   "id": "-uY9k8xHGFA",
+   "topic": "Count by 2s; the last number is 41, not 40",
+   "title": "Count by 2s to 40, out loud. The last one will trick you #shorts #challenge",
+   "level": "sp40",
+   "bg": "動畫（固定 3D 磚塊＋綠色磚牆）",
+   "s5": true,
+   "five": {
+    "hero": "固定磚塊",
+    "a1": "19 OUT OF 19",
+    "a2": "最後一個不是 40，是 41",
+    "end": "2.4 秒",
+    "hook": "COUNT BY 2s＋LAST ONE TRICKS YOU",
+    "music_stop": 11.3
+   },
+   "music": "自製節拍",
+   "made_for_kids": false,
+   "desc_first_line": "https://voice-beast.github.io/?src=yt&l=sp40",
+   "published": "排定 2026-12-30 12:00（12/30 不要再做第二支）",
+   "real_element": "說明欄寫同一關是 10 秒 20 個數字，每個半秒（遊戲規則，不是玩家統計）",
    "views_24h": null,
    "views_7d": null
   }
@@ -1434,6 +1458,36 @@
    },
    "board_players": 12,
    "note": "15:30 讀；Firestore 用量、表單、索引、粉絲數：未檢查"
+  },
+  {
+   "date": "2026-12-29",
+   "dau_today": 1,
+   "dau_yesterday": 1,
+   "dau_7d_avg": 0.7,
+   "visitors_today": 1,
+   "visitors_7d_avg": 2,
+   "played_over_visited_7d": "38%",
+   "from_youtube_7d": 9,
+   "from_youtube_today": 0,
+   "funnel_7d": {
+    "visitors": 13,
+    "level_link": 8,
+    "tap": 4,
+    "mic": 4,
+    "kb": 0,
+    "dau": 5,
+    "funapp": 0
+   },
+   "light": "green",
+   "yt_subs": 4,
+   "views": {
+    "UXWMigOnsa4": 672,
+    "rXf6UaT5W9c": 967,
+    "dL01YwK2smw": 1023,
+    "EZtTGkjA60I": 1204
+   },
+   "board_players": 12,
+   "note": "15:25 讀；Firestore 用量、表單、索引、X 觀看：未檢查"
   }
  ],
  "search_checks": [
@@ -1677,6 +1731,13 @@
    "issue": "擊碎關卡頁沒有規則（已修 v32）",
    "live": "OK：內建瀏覽器開直播房（代號、QR 正常），Chrome 當觀眾 → 在線 1 人 → 1 念到 9 兩邊同步、排名 ×8；按 ✕ 關房，觀眾看到「這場直播結束了」",
    "room": "OK：房間 99 兩個瀏覽器同房在線 2 人、3→6 兩邊同步（1/2 人念到，3 秒後往下）、離開後在線變 1、結束畫面正常；麥克風被擋時有清楚說明"
+  },
+  {
+   "date": "2026-12-29",
+   "site": "v35",
+   "mode1": "Chrome ?nt=1&l=sp40 與首頁打得開，畫面正常；沒有真的玩完一局",
+   "qa": "qa_voicebeast 66、qa_v20 84、qa_live 54 全過",
+   "not_done": "真網站玩完一局、直播、多人房、登入局：未檢查"
   }
  ],
  "threads": [
@@ -1764,6 +1825,12 @@
    "id": "18425551627087271",
    "topic": "Stroop: last one is YELLOW in yellow, no trick",
    "text": "念顏色，不要念字…最後一題根本沒有陷阱…留 1（有）或 2（沒有）"
+  },
+  {
+   "d": "2026-12-29",
+   "id": "18429638080154588",
+   "topic": "Middle arrow; last row has 6 arrows, no middle",
+   "text": "只念中間那支箭頭…最後一排 6 支箭頭，沒有中間…留 1（愣住）或 2（照念）"
   }
  ],
  "runs": [
@@ -2277,6 +2344,25 @@
    ],
    "fix": "最後一題陷阱連兩支都好：dL01 看完 80.8%。這次把陷阱反過來用（其實沒有陷阱），看留下來看的比率有沒有守住 30% 以上",
    "note": "12:20 那趟沒有紀錄：電腦 11:10 起斷線"
+  },
+  {
+   "d": "2026-12-29",
+   "slot": "15:20 補漏",
+   "done": [
+    "Short 12/30",
+    "X 1 則＋網址",
+    "脆 1 則",
+    "X 提及",
+    "DAU 讀數",
+    "三支 QA"
+   ],
+   "failed": [
+    "表單、Firebase 用量：未檢查",
+    "真網站玩完一局：未做",
+    "每週一的 5 位直播主邀請草稿：沒做，因為 v35 把直播模式收起來，邀請信講的正是直播；等創辦人決定"
+   ],
+   "fix": "陷阱留著、標題第一句寫規則，只換題目（兩個兩個數，最後是 41）",
+   "note": "12:20 那趟今天沒有留下紀錄，原因未查到"
   }
  ],
  "x": [
@@ -2349,6 +2435,13 @@
    "text": "Say only the MIDDLE arrow, out loud … 第二排你念了什麼？",
    "url": "https://x.com/ape20110425/status/2137455539131125795",
    "self_reply": "https://x.com/ape20110425/status/2137455540611797018 (?src=x&l=fl)",
+   "note": "提及頁空白，沒有人留言給我們"
+  },
+  {
+   "d": "2026-12-29",
+   "text": "Count by 2s, out loud … 30, 32, 34, 36, 38, 41. Did your mouth say 40?",
+   "url": "https://x.com/ape20110425/status/2137813276708991138",
+   "self_reply": "https://x.com/ape20110425/status/2137813278269350009 (?src=x&l=sp40)",
    "note": "提及頁空白，沒有人留言給我們"
   }
  ],
@@ -2599,6 +2692,26 @@
     "from_youtube_7d": 11
    },
    "note": "12/29、12/30 比『從 YouTube 來』與 lv；dL01 38 小時 950 觀看但今天 0 人從 YouTube 進站"
+  },
+  {
+   "d": "2026-12-29",
+   "dau": 1,
+   "avg7": 0.7,
+   "dau_yesterday": 1,
+   "action": "網站今天由創辦人定版 v35，不再改。改用影片帶人：12/30 那支、X 第二則都指到首頁『更多玩法』裡有的關（sp40），網址直接開那一關",
+   "baseline": {
+    "funnel_7d": {
+     "visitors": 13,
+     "level_link": 8,
+     "tap": 4,
+     "mic": 4,
+     "kb": 0,
+     "dau": 5,
+     "funapp": 0
+    },
+    "from_youtube_7d": 9
+   },
+   "note": "12/31 比 lv 與從 YouTube 來。最近三支影片 672～1,023 觀看，今天 0 人從 YouTube 進站，斷點還是在看完影片到點進網站"
   }
  ],
  "feature_queue": [
