@@ -1,5 +1,6 @@
 > **暫時版（2026-12-29）：這份和 ops/state.json 之後會搬到私人倉庫。排程改好以前，照舊讀這裡、寫 ops/state.json。**
-> 遊戲英文名已改成 Voice Crown，中文名「專注聲」不變。排程只上傳 ops/state.json，不改網站其他檔案，不要把 /pitch/ 放回來。主標是「五關闖關」，不是「數到 100 萬」。
+> 遊戲英文名已改成 Voice Crown，中文名「專注聲」不變。排程只上傳 ops/state.json，照舊傳到 voice-beast 這個 repo，不改網站其他檔案，不要把 /pitch/ 放回來。主標是「五關闖關」，不是「數到 100 萬」。
+> **網址已搬到 https://voice-crown.github.io/ （2026-12-29）**。影片說明、貼文、片尾一律用新網址，參數（?src=yt、?l=st 等）照舊。舊網址會自動轉過去。網站檔案在 repo voice-crown/voice-crown.github.io。
 
 # Voice Crown 專注聲 — 營運說明 OPS.md（V1・2026-12-13）
 
