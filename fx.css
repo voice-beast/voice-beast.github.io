@@ -1,0 +1,132 @@
+/* 音效版外觀：怪獸、連擊、星星、點按模式、電腦版首頁。只加不改 index.html 原本的樣式 */
+.fxb{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.3);display:grid;place-items:center;flex:none}
+.fxb svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fxb.off svg .w{display:none}.fxb:not(.off) svg .m{display:none}.fxb.off{opacity:.6}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bar{grid-template-columns:auto 1fr auto auto}
+.mode .ic svg{width:60%;height:60%}
+/* 怪獸 */
+.beast{display:block;overflow:visible;pointer-events:none}
+.beast .bd{fill:#ff5d5d}.beast .dk{fill:#c93348}.beast .hn{fill:#fff1c9}.beast .mo{fill:#4a0d1f}.beast .tg{fill:#ff9aa8}.beast .tt{fill:#fff}
+.beast .t1,.beast .t2,.beast .t3{opacity:0;transition:opacity .3s}
+.beast.l1 .t1,.beast.l2 .t1,.beast.l2 .t2,.beast.l3 .t1,.beast.l3 .t2,.beast.l3 .t3{opacity:1}
+.beast.l2 .bd{fill:#ff4a78}.beast.l3 .bd{fill:#a24bff}.beast.l3 .dk{fill:#6a22c4}
+.beast .bd,.beast .dk{transition:fill .4s}
+.beast .eye{transform-box:fill-box;transform-origin:center;animation:fxblink 4.2s infinite}
+@keyframes fxblink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.beast.sad .eye{animation:none;transform:scaleY(.45)}
+#brick>.beast{position:absolute;left:50%;bottom:calc(100% - 9px);width:clamp(130px,24vh,210px);margin-left:calc(clamp(130px,24vh,210px)/-2)}
+#brick>.beast .all{transform-box:fill-box;transform-origin:50% 100%;animation:fxidle 2.6s ease-in-out infinite}
+@keyframes fxidle{50%{transform:scale(1.03,.96)}}
+#brick>.beast.slam .all{animation:fxslam .3s cubic-bezier(.2,1.6,.5,1)}
+@keyframes fxslam{0%{transform:translateY(-34px) scale(.94,1.12)}45%{transform:translateY(5px) scale(1.14,.84)}100%{transform:none}}
+#game .stage{padding-top:clamp(70px,15vh,130px)}
+#game .queue{top:auto;bottom:4%}
+#game.fxs2 .queue{display:none}
+/* 念對的數字、連擊、加時間 */
+.fxpop{position:absolute;left:50%;top:5%;z-index:6;pointer-events:none;font:900 clamp(26px,6vmin,46px)/1 Inter,"Noto Sans TC",sans-serif;color:#fff;-webkit-text-stroke:8px #0b2f34;paint-order:stroke fill;white-space:nowrap;animation:fxpop .95s ease-out forwards}
+.fxpop.g{color:var(--hit)}
+@keyframes fxpop{0%{transform:translate(-50%,20px) scale(.4)}20%{transform:translate(-50%,0) scale(1.15) rotate(-3deg)}70%{opacity:1}100%{transform:translate(-50%,-46px) scale(1);opacity:0}}
+#fxcombo{position:absolute;right:-10px;top:-16px;z-index:4;padding:7px 13px;border-radius:99px;background:#ff3d5a;color:#fff;font:900 20px/1 Inter;transform:rotate(6deg)}
+#fxcombo[hidden]{display:none}#fxcombo.b{animation:fxb .22s}
+@keyframes fxb{40%{transform:rotate(-4deg) scale(1.35)}}
+#game.shk .stage{animation:fxshk .2s}@keyframes fxshk{25%{transform:translate(-5px,4px)}60%{transform:translate(5px,-3px)}}
+#tbar.low i{background:#e0183a}
+/* 點按模式 */
+.fxtap{display:none;grid-template-columns:repeat(4,1fr);gap:10px;width:min(560px,100%)}
+.fxtap.on{display:grid;position:relative;z-index:5}
+.fxtap button{min-height:64px;border-radius:16px;background:var(--ink);color:#0b2f34;font:900 clamp(17px,4.6vw,28px)/1 Inter,"Noto Sans TC",sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2);touch-action:manipulation}
+.fxtap button:active{transform:translateY(3px)}.fxtap button.no{background:var(--bad)}
+.fxtap button.w{font-size:clamp(14px,3.7vw,22px)}
+#tapBtn[hidden]{display:none}
+body.tapping #mic{visibility:hidden}body.tapping #bsay{display:none}
+body.entry #eng{display:none}
+#game.fxrun .hint{min-height:22px}
+/* 闖關 */
+@property --gl{syntax:'<color>';inherits:true;initial-value:#11434a}
+:root{--gl:#17606a;transition:--gl .8s}
+#game.screen{background:radial-gradient(ellipse 75% 62% at 50% 48%,var(--gl),transparent 100%)}
+#fxq{display:flex;gap:6px;width:min(560px,100%)}#fxq[hidden]{display:none}#fxq i{flex:1;height:9px;border-radius:9px;background:rgba(0,0,0,.42);overflow:hidden}#fxq u{display:block;height:100%;width:0;background:var(--hit);border-radius:9px;transition:width .2s}
+#tbar{overflow:hidden}
+.fxcard{position:absolute;left:0;right:0;top:0;z-index:7;pointer-events:none;text-align:center;display:grid;gap:4px;justify-items:center;animation:fxcard 1.9s both}
+.fxcard b{font:900 15px/1 Inter,"Noto Sans TC",sans-serif;background:#ff3d5a;color:#fff;border-radius:99px;padding:7px 14px}
+.fxcard span{font:900 clamp(22px,4.6vmin,40px)/1.1 Inter,"Noto Sans TC",sans-serif;color:#fff;background:#0b2f34;border-radius:14px;padding:8px 18px}
+@keyframes fxcard{0%{transform:scale(.3);opacity:0}12%{transform:scale(1.08);opacity:1}20%,82%{transform:none;opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+#fxcrowd{display:none}
+@media(min-width:1100px) and (min-height:560px){
+ #fxcrowd{display:block;position:absolute;inset:auto 0 0;height:0;pointer-events:none}
+ #fxcrowd .beast{position:absolute;bottom:-6px;width:82px;filter:hue-rotate(var(--h)) saturate(.8);transform:translateY(110%);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+ #fxcrowd .beast.in{transform:none}
+ #fxcrowd .beast:nth-child(1){left:1%}#fxcrowd .beast:nth-child(2){left:7.500%;width:66px}#fxcrowd .beast:nth-child(3){left:13%}#fxcrowd .beast:nth-child(4){left:19.500%;width:70px}
+ #fxcrowd .beast:nth-child(5){right:19.500%;width:70px}#fxcrowd .beast:nth-child(6){right:13%}#fxcrowd .beast:nth-child(7){right:7.500%;width:66px}#fxcrowd .beast:nth-child(8){right:1%}
+ #fxcrowd.hop .beast.in .all{animation:fxhop .34s var(--d) ease-out}
+ @keyframes fxhop{45%{transform:translateY(-26px)}}
+}
+/* 結束畫面 */
+#end .result{margin-top:1vh;gap:10px}
+.fxend{display:flex;align-items:flex-end;justify-content:center;gap:14px}
+.fxend .beast{width:clamp(110px,20vh,170px)}
+.fxstars{display:flex;gap:4px;padding-bottom:8px}.fxstars svg{width:clamp(34px,7vh,54px);fill:rgba(0,0,0,.35)}
+.fxstars svg.on{fill:var(--hit);animation:fxst .45s cubic-bezier(.2,1.8,.4,1) backwards}
+@keyframes fxst{0%{transform:scale(0) rotate(-80deg)}}
+.fxnext{font-weight:900;font-size:17px;color:var(--hit)}
+.conf{position:fixed;top:-20px;width:11px;height:17px;z-index:60;pointer-events:none;animation:fxconf linear forwards}
+@keyframes fxconf{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+#end .result .score{font-size:clamp(60px,14vh,120px)}
+.fxl,.fxr{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}.fxr>:empty{display:none}
+.fxbtns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:520px}.fxbtns .ghost,.fxbtns .boardbtn{margin:0;padding:9px 16px;font-size:13.5px}.fxbtns .big{flex:0 0 100%;max-width:320px}
+/* 首頁 */
+@media(max-width:899px) and (max-height:600px){#home.screen{gap:5px;padding-top:6px;padding-bottom:6px}#home .urow{margin:0}#home .urow .fxb{width:30px;height:30px}}
+.fxlogo{position:relative;display:inline-block}
+.fxlogo>.beast{width:clamp(104px,15vh,150px);margin:0 auto -6px}
+#home .logo{margin-top:0}
+.fxlogo>.beast{display:none}
+body.entry .fbbig{background:none;border:1px solid rgba(255,255,255,.25);box-shadow:none;color:var(--ink);font-size:13px;padding:8px 16px}
+@media(min-width:900px) and (min-height:560px){
+ #home.screen{gap:clamp(10px,2vh,22px);padding-top:clamp(10px,2.4vh,34px)}
+ #home .logo h1{font-size:clamp(54px,10vh,104px)}#home .logo p{letter-spacing:.02em;font-size:clamp(20px,3.2vh,30px)}
+ #home .logo small.cap{font-size:15px}#home .logo>small{display:none}
+ #home .modes{grid-template-columns:repeat(3,1fr);gap:18px;width:min(1120px,100%)}
+ #home .mcard{grid-template-columns:1fr;align-content:start;gap:4px;padding:18px;border-radius:22px}
+ #home .mcard .mode{padding:0;grid-template-columns:72px 1fr;gap:16px;align-items:center}
+ #home .mcard .mode .ic{width:72px;height:72px;border-radius:16px;font-size:28px;grid-row:1}
+ #home .mcard .mode b{font-size:26px}#home .mcard .mode small{font-size:15px}
+ #home .mcard .mode em{grid-column:1/-1;font-size:13px}
+ #home .chips{justify-content:flex-start;gap:8px;padding:12px 0 0}#home .modes .chip{font-size:15px;padding:9px 15px}
+ #home .who{width:min(620px,100%)}#home .fbcta{flex-direction:row;gap:16px}
+ .bar{width:min(900px,100%)}.stats b{font-size:28px}.stats{font-size:14px;gap:30px}
+ .brick{min-width:min(60vw,680px)}.brick .n{font-size:clamp(90px,22vh,200px)}
+ .fxtap{width:min(680px,100%)}.fxtap button{min-height:76px}
+}
+@media(min-width:900px) and (min-height:640px){.fxlogo>.beast{display:block}}
+@media(max-width:560px) and (min-height:800px){.fxlogo>.beast{display:block;width:104px;margin-bottom:-4px}}
+@media(max-width:560px){#home.screen{gap:10px}.who button{padding:11px 14px}}
+@media(min-width:900px) and (max-width:1199px) and (max-height:819px){body:not(.entry) .fxlogo>.beast{display:none}}
+/* 手機橫式：怪獸站在磚塊左邊，按鈕排右邊 */
+@media(orientation:landscape) and (max-height:480px){
+ #home .urow{gap:6px;margin:0}
+ .urow .fxb{width:28px;height:28px}#home .fbbig{padding:4px 14px;font-size:12px}
+ #game .stage{padding-top:0}#game .queue{display:none}
+ #game .brick{min-width:min(46vw,420px);padding:14px 24px 20px;margin-left:120px}
+ #game .brick .n{font-size:clamp(54px,24vh,96px)}
+ #brick>.beast{left:auto;right:calc(100% + 6px);bottom:-4px;width:126px;margin:0}
+ #game.screen{gap:6px;padding:8px 14px}
+ #game .hint{min-height:18px;font-size:14px}#game .heard{display:none}
+ #game #startBtn{padding:10px 26px;font-size:17px}
+ .fxtap{width:min(640px,100%)}.fxtap button{min-height:52px}
+ #end.screen{padding:8px 14px}#end .result{flex-direction:row;gap:26px;align-items:center;width:min(820px,100%);margin:auto}.fxl{width:42%;position:sticky;top:0;align-self:flex-start;padding-top:24px}.fxr{gap:7px}.fxbtns{gap:7px}.fxbtns .big{padding:9px 20px}.fxbtns .ghost{padding:6px 12px;font-size:12.5px}#end .result h2{font-size:23px;white-space:nowrap}#end .result .score{font-size:58px}.fxend .beast{width:96px}.fxstars svg{width:34px}
+}
+.fxgo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+@media(prefers-reduced-motion:reduce){.beast *,.fxpop,#game.shk .stage,.fxstars svg.on,#fxcombo.b{animation:none!important}.conf{display:none}}
+/* 參賽頁首頁：先看到怪獸和一顆大按鈕，家人名單和大人小孩切換收起來 */
+.fxplay{display:none}
+body.entry .fxplay{display:grid;justify-items:center;gap:8px}
+#fxPlay{display:flex;align-items:center;gap:12px;padding:14px 46px 18px 38px;border-radius:99px;background:var(--hit);color:#1b1a12;font:900 clamp(26px,4.2vh,36px)/1 Inter,"Noto Sans TC",sans-serif;box-shadow:inset 0 -7px 0 rgba(0,0,0,.2);animation:vbPulse 1.6s ease-in-out infinite}
+#fxPlay svg{width:1em;fill:currentColor}#fxPlay:active{transform:translateY(3px)}
+.fxplay small{font-size:14px;font-weight:700;color:var(--dim)}
+body.entry #who,body.entry #acct{display:none}
+@media(orientation:landscape) and (max-height:480px){body.entry .fxplay small{display:none}body.entry .fxplay{gap:0}body.entry #fxPlay{padding:8px 30px 11px 24px;font-size:22px}.fxplay small{font-size:12px}#game #fxq{position:absolute;top:50px;width:240px}#game .fxcard span{font-size:20px;padding:5px 14px}#game .fxcard b{font-size:12px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){#fxPlay{animation:none}}
+@media(max-width:560px) and (min-height:780px){body.entry .fxlogo>.beast{display:block;width:104px}}
+@media(min-width:900px) and (min-height:560px){.fxcard{top:auto;bottom:-14px}body.entry #home.screen{gap:clamp(8px,1.6vh,22px);padding-bottom:14px}}
+@media(min-width:900px) and (min-height:560px) and (max-height:819px){body.entry .fxlogo>.beast{width:104px}body.entry #home.screen{gap:9px;padding-top:8px}body.entry #home .mcard{padding:14px 16px}}

@@ -48,7 +48,7 @@ with sync_playwright() as pw:
         p.evaluate("()=>{__vb.state().deadline=Date.now()-1}");p.wait_for_timeout(700)
         ok(f'flanker end {lang}',p.is_visible('#end') and p.evaluate("()=>{const x=JSON.parse(localStorage.getItem('vb_x_p1'));return x.fl>0&&!localStorage.getItem('vb_smash_p1')}"),p.inner_text('#endScore'));ok('no errors',not p.errs,str(p.errs))
     # plain smash still saves to smash
-    p=new();p.click('.chip[data-s="sm"]');p.click('#startBtn');p.evaluate("()=>{__vb.state().deadline=Date.now()-1}");p.wait_for_timeout(700);ok('plain smash',p.evaluate("()=>!!localStorage.getItem('vb_smash_p1')"))
+    p=new();p.click('.chip[data-s="sm"]');p.click('#startBtn');p.evaluate("()=>{good();__vb.state().deadline=Date.now()-1}");p.wait_for_timeout(700);ok('plain smash',p.evaluate("()=>!!localStorage.getItem('vb_smash_p1')"))
     # board demo
     for w,h in [(390,700),(1280,800),(844,390)]:
         p=new(w,h,demo=True);p.click('#boardBtn:visible, #boardBtn2:visible');p.wait_for_timeout(1500)

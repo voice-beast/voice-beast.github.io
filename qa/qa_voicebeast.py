@@ -496,6 +496,7 @@ def T18(b):
     # v17 擊碎結束畫面有「全世界第幾名」的位置（離線時顯示連不上）
     c = Ctx(b, 390, 844, label='T18'); p = c.page
     c.start('zh', 'kid', 2)
+    p.evaluate("()=>good()")  # 先念對一個
     wait_end(p, timeout=12000)
     has = p.evaluate("()=>!!document.querySelector('#m1res .rank')")
     rec('T18 smash end screen has a world-rank slot (v17)', has and not c.perrs, str(has))
