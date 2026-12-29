@@ -139,7 +139,7 @@ html{overflow:hidden;overscroll-behavior:none}
 #home.f1 .fbcta{flex-direction:row;gap:12px}
 #home.f2 .logo p,#home.f2 .mode small{display:none}
 #end.f1 .result{gap:7px;margin-top:0}#end.f1 .fxbtns .ghost{padding:7px 12px}#end.f1 .cheer{line-height:1.3;font-size:14px}
-@media(max-width:350px){.logo h1{font-size:34px}}
+@media(max-width:599px){.logo h1{font-size:min(50px,11.6vw)}}@media(max-width:350px){.logo h1{font-size:34px}}
 @media(max-width:374px){.brick .n{font-size:50px}}
 
 /* ---------- 首頁兩層：第一層只有主打模式，.l2 是「更多玩法」 ---------- */
