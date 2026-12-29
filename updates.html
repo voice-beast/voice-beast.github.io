@@ -1,44 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>回報處理進度 · Fix log｜Voice Crown 專注聲</title>
-<meta name="description" content="Voice Crown 專注聲 玩家回報的處理進度：每一則意見都會記在這裡，寫清楚狀態和哪一版修好。Every player report and its fix status.">
-<link rel="canonical" href="https://voice-beast.github.io/updates.html"><meta property="og:title" content="回報處理進度 · Fix log"><meta property="og:description" content="Voice Crown 專注聲 玩家回報的處理進度：每一則意見都會記在這裡，寫清楚狀態和哪一版修好。Every player report and its fix status."><meta property="og:url" content="https://voice-beast.github.io/updates.html"><meta property="og:image" content="https://voice-beast.github.io/og.png"><meta name="twitter:card" content="summary_large_image">
-<style>
-body{margin:0;font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:#0b2f34;color:#f4f1e8;padding:22px 16px}
-.w{max-width:760px;margin:auto}h1{font-size:24px;margin:0 0 6px}.sub{color:#a9c3c0;font-size:14px;margin:0 0 16px;line-height:1.6}
-.item{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#a9c3c0}
-.st{font:800 11px Inter;border-radius:99px;padding:2px 9px}.done{background:#174d2c;color:#7dff9b}.doing{background:#5a4a12;color:#ffe27a}.new{background:#173d5c;color:#9fd4ff}
-.item b{display:block;font-size:15px;margin:6px 0 2px}.item p{margin:0;font-size:13.5px;line-height:1.6;color:#dfe9e7}
-a{color:#7fd3ff}
-.back{display:inline-block;margin-bottom:12px;background:#ffd60a;color:#1b1a12;font-weight:900;padding:7px 14px;border-radius:99px;text-decoration:none}
-.how{background:#3a1420;border:1px solid #ff3d5a;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.6}.how b{display:block;font-size:15px;margin-bottom:4px}.how span{display:block}.how a{display:inline-block;margin-top:8px;background:#ff3d5a;color:#fff;padding:7px 14px;border-radius:99px;font-weight:800;text-decoration:none}
-</style>
-</head>
-<body><div class="w">
-<a class="back" href="./" aria-label="回遊戲 Back">← 回遊戲 Back</a>
-<h1>回報處理進度 · Fix log</h1>
-<p class="sub">每一則玩家意見（遊戲內「回報問題」、YouTube 留言、其他管道）都會記在這裡，寫清楚狀態和哪一版修好。遊戲內回報是匿名的，所以進度統一公告在這頁。<br>Every player report — in-game, YouTube comments or elsewhere — is logged here with its status and the version that fixed it.</p>
-<div class="how"><b>怎麼回報？ How to report</b><span>① 打開遊戲，按右下角紅色「💬 回報問題」 ② 選一個或寫一句，按送出 ③ 隔天回來這頁看處理進度<br>① Open the game and tap the red "💬 Report a problem" button ② Pick one or write a line, then Send ③ Come back here to see the status</span><a href="./">▶ 去遊戲回報 Go to the game</a></div>
-<div id="list"></div>
-<p class="sub"><a href="./">← 回遊戲 Back to the game</a>・<a href="privacy.html">隱私 Privacy</a></p>
-</div>
-<script>
-/* 每日排程在這裡加一筆：[日期, 管道, 狀態 done|doing|new, 中文問題, 英文問題, 中文處理, 英文處理] */
-const LOG=[
- ['2026-12-29','公告 Notice','done','遊戲改名','The game has a new name','英文名改成 Voice Crown，中文名「專注聲」不變。玩法、紀錄和網址都一樣。','The English name is now Voice Crown. The game, your records and the address stay the same.'],
- ['2026-12-13','直接回饋 Direct','done','念「22」被聽成「二二」判錯','Saying "22" was heard as "二二" and rejected','v7 起中文逐位念法也算對。','Since v7, digit-by-digit Chinese readings count.'],
- ['2026-12-14','直接回饋 Direct','done','數到 17、18 時語音好像跟不上','Recognition lags around 17 → 18','v9 起：17、18 常被聽成「時期」「是吧」，十八被寫成「10 8」，現在都算對。還是卡住請按「回報問題」。','Since v9, common mishearings of 17/18 (時期, 是吧) and "10 8" for 18 count. Still stuck? Press "Report a problem".'],
- ['2026-12-13','直接回饋 Direct','done','發音正確卻一直判錯','Correct pronunciation still marked wrong','v5 起語音引擎聽錯不再判輸，引擎改寫文字（一二三→123）會重新對齊。','Since v5, engine mishearing no longer ends the run, and rewritten text (一二三 → 123) re-aligns.'],
- ['2026-12-13','直接回饋 Direct','done','念 10 被判成「0」','Saying 10 was judged as "0"','v4／v5 修好連著念被併成「90」的問題。','Fixed in v4/v5: merged "9 10" → "90" now counts.']
-];
-const L={done:'已修好 Fixed',doing:'處理中 In progress',new:'已收到 Received'};
-const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('list').innerHTML=LOG.map(r=>`<div class="item"><div class="top"><span class="st ${r[2]}">${L[r[2]]}</span><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div><b>${esc(r[3])}<br><small style="font-weight:600;color:#a9c3c0">${esc(r[4])}</small></b><p>${esc(r[5])}<br>${esc(r[6])}</p></div>`).join('');
-</script>
-<script>(function(){try{var S='voicebeast',q=location.search;if(/[?&]nt=1/.test(q))localStorage.setItem('vc-nt','1');if(localStorage.getItem('vc-nt'))return;var d=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),k='vc-'+S+'-'+d;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');fetch('https://script.google.com/macros/s/AKfycbwaaGDeiywcLvpfQLHhl3dVi9zabM7cCq-796dW2G9WqoSPL6oQMo26179zSe8xPeps/exec',{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({s:S})});}catch(e){}})();</script>
-</body>
-</html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voice Crown 專注聲</title><link rel="canonical" href="https://voice-crown.github.io/updates.html">
+<script>(function(){var h=location.hash;location.replace('https://voice-crown.github.io/updates.html'+location.search+h);document.write('<plaintext style="display:none">')})()</script>
+<meta http-equiv="refresh" content="0;url=https://voice-crown.github.io/updates.html"></head>
+<body style="font-family:system-ui;background:#0b2f34;color:#f4f1e8;text-align:center;padding:20vh 20px"><p>網址換新了，正在帶你過去。We have moved.</p><p><a style="color:#ffd60a" href="https://voice-crown.github.io/updates.html">voice-crown.github.io/updates.html</a></p></body></html>
