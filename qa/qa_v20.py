@@ -1,4 +1,9 @@
 # v20 新功能測試：python3 qa/qa_v20.py（在 repo 根目錄執行）
+from playwright.sync_api import Browser as _B
+_nc=_B.new_context
+def _more(self,**k):
+    c=_nc(self,**k);c.add_init_script('window.VB_MORE=1');return c  # v35 首頁兩層：檢查時兩層攤開，收起來的模式也打開
+_B.new_context=_more
 from playwright.sync_api import sync_playwright
 import os,re
 FAKE=re.search(r'FAKE_SR = """(.*?)"""',open('qa/qa_voicebeast.py',encoding='utf8').read(),re.S).group(1)

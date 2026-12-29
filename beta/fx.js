@@ -109,7 +109,7 @@ function loop(){requestAnimationFrame(loop);if(document.hidden||!G||!$('#game').
  if(low&&Date.now()-lastTick>(left<1100?230:460)){lastTick=Date.now();play('tick',left<1100)}}
 requestAnimationFrame(loop);
 /* ---------- 闖關（Beast Run）：一局五關，邊玩邊學會所有玩法，最後一關全部混在一起。成績分開記，不進世界榜 ---------- */
-let Q=null;const STG=[['num',6],['arr',6],['fl',8],['st',8],['mix',10]],QB=[2500,2400,2300,2100,1700],QN=STG.reduce((a,x)=>a+x[1],0),GLOW=['#17606a','#1f5796','#6a379c','#98304f','#9a6512'];
+let fitT=0,Q=null;const STG=[['num',6],['arr',6],['fl',8],['st',8],['mix',10]],QB=[2500,2400,2300,2100,1700],QN=STG.reduce((a,x)=>a+x[1],0),GLOW=['#17606a','#1f5796','#6a379c','#98304f','#9a6512'];
 const QT=()=>zh()?['念出數字','念出箭頭方向','只念「中間」的箭頭','念「顏色」，不要念字','全部混在一起！']:['Say the number','Say the direction','Only the MIDDLE arrow','Say the COLOR, not the word','Everything at once!'];
 const say1=()=>TAP?QT()[Q.i].replace(/^Say/,'Tap').replace(/念/g,'點'):QT()[Q.i];
 const qdone=()=>STG.slice(0,Q.i).reduce((a,x)=>a+x[1],0)+Q.k;
@@ -140,8 +140,8 @@ const _good=good;good=function(){const g=G,n=g.count;let adv=false,won=false;if(
  const a=lvOf(n),b=lvOf(g.count);if(b>a){B.lv(b);pop(LVN()[b],1);play('level');if(b>S.get('fxlv',0))S.set('fxlv',b)}
  else if(combo%5===0){pop(CHEER()[Math.min(3,combo/5-1)]);play('streak',combo);if(!calm)again($('#game'),'shk')}
  if(TAP&&G===g&&g.running)deal()};
-const _un=unclear;unclear=function(){broke();play('huh');_un()};
-const _miss=miss;miss=function(h){broke();play('huh');return _miss(h)};
+const _un=unclear;unclear=function(){broke();G.bad=(G.bad||0)+1;play('huh');_un()};
+const _miss=miss;miss=function(h){broke();G.bad=(G.bad||0)+1;play('huh');return _miss(h)};
 /* 小耳朵聽不清時不會呼叫 unclear()，只改提示字，所以看提示字 */
 new MutationObserver(()=>{if(G&&G.running&&combo&&$('#hint').textContent===t('unclear')){broke();play('huh')}}).observe($('#hint'),{childList:true});
 /* ---------- 點按模式：沒有麥克風、在圖書館、或麥克風被擋住也能玩。成績分開記，不進世界榜 ---------- */
@@ -168,17 +168,21 @@ let typed='';addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||/
  else if(/^\d$/.test(k)){if(mode===2){if(!SM)pick(k);return}typed+=k;const w=String(G.exp);if(typed===w){typed='';pick(w)}else if(!w.startsWith(typed)){typed='';pick(-1)}}});
 /* 點按比開口念慢，衝刺時間加倍 */
 let pref=0;/* 1＝上次用點的，大按鈕就變成「點」 */
-function tapGo(){pref=1;if(G&&G.running){G.running=false;G.over=true;stopRec()}TAP=true;fresh(true);begin()}
+/* 已經念對過才改用點的：不重來，從目前的進度接著玩，時間補滿。衝刺的時間規則不同，重新開始 */
+const TI=()=>L('👆 聽不清楚？改用點的','👆 Not hearing you? Tap instead');
+function tapOn(){pref=1;TAP=true;stopRec();G.padOn=false;$('#pad').classList.remove('on');document.body.classList.add('tapping');tb.hidden=true;tb.classList.remove('hot');pads.classList.add('on');if(mode===2)G.deadline=Date.now()+S_MAX;$('#hint').className='hint';$('#hint').textContent=Q?say1():L('點對的那一個，接著玩','Tap the match and keep going');deal();music('run')}
+function tapGo(){if(G&&G.running&&!TAP&&!SP&&G.count&&mode!==3){tapOn();return}pref=1;if(G&&G.running){G.running=false;G.over=true;stopRec()}TAP=true;fresh(true);begin()}
 function micGo(){pref=0;TAP=false;if(SP)SP=SPS[SP.id];begin()}
-function labels(){$('#startBtn').textContent=pref&&mode!==3?L('👆 點這裡開始','👆 Tap to play'):t('tap');tb.textContent=pref?L('🎤 改用聲音玩','🎤 Play with my voice'):L('👆 不用麥克風，用點的','👆 No mic? Tap to play')}
+function labels(){$('#startBtn').textContent=pref&&mode!==3?L('👆 點這裡開始','👆 Tap to play'):t('tap');tb.textContent=pref?L('🎤 改用聲音玩','🎤 Play with my voice'):L('👆 沒有麥克風？用點的玩','👆 No mic? Tap to play')}
 /* 按了開始卻沒聲音：可能沒按「允許」、麥克風靜音，或還不知道要大聲念。時間先不走，過幾秒教怎麼辦 */
-function waiting(){if(!G.running||TAP||mode===3||G.count||G.padOn||SP&&G.deadline)return;const n=Date.now();if(!G.w0)G.w0=n;
+function waiting(){if(G.running&&!TAP&&mode!==3&&G.count){if(G.hc!==G.count){G.hc=G.count;G.ht=Date.now();G.bad=0;tb.classList.remove('hot')}else if(G.bad>1||Date.now()-G.ht>3500)tb.classList.add('hot')}
+ if(!G.running||TAP||mode===3||G.count||G.padOn||SP&&G.deadline)return;const n=Date.now();if(!G.w0)G.w0=n;
  if(mode===2&&(G.earOn||rec)){G.t0=n;G.deadline=n+S_START}
- const ask=!!E&&!E.on,w=n-G.w0;if(!ask&&G.ask){G.w0=n;G.ask=0;G.help=0;tb.hidden=true;if(Q)rule();return}
- if(ask)G.ask=1;if(!G.help&&w>(ask?2500:6500)){G.help=1;tb.hidden=false;tb.textContent=L('👆 改用點的','👆 Tap instead');$('#hint').className='hint warn';$('#hint').textContent=ask?L('請在瀏覽器跳出的視窗按「允許」麥克風','Choose “Allow” when the browser asks for your microphone'):L('還沒聽到你的聲音，靠近一點、大聲念出來','I can’t hear you yet. Come closer and say it louder')}}
+ const ask=!!E&&!E.on,w=n-G.w0;if(!ask&&G.ask){G.w0=n;G.ask=0;G.help=0;tb.classList.remove('hot');if(Q)rule();return}
+ if(ask)G.ask=1;if(!G.help&&w>(ask?2500:6500)){G.help=1;tb.classList.add('hot');$('#hint').className='hint warn';$('#hint').textContent=ask?L('請在瀏覽器跳出的視窗按「允許」麥克風','Choose “Allow” when the browser asks for your microphone'):L('還沒聽到你的聲音，靠近一點、大聲念出來','I can’t hear you yet. Come closer and say it louder')}}
 function fresh(k){if(SP&&SPS[SP.id])SP=k?Object.assign({},SPS[SP.id],{sec:SPS[SP.id].sec*2,min:0}):SPS[SP.id];newGame()}
 const _begin=begin;begin=function(){if(!G||G.running)return;audio();const auto=G.useKb&&!TAP&&mode!==3;if(auto)TAP=true;if(TAP&&mode!==3){G.useKb=false;typed=''}
- combo=top=0;music('');play('go');_begin();$('#game').classList.add('fxrun');tb.hidden=true;document.body.classList.toggle('tapping',TAP);
+ combo=top=0;music('');play('go');_begin();$('#game').classList.add('fxrun');tb.hidden=TAP||mode===3;tb.classList.remove('hot');tb.textContent=TI();document.body.classList.toggle('tapping',TAP);
  if(Q&&!TAP)card();if(TAP&&mode!==3){pads.classList.add('on');if(Q)card();$('#hint').textContent=Q?say1():auto?L('這個瀏覽器聽不到麥克風，改成用點的','This browser has no mic support, so tap instead'):SM?t(SM+'Hint').replace(/^Say/,'Tap').replace(/念/g,'點'):L('點對的那一個，也可以用鍵盤','Tap the match, or use your keyboard');deal();music('run')}};
 $('#startBtn').onclick=()=>pref&&mode!==3?tapGo():micGo();tb.onclick=()=>pref&&!G.running?micGo():tapGo();
 const _sr=startRec;startRec=function(){if(TAP&&mode!==3)return;_sr()};
@@ -187,15 +191,16 @@ const _nv=noVoice;noVoice=function(){if(mode===3){_nv();return}if(window.VB)VB.f
 /* 電腦根本沒接麥克風：原本會改叫瀏覽器辨識，那也沒聲音，6 秒後就莫名輸掉 */
 const _ss=startSR;startSR=function(){if(/NotFound|NotReadable|Overconstrained|no mic api/.test(earWhy)){earBad=false;earWhy='';noVoice();return}_ss();if(rec){const o=rec.onerror;rec.onerror=e=>{if(e.error==='audio-capture')noVoice();else o(e)}}};
 const _ng=newGame;newGame=function(){if(mode!==2)Q=null;if(Q)Q={i:0,k:0};_ng();drawQ();glow();[...crowd.children].forEach(c=>c.classList.remove('in'));broke();B.lv(0);B.classList.remove('sad');$('#game').classList.remove('fxrun');$('#game').classList.toggle('fxs2',mode===2);pads.classList.remove('on');document.body.classList.remove('tapping');
- labels();tb.hidden=mode===3;if(Q)$('#hint').textContent=L('五關，一條命。時間歸零前，念出磚塊上的東西','5 stages, one time bar. Say what is on the brick before it runs out');music('')};
+ labels();tb.hidden=mode===3;tb.classList.remove('hot');if(Q)$('#hint').textContent=L('五關，一條命。時間歸零前，念出磚塊上的東西','5 stages, one time bar. Say what is on the brick before it runs out');music('')};
 const _ps=plSend;plSend=w=>{if(!TAP&&!Q)_ps(w)};
 /* 網頁裡的排行榜模組晚一點才載入，載入後把點按模式的成績擋在外面 */
 addEventListener('load',()=>{const V=window.VB;if(!V)return;for(const k of ['saveX','saveSmash','saveRun','dau']){const f=V[k];V[k]=(...a)=>{if(!TAP&&!(Q&&k!=='dau'))return f(...a)}}const x=V.xOf;V.xOf=k=>TAP?S.get('fxt_'+k,null):x(k)});
 /* ---------- 結束：星星、差多少、彩帶 ---------- */
 const E0=document.createElement('div');E0.className='fxend';const EB=beast(),SR_=document.createElement('div');SR_.className='fxstars';E0.append(EB,SR_);$('#endTitle').before(E0);
 const EN=document.createElement('div');EN.className='fxnext';$('#cheer').before(EN);
+const ta=document.createElement('button');ta.id='tapEnd';ta.className='ghost';ta.hidden=true;ta.onclick=()=>{$('#again').click();if(!G.running)tapGo()};$('#again').after(ta);
 /* 結束畫面分兩塊：左邊成績、右邊下一步，「再來一局」一定在第一眼看得到的地方 */
-{const box=(c,...k)=>{const d=document.createElement('div');d.className=c;d.append(...k);return d},b=box('fxbtns',$('#again'),$('#home2'),$('#board2'),$('#goRooms'),$('#invEnd'),$('#end .fbopen'));
+{const box=(c,...k)=>{const d=document.createElement('div');d.className=c;d.append(...k);return d},b=box('fxbtns',$('#again'),ta,$('#home2'),$('#board2'),$('#goRooms'),$('#invEnd'),$('#end .fbopen'));
  const r=$('#end .result'),l=box('fxl',E0,$('#endTitle'),$('#endScore')),q=box('fxr',$('#end .cards'),EN,$('#cheer'),b,$('#m1res'),$('#eHeard'));r.append(l,q)}
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 1.500l3.200 6.900 7.500.9-5.500 5.200 1.400 7.400L12 18.200l-6.600 3.700 1.400-7.400L1.300 9.300l7.500-.9z"/></svg>';
 let R=null,tm=[];
@@ -204,10 +209,10 @@ const _fin=finish;finish=function(why){const g=G;if(!g||g.over)return;const el=D
  else if(mode===2){const v=(g.snap?g.snap.sec:el/1000),T=[15,30,50];s=T.filter(x=>v>=x).length;if(s<3)next=L('再撐 '+Math.ceil(T[s]-v)+' 秒，多一顆星',Math.ceil(T[s]-v)+'s more for the next star')}
  else if(SP){const v=why==='done'&&g.spT0?(Date.now()-g.spT0)/1000:null,T=[SP.sec,SP.sec*.85,SP.sec*.7];if(v!=null){s=T.filter(x=>v<=x).length||1;if(s<3)next=L('快到 '+T[s].toFixed(1)+' 秒，多一顆星','Beat '+T[s].toFixed(1)+'s for the next star');if(TAP){const o=S.get('fxt_'+SP.id,null);if(o==null||v<o)S.set('fxt_'+SP.id,Math.round(v*10)/10)}}else next=L('還差 '+Math.round((SP.to-g.exp)/SP.step+1)+' 個就完成',Math.round((SP.to-g.exp)/SP.step+1)+' to go. So close!')}
  else{const T=mode===3?[5,15,30]:[20,50,100];s=T.filter(x=>k>=x).length;if(s<3)next=L('再念 '+(T[s]-k)+' 個，多一顆星',(T[s]-k)+' more for the next star')}
- R={s,next,lv:Q&&Q.won?3:lvOf(k),best:k>prev&&k>0,tap:TAP,q:Q&&{won:Q.won,i:Q.i,n:qdone(),sec:el/1000}};music('');if(g.running)B.classList.toggle('sad',!s);_fin(why)};
+ R={s,next,lv:Q&&Q.won?3:lvOf(k),best:k>prev&&k>0,tap:TAP,m3:mode===3,q:Q&&{won:Q.won,i:Q.i,n:qdone(),sec:el/1000}};music('');if(g.running)B.classList.toggle('sad',!s);_fin(why)};
 function confetti(){if(calm)return;for(let i=0;i<46;i++){const c=document.createElement('i');c.className='conf';c.style.cssText='left:'+Math.random()*100+'vw;background:'+['#ffd60a','#ff3d5a','#7be0b5','#a24bff','#fff'][i%5]+';animation-duration:'+(1.6+Math.random()*1.600)+'s;animation-delay:'+Math.random()*.5+'s;--x:'+(Math.random()*160-80)+'px;--r:'+(Math.random()*1400-700)+'deg';document.body.appendChild(c);setTimeout(()=>c.remove(),3900)}}
 const _show=show;show=function(id){_show(id);tm.forEach(clearTimeout);tm=[];if(id==='home')H.lv(S.get('fxlv',0));
- if(id==='end'&&R){EB.lv(R.lv);EB.jaw(R.s?.75:.05);EB.classList.toggle('sad',!R.s);EN.textContent=R.next;SR_.innerHTML=STAR+STAR+STAR;
+ if(id==='end'&&R){ta.hidden=R.tap||R.m3||(R.q?R.q.won:R.s>1);ta.textContent=L('👆 改用點的玩','👆 Play by tapping');EB.lv(R.lv);EB.jaw(R.s?.75:.05);EB.classList.toggle('sad',!R.s);EN.textContent=R.next;SR_.innerHTML=STAR+STAR+STAR;
   if(R.q){const q=R.q;$('#endTitle').textContent=q.won?L('怪獸王誕生！','YOU ARE THE KING BEAST!'):L('闖到第 '+(q.i+1)+' 關','You reached stage '+(q.i+1));$('#endScore').textContent=q.won?t('secBig',{n:q.sec.toFixed(1)}):q.n+' / '+QN;if(q.won)S.set('fxlv',3)}
   if(R.tap||R.q){$('#eHeard').textContent='';if($('#m1res'))$('#m1res').innerHTML=''}
   const big=R.s>=2||(R.best&&R.s);play(big?'win':R.s?'go':'lose');
@@ -216,21 +221,35 @@ const _show=show;show=function(id){_show(id);tm.forEach(clearTimeout);tm=[];if(i
  else if(id!=='end')music(scene())};
 document.addEventListener('keydown',e=>{if($('#end').classList.contains('on')&&e.key==='Enter'&&e.target.tagName!=='BUTTON'&&!$('#fbm').classList.contains('on'))$('#again').click()});
 /* 切換語言時，自己加的字也要跟著換 */
-const _al=applyLang;applyLang=function(){_al();drawSnd();labels();pb.lastChild.textContent=L('開始闖關','Play');pb.nextSibling.textContent=PS()};
+const _al=applyLang;applyLang=function(){_al();drawSnd();labels();pb.lastChild.textContent=L('開始闖關','Play');pb.nextSibling.textContent=PS();moreT();setOff()};
 /* 首頁大按鈕：第一次來的人不用先看懂九個小模式 */
-const PS=()=>L('五關・約一分鐘・一路學會所有玩法','5 stages · about a minute · learn as you go');
+const PS=()=>L('五關・約一分鐘・用聲音或用點的都能玩','5 stages · about a minute · voice or tap');
 const pw=document.createElement('div');pw.className='fxplay';pw.innerHTML='<button id="fxPlay"><svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z"/></svg><span></span></button><small></small>';const pb=pw.firstChild;pb.lastChild.textContent=L('開始闖關','Play');pb.nextSibling.textContent=PS();$('#who').before(pw);pb.onclick=quest;
+/* ---------- 首頁兩層（Bin 12/29 選的）：第一層只有主打的五關闖關，其他玩法收在第二層 ----------
+   OFF：還沒測到沒問題的模式先收起來（按鈕的 data-s，或 'world'、'live'），程式不刪，?l= 和房間連結照樣能開。
+   中文 100 萬：真人連續念會卡。1→30：念太快常漏。全世界一起數、直播：沒有用真的伺服器和多個人測過。 */
+const OFF=window.VB_MORE?{}:{zh:['c1','sp30','world','live'],en:['sp30','world','live']};
+const mo=document.createElement('button');mo.id='fxMore';mo.className='ghost';pw.after(mo);
+const bh=document.createElement('button');bh.id='fxBack';$('#home').prepend(bh);
+const L2=on=>{$('#home').classList.toggle('l2',on);fitSoon()};
+const moreT=()=>{mo.textContent=L('更多玩法','More modes');bh.textContent=L('‹ 更多玩法','‹ More modes');bh.setAttribute('aria-label',L('回首頁','Back to home'))};
+mo.onclick=()=>L2(true);bh.onclick=()=>L2(false);moreT();
+const cid=c=>c.id==='liveChip'?'live':c.dataset.m==='3'?'world':c.dataset.s,cards=[...document.querySelectorAll('#home .mcard')].map(m=>({m,c:[...m.querySelectorAll('.chip')],b:m.querySelector('.mode:not(.chip)')}));
+function setOff(){const o=OFF[lang]||[];for(const {m,c} of cards){for(const x of c)x.classList.toggle('off',o.includes(cid(x)));m.classList.toggle('off',c.every(x=>x.classList.contains('off')))}document.body.classList.toggle('noworld',o.includes('world'))}
+for(const {c,b} of cards)b.addEventListener('click',e=>{const on=c.filter(x=>!x.classList.contains('off'));if(on.length===c.length)return;e.stopImmediatePropagation();(on.find(x=>x.classList.contains('last'))||on[0]).click()},true);
+setOff()
 if(/[?&]l=run(?:&|$)/.test(location.search))quest();
-if(document.body.classList.contains('entry')){T.en.tag='Your voice is the controller';T.zh.tag='你的聲音就是遊戲搖桿';applyLang()}
+T.en.tag='Your voice is the controller';T.zh.tag='用你的聲音打敗怪獸';applyLang();
+if(window.VB_MORE){$('#home').classList.add('all');L2(true)}/* 檢查程式（qa/）用：兩層全部攤開，收起來的模式也打開 */
 labels();drawSnd();
 /* 從 ?l= 連結直接開關卡時，遊戲比這支程式早開好，這裡補上 */
 if(G&&!G.running&&mode!==3&&!Q){newGame()}
 window.__fx={play,music,get tap(){return TAP},get on(){return on},ctx:()=>A,roarOnly:()=>play('roar')};
 /* ---------- 首頁和結束畫面一定塞進一個畫面，不捲動 ---------- */
-let fitT=0;function fit(){fitT=0;for(const id of ['home','end']){const e=$('#'+id);if(!e.classList.contains('on'))continue;const over=()=>e.scrollHeight>e.clientHeight+1;
+function fit(){fitT=0;for(const id of ['home','end']){const e=$('#'+id);if(!e.classList.contains('on'))continue;const over=()=>e.scrollHeight>e.clientHeight+1;
  e.classList.remove('f1','f2','fit');e.style.removeProperty('--z');if(over())e.classList.add('f1');if(over())e.classList.add('f2');
  for(let z=.97;over()&&z>.5;z-=.03)e.style.setProperty('--z',z.toFixed(2));e.classList.toggle('fit',!over())}}
-const fitSoon=()=>{if(!fitT)fitT=requestAnimationFrame(fit)};
+function fitSoon(){if(!fitT)fitT=requestAnimationFrame(fit)}
 addEventListener('resize',fitSoon);addEventListener('orientationchange',()=>setTimeout(fitSoon,300));if(window.visualViewport)visualViewport.addEventListener('resize',fitSoon);if(document.fonts)document.fonts.ready.then(fitSoon);addEventListener('load',fitSoon);
 for(const id of ['home','end'])new MutationObserver(m=>{if(m.some(x=>x.type!=='attributes'||(x.target.id===id&&x.attributeName==='class'&&/\bon\b/.test(x.oldValue||'')!==x.target.classList.contains('on'))||x.attributeName==='hidden'))fitSoon()}).observe($('#'+id),{subtree:true,childList:true,characterData:true,attributes:true,attributeOldValue:true,attributeFilter:['class','hidden']});
 fit();

@@ -1,4 +1,9 @@
 # v22 直播模式測試：python3 qa/qa_live.py（在 repo 根目錄執行）。用假的 Firebase（同一個瀏覽器的分頁共用一個本機小資料庫）跑「主持人＋兩位觀眾＋OBS」整場
+from playwright.sync_api import Browser as _B
+_nc=_B.new_context
+def _more(self,**k):
+    c=_nc(self,**k);c.add_init_script('window.VB_MORE=1');return c  # v35 首頁兩層：檢查時兩層攤開，收起來的模式也打開
+_B.new_context=_more
 from playwright.sync_api import sync_playwright
 import os,re,json,threading,http.server,functools
 FAKE=re.search(r'FAKE_SR = """(.*?)"""',open('qa/qa_voicebeast.py',encoding='utf8').read(),re.S).group(1)

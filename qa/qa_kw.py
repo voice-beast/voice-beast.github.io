@@ -1,4 +1,9 @@
 # v29 耳朵 2 測試：python3 qa/qa_kw.py（在 repo 根目錄）。等 kw/ 模型載好後，把合成人聲當麥克風真的玩一局。VOICES=資料夾 可換成自己的錄音
+from playwright.sync_api import Browser as _B
+_nc=_B.new_context
+def _more(self,**k):
+    c=_nc(self,**k);c.add_init_script('window.VB_MORE=1');return c  # v35 首頁兩層：檢查時兩層攤開，收起來的模式也打開
+_B.new_context=_more
 from playwright.sync_api import sync_playwright
 import os,threading,http.server,functools
 class H(http.server.SimpleHTTPRequestHandler):
